@@ -1,0 +1,2 @@
+ - center the map. character should be in the middle. is cell is not available, beyond scope it should be black.
+ - 
