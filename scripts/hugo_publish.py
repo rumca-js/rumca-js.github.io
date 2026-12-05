@@ -200,8 +200,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--hugo-args",
-        default="--minify",
-        help="Extra arguments passed to hugo (default: '--minify')",
+        default="--minify --cleanDestinationDir",
+        help="Extra arguments passed to hugo (default: '--minify --cleanDestinationDir')",
     )
     parser.add_argument(
         "--remote",

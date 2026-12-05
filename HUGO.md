@@ -65,7 +65,7 @@ python3 /home/hunter/WorkDir/git/username.github.io/scripts/hugo_publish.py --pu
 Useful options:
 - `--pull` — run `git pull --ff-only origin main` before building
 - `--hugo-bin /path/to/hugo` — specify Hugo binary explicitly
-- `--hugo-args "--minify"` — customize Hugo CLI flags (default: `--minify`)
+- `--hugo-args "--minify --cleanDestinationDir"` — customize Hugo CLI flags (default: `--minify --cleanDestinationDir`)
 - `--branch main` / `--remote origin` — override target branch or remote
 - `--token-file ~/.github_token` — specify a custom token file
 

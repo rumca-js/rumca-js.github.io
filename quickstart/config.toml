@@ -3,7 +3,8 @@ baseUrl = 'https://rumca-js.github.io/quickstart/public'
 title = "rumca-js"
 languageCode = 'en-us'
 
-paginate = 30
+[pagination]
+  pagerSize = 30
 
 [params]
    author="rumca-js"
