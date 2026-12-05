@@ -173,9 +173,12 @@ def ensure_hugo_binary(hugo_bin: Optional[str]) -> str:
     )
 
 
-def has_quickstart_changes(repo_root: Path) -> bool:
-    """Return True if git sees modified or untracked files under quickstart/."""
-    res = run_cmd(["git", "status", "--porcelain", "--", "quickstart/"], cwd=repo_root)
+def has_public_changes(repo_root: Path) -> bool:
+    """Return True if git sees modified or untracked files under quickstart/public/."""
+    res = run_cmd(
+        ["git", "status", "--porcelain", "--", "quickstart/public/"],
+        cwd=repo_root,
+    )
     return bool(res.stdout.strip())
 
 
@@ -259,13 +262,13 @@ def main() -> int:
     print(f"Running Hugo: {' '.join(hugo_cmd)} in {quickstart_dir}")
     run_cmd(hugo_cmd, cwd=quickstart_dir)
 
-    if not has_quickstart_changes(repo_root):
-        print("No changes in quickstart/ after Hugo build. Nothing to commit.")
+    if not has_public_changes(repo_root):
+        print("No changes in quickstart/public/ after Hugo build. Nothing to commit.")
         return 0
 
     if args.dry_run:
         token_status = "found" if token else "not found (will rely on existing git auth)"
-        print(f"[dry-run] Changes detected in quickstart/. GitHub token: {token_status}.")
+        print(f"[dry-run] Changes detected in quickstart/public/. GitHub token: {token_status}.")
         return 0
 
     if not token:
@@ -278,7 +281,7 @@ def main() -> int:
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     commit_msg = f"Regenerate Hugo site ({timestamp})"
 
-    run_cmd(["git", "add", "quickstart/"], cwd=repo_root)
+    run_cmd(["git", "add", "quickstart/public/"], cwd=repo_root)
     run_cmd(["git", "commit", "-m", commit_msg], cwd=repo_root)
 
     print(f"Pushing to {args.remote}/{args.branch}...")

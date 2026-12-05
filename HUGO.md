@@ -1,7 +1,7 @@
 # Hugo Regeneration & Auto-Push Guide
 
 The Hugo site lives in `quickstart/` and builds static output into `quickstart/public/`.
-The helper script [scripts/hugo_publish.py](scripts/hugo_publish.py) regenerates the site, commits any changes under `quickstart/`, and pushes them to GitHub using a token read from your home directory.
+The helper script [scripts/hugo_publish.py](scripts/hugo_publish.py) regenerates the site, commits any changes under `quickstart/public/`, and pushes them to GitHub using a token read from your home directory.
 
 ---
 
