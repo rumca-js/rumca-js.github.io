@@ -314,6 +314,7 @@ export class GameEngine {
       return {
         logs: [{ text: "You have fallen! Start a new game to continue.", kind: "danger" }],
         sounds: [],
+        openPanel: "slain",
         turnAdvanced: false,
       };
     }
@@ -425,6 +426,11 @@ export class GameEngine {
       }
       this.#runNearbyNpcTurns(result);
       this.#decayGroundItems(result);
+    }
+
+    if (this.player.hp <= 0) {
+      result.openPanel = "slain";
+      result.logs.push({ text: "You have been slain!", kind: "danger" });
     }
 
     return result;

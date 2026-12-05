@@ -151,4 +151,27 @@ export class WindowManager {
     }
     this.#open("Game Menu", wrap);
   }
+
+  showSlainModal({ onQuit }) {
+    const wrap = document.createElement("div");
+    const msg = document.createElement("p");
+    msg.className = "log-danger";
+    msg.textContent = "You have been slain! Return to the main menu to begin a new adventure.";
+    wrap.appendChild(msg);
+
+    const actions = document.createElement("div");
+    actions.className = "menu-actions";
+    actions.style.marginTop = "1rem";
+    const btn = document.createElement("button");
+    btn.className = "btn btn-primary";
+    btn.textContent = "Quit to Main Menu";
+    btn.addEventListener("click", () => {
+      this.close();
+      onQuit();
+    });
+    actions.appendChild(btn);
+    wrap.appendChild(actions);
+
+    this.#open("You Have Been Slain", wrap);
+  }
 }

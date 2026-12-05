@@ -129,6 +129,10 @@ async function init() {
       logView.append(ok ? "Game saved." : "Could not save game.", ok ? "success" : "warn");
     }
     if (res.openPanel === "quit") openPauseMenu();
+    if (res.openPanel === "slain") {
+      inlineDialog.close();
+      windows.showSlainModal({ onQuit: quitToMainMenu });
+    }
 
     if (res.startDialog) {
       const dialogData = await fetchJson(`data/dialogs/${res.startDialog}.json`);
@@ -282,6 +286,10 @@ async function init() {
   });
   cmdInput.addEventListener("keydown", (e) => {
     if (suggestionsEl.hidden || !currentSuggestions.length) {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        return;
+      }
       if (e.key === "ArrowUp") {
         const prev = cmdHistory.previous(cmdInput.value);
         if (prev !== null) {
@@ -352,6 +360,14 @@ async function init() {
     if (cmd) runCommand(cmd);
   });
 
+  const quitToMainMenu = () => {
+    inlineDialog.close();
+    game = null;
+    audio.setAmbient(null);
+    continueBtn.hidden = !hasSavedGame();
+    showScreen("screen-menu");
+  };
+
   const openPauseMenu = () => {
     windows.showPauseMenu({
       onSave: () => runCommand("save"),
@@ -359,13 +375,7 @@ async function init() {
         returnScreen = "screen-game";
         showScreen("screen-options");
       },
-      onQuit: () => {
-        inlineDialog.close();
-        game = null;
-        audio.setAmbient(null);
-        continueBtn.hidden = !hasSavedGame();
-        showScreen("screen-menu");
-      },
+      onQuit: quitToMainMenu,
     });
   };
 

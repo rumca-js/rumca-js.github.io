@@ -388,3 +388,38 @@ test("InlineDialogView numbers choices and selects responses via numeric input",
     globalThis.document = prevDoc;
   }
 });
+
+test("execute returns openPanel 'slain' when player HP drops to 0", () => {
+  const catalogs = loadTestCatalogs();
+  const worldData = loadJson("data/worlds/starter-village/world.json");
+  const buildingsData = loadJson("data/worlds/starter-village/buildings.json");
+  const world = new World(worldData, buildingsData, catalogs.props, catalogs.npcs);
+
+  const player = createPlayer({
+    name: "Doomed",
+    race: catalogs.races[0],
+    cls: catalogs.classes[0],
+    attributes: { STR: 10, DEX: 10, CON: 10, INT: 10, WIS: 10, CHA: 10 },
+    skills: ["athletics"],
+    itemsCatalog: catalogs.items,
+  });
+
+  // Place player adjacent to goblin-scout with 1 HP and deterministic high roll
+  const goblin = world.npcs.find((n) => n.id === "goblin-scout");
+  goblin.hp = 100;
+  player.x = goblin.x - 1;
+  player.y = goblin.y;
+  player.hp = 1;
+
+  const engine = new GameEngine({ world, player, catalogs, rng: () => 0.95 });
+  const res = engine.execute("look");
+  assert.equal(player.hp, 1);
+
+  const moveRes = engine.execute("attack Goblin Scout");
+  assert.equal(player.hp, 0);
+  assert.equal(moveRes.openPanel, "slain");
+  assert.ok(moveRes.logs.some((l) => /slain/i.test(l.text)));
+
+  const nextRes = engine.execute("look");
+  assert.equal(nextRes.openPanel, "slain");
+});
