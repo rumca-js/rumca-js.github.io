@@ -106,6 +106,22 @@ function getAcceptedCommands(entity, kind) {
   }
 }
 
+function formatItemExamine(def) {
+  const attrs = [];
+  if (def.category) attrs.push(def.category);
+  if (def.slot) attrs.push(def.slot);
+  if (def.damage) attrs.push(`Damage: ${def.damage}`);
+  if (def.attackAttr) attrs.push(`Attack: ${def.attackAttr}`);
+  if (def.acBonus) attrs.push(`AC +${def.acBonus}`);
+  if (def.heal) attrs.push(`Heal: ${def.heal}`);
+  if (def.manaRestore) attrs.push(`Mana: ${def.manaRestore}`);
+  if (Array.isArray(def.tags) && def.tags.length > 0) {
+    attrs.push(`Tags: ${def.tags.join(", ")}`);
+  }
+  const attrText = attrs.length > 0 ? ` (${attrs.join(", ")})` : "";
+  return `${def.name}${attrText}: ${def.description}`;
+}
+
 export class GameEngine {
   constructor({ world, player, catalogs, rng = Math.random }) {
     this.world = world;
@@ -271,6 +287,25 @@ export class GameEngine {
           .join(", ")}.`
       );
     }
+    const exits = [];
+    for (const [dir, dx, dy] of [
+      ["north", 0, -1],
+      ["south", 0, 1],
+      ["east", 1, 0],
+      ["west", -1, 0],
+    ]) {
+      const adj = this.world.getCell(cell.x + dx, cell.y + dy);
+      if (!adj) continue;
+      if (this.world.isPassable(adj.x, adj.y)) {
+        exits.push(dir);
+      } else {
+        const closedDoor = adj.props.find((p) => p.openable && !p.open);
+        if (closedDoor) exits.push(`${dir} [closed door]`);
+      }
+    }
+    if (exits.length) {
+      lines.push(`Exits: ${exits.join(", ")}.`);
+    }
     return lines.join("\n");
   }
 
@@ -312,8 +347,7 @@ export class GameEngine {
         result.sounds.push("ui");
         return result;
       case "inventory":
-        result.openPanel = "inventory";
-        result.sounds.push("ui");
+        this.#handleInventory(result);
         return result;
       case "save":
         result.openPanel = "save";
@@ -573,7 +607,8 @@ export class GameEngine {
       treeCell.props = treeCell.props.filter((p) => p.type !== actionDef.targetProp);
       treeCell.terrain = "grass";
       treeCell.passable = true;
-      treeCell.description = "A freshly cut tree stump sits in the grass.";
+      treeCell.description =
+        "A freshly cut tree stump sits in the grass, pale rings of heartwood gleaming with sticky sap. Woodchips and torn bark scatter across the trampled earth around its base. Sunlight now pours unhindered into the small gap in the canopy above.";
       if (actionDef.rewardItem) {
         this.player.inventory.push(actionDef.rewardItem);
       }
@@ -738,10 +773,39 @@ export class GameEngine {
     );
     if (itemId) {
       const def = this.getItemDef(itemId);
-      result.logs.push({ text: `${def.name}: ${def.description}`, kind: "info" });
+      result.logs.push({ text: formatItemExamine(def), kind: "info" });
       return;
     }
+    const groundItem = this.world
+      .getCell(this.player.x, this.player.y)
+      ?.items?.find((g) => (this.getItemDef(g.id)?.name || g.id).toLowerCase().includes(t));
+    if (groundItem) {
+      const def = this.getItemDef(groundItem.id);
+      if (def) {
+        result.logs.push({ text: formatItemExamine(def), kind: "info" });
+        return;
+      }
+    }
     result.logs.push({ text: `You see no "${cmd.target}" nearby.`, kind: "warn" });
+  }
+
+  #handleInventory(result) {
+    if (!this.player.inventory.length) {
+      result.logs.push({ text: "Your inventory is empty.", kind: "info" });
+      return;
+    }
+    const seenEquipped = new Set();
+    const entries = this.player.inventory.map((itemId) => {
+      const def = this.getItemDef(itemId);
+      const name = def?.name || itemId;
+      const isEquipped =
+        Boolean(def?.slot) &&
+        this.player.equipment[def.slot] === itemId &&
+        !seenEquipped.has(def.slot);
+      if (isEquipped) seenEquipped.add(def.slot);
+      return `[[item:${name}]]${isEquipped ? ` (equipped: ${def.slot})` : ""}`;
+    });
+    result.logs.push({ text: `Inventory: ${entries.join(", ")}.`, kind: "info" });
   }
 
   #handleTalk(cmd, result) {

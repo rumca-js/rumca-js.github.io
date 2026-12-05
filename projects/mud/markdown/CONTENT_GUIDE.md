@@ -23,7 +23,7 @@ Configure highlight colors for objects, characters, hostile enemies, items, and 
 
 ## 1. Adding a World (`data/worlds/<world-id>/`)
 
-Each world folder has `world.json` (and optional `buildings.json`).
+Each world folder has `world.json` (and optional `buildings.json`). All cell, `legend`, and `floorDescription` texts must be **at least 3 sentences long** to give rich atmospheric context above the command input.
 
 ### `world.json`
 ```json

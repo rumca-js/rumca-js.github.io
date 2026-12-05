@@ -7,8 +7,9 @@ import { fileURLToPath } from "node:url";
 import { attrModifier, resolveAttack, rollDice, skillCheck } from "../js/engine/combat.js";
 import { DialogRunner } from "../js/engine/dialog.js";
 import { createPlayer, GameEngine } from "../js/engine/game.js";
-import { parseCommand } from "../js/engine/parser.js";
+import { CommandHistory, parseCommand } from "../js/engine/parser.js";
 import { World } from "../js/engine/world.js";
+import { InlineDialogView } from "../js/ui/dialog-view.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -224,4 +225,166 @@ test("GameEngine.getSuggestions lists all nearby NPCs, objects, ground items, an
   assert.equal(openSword.logs[0].text, "You cannot open Iron Sword.");
   const attackChair = engine.execute("attack wooden chair");
   assert.equal(attackChair.logs[0].text, "You cannot attack wooden chair.");
+});
+
+test("examine command displays attributes for inventory and ground items", () => {
+  const catalogs = loadTestCatalogs();
+  const worldData = loadJson("data/worlds/starter-village/world.json");
+  const buildingsData = loadJson("data/worlds/starter-village/buildings.json");
+  const world = new World(worldData, buildingsData, catalogs.props, catalogs.npcs);
+
+  const warrior = createPlayer({
+    name: "Thane",
+    race: catalogs.races[0],
+    cls: catalogs.classes[0],
+    attributes: { STR: 14, DEX: 12, CON: 12, INT: 10, WIS: 10, CHA: 10 },
+    skills: ["athletics"],
+    itemsCatalog: catalogs.items,
+  });
+
+  const engine = new GameEngine({ world, player: warrior, catalogs });
+
+  const exSword = engine.execute("examine Iron Sword");
+  assert.match(exSword.logs[0].text, /Iron Sword \(weapon, mainHand, Damage: 1d8, Attack: STR, Tags: sword, melee\):/);
+
+  const exPotion = engine.execute("examine Health Potion");
+  assert.match(exPotion.logs[0].text, /Health Potion \(consumable, Heal: 2d4\+2, Tags: potion\):/);
+
+  world.getCell(warrior.x, warrior.y).items.push({ id: "wooden-shield", ttl: 10 });
+  const exShield = engine.execute("examine Wooden Shield");
+  assert.match(exShield.logs[0].text, /Wooden Shield \(armor, offHand, AC \+2, Tags: shield\):/);
+});
+
+test("inventory command logs inventory in command history instead of opening a window", () => {
+  const catalogs = loadTestCatalogs();
+  const worldData = loadJson("data/worlds/starter-village/world.json");
+  const buildingsData = loadJson("data/worlds/starter-village/buildings.json");
+  const world = new World(worldData, buildingsData, catalogs.props, catalogs.npcs);
+
+  const warrior = createPlayer({
+    name: "Thane",
+    race: catalogs.races[0],
+    cls: catalogs.classes[0],
+    attributes: { STR: 14, DEX: 12, CON: 12, INT: 10, WIS: 10, CHA: 10 },
+    skills: ["athletics"],
+    itemsCatalog: catalogs.items,
+  });
+
+  const engine = new GameEngine({ world, player: warrior, catalogs });
+
+  const invRes = engine.execute("inventory");
+  assert.equal(invRes.openPanel, null);
+  assert.match(invRes.logs[0].text, /^Inventory: .*Iron Sword.*\(equipped: mainHand\)/);
+
+  warrior.inventory = [];
+  warrior.equipment = { mainHand: null, offHand: null };
+  const emptyRes = engine.execute("i");
+  assert.equal(emptyRes.openPanel, null);
+  assert.equal(emptyRes.logs[0].text, "Your inventory is empty.");
+});
+
+test("CommandHistory iterates previous/next commands and caps at 30 entries", () => {
+  const history = new CommandHistory(30);
+  assert.equal(history.previous("draft"), null);
+
+  for (let i = 1; i <= 35; i++) {
+    history.push(`cmd-${i}`);
+  }
+  assert.equal(history.entries.length, 30);
+  assert.equal(history.entries[0], "cmd-6");
+  assert.equal(history.entries[29], "cmd-35");
+
+  assert.equal(history.previous("unsent"), "cmd-35");
+  assert.equal(history.previous(), "cmd-34");
+  assert.equal(history.next(), "cmd-35");
+  assert.equal(history.next(), "unsent");
+  assert.equal(history.next(), null);
+});
+
+test("starter-village cell descriptions have at least 3 sentences", () => {
+  const catalogs = loadTestCatalogs();
+  const worldData = loadJson("data/worlds/starter-village/world.json");
+  const buildingsData = loadJson("data/worlds/starter-village/buildings.json");
+  const world = new World(worldData, buildingsData, catalogs.props, catalogs.npcs);
+
+  const countSentences = (text) =>
+    String(text || "")
+      .split(/[.!?]+/)
+      .map((s) => s.trim())
+      .filter(Boolean).length;
+
+  for (let y = 0; y < world.height; y++) {
+    for (let x = 0; x < world.width; x++) {
+      const cell = world.getCell(x, y);
+      assert.ok(
+        countSentences(cell.description) >= 3,
+        `Expected >= 3 sentences at (${x},${y}), got: ${cell.description}`
+      );
+    }
+  }
+});
+
+test("InlineDialogView numbers choices and selects responses via numeric input", () => {
+  const catalogs = loadTestCatalogs();
+  const dialogData = loadJson("data/dialogs/tavern-keeper.json");
+  const player = createPlayer({
+    name: "Aria",
+    race: catalogs.races[0],
+    cls: catalogs.classes[0],
+    attributes: { STR: 10, DEX: 10, CON: 10, INT: 10, WIS: 10, CHA: 14 },
+    skills: ["persuasion"],
+    itemsCatalog: catalogs.items,
+  });
+
+  const makeEl = (tag = "div") => ({
+    tagName: tag,
+    className: "",
+    textContent: "",
+    hidden: false,
+    children: [],
+    set innerHTML(val) {
+      if (val === "") this.children = [];
+    },
+    appendChild(child) {
+      this.children.push(child);
+    },
+    addEventListener() {},
+  });
+
+  const prevDoc = globalThis.document;
+  globalThis.document = { createElement: (tag) => makeEl(tag) };
+  try {
+    const container = makeEl("div");
+    container.hidden = true;
+    const logs = [];
+    const view = new InlineDialogView(container, catalogs, {
+      onLog: (text) => logs.push(text),
+    });
+
+    view.open(dialogData, player);
+    assert.equal(view.isActive(), true);
+    assert.equal(container.hidden, false);
+
+    const choicesWrap = container.children.find((c) => c.className === "dialog-choices");
+    assert.ok(choicesWrap);
+    assert.ok(choicesWrap.children[0].textContent.startsWith("1. "));
+    assert.ok(choicesWrap.children[1].textContent.startsWith("2. "));
+
+    // Out-of-range number keeps dialog open with hint
+    view.handleInput("99");
+    assert.equal(view.isActive(), true);
+    assert.match(view.hintText, /Invalid choice/);
+
+    // Valid number advances to node "goblins"
+    view.handleInput("1");
+    assert.equal(view.isActive(), true);
+    assert.equal(view.runner.currentNodeId, "goblins");
+
+    // "leave" closes the dialog
+    view.handleInput("leave");
+    assert.equal(view.isActive(), false);
+    assert.equal(container.hidden, true);
+  } finally {
+    globalThis.document = prevDoc;
+  }
 });

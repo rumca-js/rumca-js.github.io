@@ -1,8 +1,7 @@
 /**
- * Closable modal windows for Stats, Inventory/Equipment, Commands Help, and NPC Dialogs (with graph viewer).
+ * Closable modal windows for Stats, Inventory/Equipment, Commands Help, and Game Menu.
  */
 import { attrModifier } from "../engine/combat.js";
-import { DialogRunner } from "../engine/dialog.js";
 
 export class WindowManager {
   constructor({ catalogs, onCommand, onRefresh }) {
@@ -151,77 +150,5 @@ export class WindowManager {
       wrap.appendChild(btn);
     }
     this.#open("Game Menu", wrap);
-  }
-
-  showDialog(dialogData, player, logView) {
-    const runner = new DialogRunner(
-      dialogData,
-      player,
-      this.catalogs.skills,
-      this.catalogs.items
-    );
-
-    const renderNode = () => {
-      const node = runner.getCurrentNode();
-      if (!node) {
-        this.close();
-        this.onRefresh();
-        return;
-      }
-      const wrap = document.createElement("div");
-      const p = document.createElement("p");
-      p.textContent = node.text;
-      wrap.appendChild(p);
-
-      const choicesDiv = document.createElement("div");
-      choicesDiv.className = "dialog-choices";
-      const visible = (node.choices || []).filter((c) => runner.isChoiceVisible(c));
-
-      visible.forEach((choice, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "btn";
-        btn.textContent = choice.label;
-        btn.addEventListener("click", () => {
-          const res = runner.choose(idx);
-          for (const msg of res.logs) {
-            logView.append(msg, "info");
-          }
-          if (res.ended) {
-            this.close();
-            this.onRefresh();
-          } else {
-            renderNode();
-          }
-        });
-        choicesDiv.appendChild(btn);
-      });
-      wrap.appendChild(choicesDiv);
-
-      const graphBtn = document.createElement("button");
-      graphBtn.className = "btn btn-sm";
-      graphBtn.style.marginTop = "0.75rem";
-      graphBtn.textContent = "View Dialog Diagram";
-      const graphPre = document.createElement("pre");
-      graphPre.className = "dialog-graph";
-      graphPre.hidden = true;
-      graphPre.textContent = Object.entries(dialogData.nodes)
-        .map(([id, n]) => {
-          const edges = (n.choices || [])
-            .map((c) => `  --[${c.label}]--> ${c.next || "END"}`)
-            .join("\n");
-          return `[${id}]\n${edges}`;
-        })
-        .join("\n\n");
-
-      graphBtn.addEventListener("click", () => {
-        graphPre.hidden = !graphPre.hidden;
-      });
-      wrap.appendChild(graphBtn);
-      wrap.appendChild(graphPre);
-
-      this.#open(dialogData.npcName || "Conversation", wrap);
-    };
-
-    renderNode();
   }
 }

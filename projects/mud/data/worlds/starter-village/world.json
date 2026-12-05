@@ -6,15 +6,15 @@
   "spawn": { "x": 3, "y": 3 },
   "defaultAmbient": "wind",
   "legend": {
-    ".": { "terrain": "grass", "passable": true, "description": "Soft grass and packed earth stretch beneath an open sky." },
-    ",": { "terrain": "floor", "passable": true, "description": "Worn wooden floorboards creak softly underfoot." },
-    "=": { "terrain": "road", "passable": true, "description": "A cobblestone village path winds between buildings." },
-    "#": { "terrain": "wall", "passable": false, "description": "A thick timber-and-stone wall bars passage." },
-    "~": { "terrain": "water", "passable": false, "description": "Cool, dark brook water rushes past." },
-    "T": { "terrain": "tree", "passable": false, "prop": "tree", "description": "A tall oak tree with rough, knotted bark." },
-    "+": { "terrain": "floor", "passable": false, "prop": "door", "description": "A sturdy wooden door with an iron latch." },
-    "h": { "terrain": "floor", "passable": true, "prop": "chair", "description": "A wooden chair sits ready for a weary traveler." },
-    "W": { "terrain": "floor", "passable": false, "prop": "wardrobe", "description": "A heavy oak wardrobe stands against the wall." }
+    ".": { "terrain": "grass", "passable": true, "description": "Soft wild grass and packed earth stretch beneath an open sky. A cool breeze carries the scent of pine needles and damp moss from the surrounding woods. Wildflowers sway along the edges of the clearing, and distant birdcalls echo across the valley." },
+    ",": { "terrain": "floor", "passable": true, "description": "Worn wooden floorboards creak softly underfoot, polished smooth by years of heavy boots and spilled tankards. Lantern light catches the grain of the timber and the brass nails along each plank. Dust motes drift lazily in the warm indoor air." },
+    "=": { "terrain": "road", "passable": true, "description": "A well-trodden cobblestone path winds between Oakhollow's timber cottages, its smooth stones worn pale by carts and travelers. Tufts of clover poke through the narrow cracks between the stones. Lantern posts along the verge cast a steady, welcoming glow." },
+    "#": { "terrain": "wall", "passable": false, "description": "A thick timber-and-stone wall bars passage, its chinked mortar weathered by wind and rain. Heavy oak beams brace the stonework from within. Patches of pale lichen cling to the shaded lower stones." },
+    "~": { "terrain": "water", "passable": false, "description": "Cool, dark brook water rushes past over smooth river stones, chuckling softly along the mossy bank. Silver ripples catch the sky as fallen leaves spin downstream. A damp, earthy chill rises from the swift current." },
+    "T": { "terrain": "tree", "passable": false, "prop": "tree", "description": "A towering old oak rises with rough, knotted bark and a dense canopy of whispering leaves. Thick roots twist deep into the mossy earth around its trunk. Filtered sunlight dapples the ground beneath its sprawling boughs." },
+    "+": { "terrain": "floor", "passable": false, "prop": "door", "description": "A sturdy iron-bound timber door set into a heavy frame, fitted with a tarnished brass latch. Scratches around the keyhole speak of countless hands hurrying through. Cold drafts whisper along the threshold beneath it." },
+    "h": { "terrain": "floor", "passable": true, "prop": "chair", "description": "A high-backed wooden chair sits beside a scarred table, offering a welcome place to rest. Its smooth armrests are darkened from decades of weary travelers leaning in. The faint warmth of the nearby hearth reaches even here." },
+    "W": { "terrain": "floor", "passable": false, "prop": "wardrobe", "description": "A heavy oak wardrobe stands against the wall, its carved doors fastened with iron hinges. The scent of cedar and old wool clings to its panels. Brass corner brackets gleam faintly in the dim room light." }
   },
   "rows": [
     "################",
@@ -32,20 +32,21 @@
   ],
   "cells": {
     "3,2": {
-      "description": "A cozy corner of The Rusty Tankard beside a wooden chair."
+      "description": "A cozy corner of The Rusty Tankard beside a scarred wooden chair. Amber candlelight dances across pewter mugs, and the low murmur of tavern warmth settles around you. Carved initials cover the nearby tabletop, left behind by generations of passing adventurers."
     },
     "6,2": {
-      "description": "The tavern's side door leading out toward the village square."
+      "description": "You stand at the tavern's eastern side door. Through the cracks in the timber, cool village air drifts in from the open square beyond. A brass bell hangs silent above the lintel, ready to announce anyone who steps outside."
     },
     "3,4": {
-      "description": "The main front door of The Rusty Tankard."
+      "description": "You stand at the main front threshold of The Rusty Tankard. Muddy bootprints mark the floorboards where travelers step in from the cobblestone road. Above the doorframe, a painted sign creaks gently in the wind."
     },
     "5,6": {
-      "description": "The bustling center of Oakhollow square. Lanterns sway in the breeze.",
+      "description": "The bustling heart of Oakhollow Square opens out around you. Wrought-iron lanterns sway gently in the breeze above weathered cobblestones, and the village well stands nearby. Merchants' crates and chalked notice boards line the edges of the square."
+    ,
       "items": ["iron-axe"]
     },
     "11,4": {
-      "description": "A shadowy clearing at the edge of the eastern woods.",
+      "description": "A shadowy clearing opens at the edge of the eastern woods. Thick roots twist through fallen leaves, and the canopy overhead dims the daylight to a quiet green gloom. Broken twigs and faint bootprints in the damp loam suggest something passed here recently.",
       "activator": {
         "type": "trap",
         "dc": 12,
@@ -56,7 +57,7 @@
       }
     },
     "13,8": {
-      "description": "An ancient mossy stone shrine stands among the oaks.",
+      "description": "An ancient, moss-draped stone shrine stands in a hushed glade among the oaks. Faint geometric carvings wrap its weathered plinth, smelling of rain-washed stone and wild herbs. Even the forest wind seems to drop to a whisper near its mossy steps.",
       "activator": {
         "type": "light",
         "message": "As you step near the shrine, warm golden runes flare to life, illuminating the clearing!",
@@ -66,7 +67,7 @@
       "items": ["mana-potion"]
     },
     "10,6": {
-      "description": "A narrow dirt trail entering the eastern forest.",
+      "description": "A narrow dirt trail slips away from the village cobblestones into the eastern forest. Deep cart ruts give way to fern-choked earth and the rustle of unseen branches. Beyond the first bend, the tree trunks crowd close and the village lanterns fade from view.",
       "activator": {
         "type": "spawn_npc",
         "npcId": "goblin-scout",

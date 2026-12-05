@@ -101,3 +101,52 @@ export function parseCommand(rawInput) {
       return { type: "unknown", verb, rest, raw: trimmed };
   }
 }
+
+export class CommandHistory {
+  constructor(maxSize = 30) {
+    this.maxSize = maxSize;
+    this.entries = [];
+    this.index = -1;
+    this.draft = "";
+  }
+
+  push(raw) {
+    const cmd = String(raw || "").trim();
+    if (!cmd) return;
+    if (this.entries[this.entries.length - 1] !== cmd) {
+      this.entries.push(cmd);
+      if (this.entries.length > this.maxSize) {
+        this.entries.shift();
+      }
+    }
+    this.resetCursor();
+  }
+
+  resetCursor() {
+    this.index = -1;
+    this.draft = "";
+  }
+
+  previous(currentInput = "") {
+    if (!this.entries.length) return null;
+    if (this.index === -1) {
+      this.draft = currentInput;
+      this.index = this.entries.length - 1;
+    } else if (this.index > 0) {
+      this.index -= 1;
+    }
+    return this.entries[this.index];
+  }
+
+  next() {
+    if (this.index === -1) return null;
+    if (this.index < this.entries.length - 1) {
+      this.index += 1;
+      return this.entries[this.index];
+    }
+    this.index = -1;
+    const restored = this.draft;
+    this.draft = "";
+    return restored;
+  }
+}

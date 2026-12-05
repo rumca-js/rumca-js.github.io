@@ -4,7 +4,7 @@
       "id": "rusty-tankard",
       "name": "The Rusty Tankard",
       "bounds": { "x": 0, "y": 0, "w": 7, "h": 5 },
-      "floorDescription": "Warm hearthlight flickers across the tavern's worn floorboards. The scent of spiced stew lingers."
+      "floorDescription": "Warm hearthlight flickers across the tavern's worn oak floorboards, casting long shadows between sturdy tables. The rich scent of spiced stew, toasted bread, and aged ale hangs in the smoky air while timber rafters creak overhead. Faint laughter and the clink of pewter tankards drift from the hearth, making this a welcome refuge from the road."
     }
   ]
 }

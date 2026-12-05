@@ -3,6 +3,7 @@
  */
 import { AudioEngine } from "./engine/audio.js";
 import { GameEngine } from "./engine/game.js";
+import { CommandHistory } from "./engine/parser.js";
 import {
   hasSavedGame,
   loadGameState,
@@ -13,6 +14,7 @@ import {
 import { World } from "./engine/world.js";
 import { renderMap } from "./renderers/renderer.js";
 import { CharacterCreator } from "./ui/creator.js";
+import { InlineDialogView } from "./ui/dialog-view.js";
 import { LogView } from "./ui/narrative-view.js";
 import { WindowManager } from "./ui/windows.js";
 
@@ -130,7 +132,7 @@ async function init() {
 
     if (res.startDialog) {
       const dialogData = await fetchJson(`data/dialogs/${res.startDialog}.json`);
-      windows.showDialog(dialogData, game.player, logView);
+      inlineDialog.open(dialogData, game.player);
     }
 
     const cell = game.world.getCell(game.player.x, game.player.y);
@@ -143,6 +145,16 @@ async function init() {
     onCommand: runCommand,
     onRefresh: refreshUI,
   });
+
+  const inlineDialog = new InlineDialogView(
+    document.getElementById("inline-dialog"),
+    catalogs,
+    {
+      onRefresh: refreshUI,
+      onLog: (text, kind) => logView.append(text, kind),
+      onFocusInput: () => document.getElementById("command-input").focus(),
+    }
+  );
 
   const startWorld = async (player, savedNpcs = null) => {
     const [worldData, buildingsData] = await Promise.all([
@@ -157,6 +169,7 @@ async function init() {
       }
     }
     game = new GameEngine({ world, player, catalogs });
+    inlineDialog.close();
     logView.clear();
     logView.append(`Welcome to ${world.name}, ${player.name}. Type "help" for commands.`, "success");
     showScreen("screen-game");
@@ -229,12 +242,14 @@ async function init() {
   // Game UI controls
   const cmdInput = document.getElementById("command-input");
   const suggestionsEl = document.getElementById("command-suggestions");
+  const cmdHistory = new CommandHistory(30);
   let activeSuggestionIdx = -1;
   let currentSuggestions = [];
 
   const renderSuggestions = () => {
-    if (!game) {
+    if (!game || inlineDialog.isActive()) {
       suggestionsEl.hidden = true;
+      suggestionsEl.innerHTML = "";
       return;
     }
     currentSuggestions = game.getSuggestions(cmdInput.value);
@@ -261,9 +276,27 @@ async function init() {
     suggestionsEl.hidden = false;
   };
 
-  cmdInput.addEventListener("input", renderSuggestions);
+  cmdInput.addEventListener("input", () => {
+    cmdHistory.resetCursor();
+    renderSuggestions();
+  });
   cmdInput.addEventListener("keydown", (e) => {
-    if (suggestionsEl.hidden || !currentSuggestions.length) return;
+    if (suggestionsEl.hidden || !currentSuggestions.length) {
+      if (e.key === "ArrowUp") {
+        const prev = cmdHistory.previous(cmdInput.value);
+        if (prev !== null) {
+          e.preventDefault();
+          cmdInput.value = prev;
+        }
+      } else if (e.key === "ArrowDown") {
+        const nxt = cmdHistory.next();
+        if (nxt !== null) {
+          e.preventDefault();
+          cmdInput.value = nxt;
+        }
+      }
+      return;
+    }
     if (e.key === "ArrowDown" || e.key === "ArrowRight") {
       e.preventDefault();
       activeSuggestionIdx = (activeSuggestionIdx + 1) % currentSuggestions.length;
@@ -297,6 +330,11 @@ async function init() {
     const val = cmdInput.value;
     cmdInput.value = "";
     renderSuggestions();
+    if (inlineDialog.isActive()) {
+      inlineDialog.handleInput(val);
+      return;
+    }
+    cmdHistory.push(val);
     runCommand(val);
   });
 
@@ -322,6 +360,7 @@ async function init() {
         showScreen("screen-options");
       },
       onQuit: () => {
+        inlineDialog.close();
         game = null;
         audio.setAmbient(null);
         continueBtn.hidden = !hasSavedGame();
@@ -330,11 +369,14 @@ async function init() {
     });
   };
 
-  // Keyboard shortcuts for windows (Escape closes modal, or opens Game Menu)
+  // Keyboard shortcuts for windows (Escape closes modal/dialog, or opens Game Menu)
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (windows.isOpen()) {
       windows.close();
+      document.getElementById("command-input").focus();
+    } else if (inlineDialog.isActive()) {
+      inlineDialog.close();
       document.getElementById("command-input").focus();
     } else if (document.getElementById("screen-game").classList.contains("active")) {
       openPauseMenu();

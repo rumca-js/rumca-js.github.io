@@ -69,6 +69,7 @@ It is a mud game
  - per-entity `acceptedCommands`: incompatible `<verb> <target>` combinations (e.g. `open Iron Sword`) return `"You cannot <verb> <target>."`
  - inventory actions: supports `equip`, `unequip`, `use`, and `drop` (both typed and via Inventory window buttons); dropped items last 10 turns on the ground
  - story & authoring docs: `markdown/STORY.md` (premise, character arc, areas) and `markdown/CONTENT_GUIDE.md` (JSON schemas)
+ - cell descriptions: all cell, terrain legend, building floor, and dynamic cell descriptions (e.g. chopped tree stumps) must be at least 3 sentences long
 
 # Decisions to be resolved
  - how many characters or items be on a cell?
