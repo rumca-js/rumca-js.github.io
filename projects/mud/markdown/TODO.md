@@ -2,4 +2,5 @@
 
 # TODO
  - describe magic system
- - describe weapons 
+ - describe weapons
+ - more books, stuff on each cell
