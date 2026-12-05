@@ -6,3 +6,4 @@
  - more books, stuff on each cell
  - should each character have unique id?
  - więcej przedmiotów. przynajmniej 1 na 9 kratek. vary, kamienie, krzaki, jabłko, galazka, spójne z niedalekim miejscami, npcami
+ - każda scena ma bazę z rzeczami?
