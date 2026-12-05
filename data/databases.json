@@ -1,67 +1,67 @@
 [
   {
-     "url" : "https://rumca-js.github.io/data/lists/news_tech.opml",
-     "title" : "Tech News",
-     "date_updated": "2026-10-07T14:23:00Z"
+    "url": "https://rumca-js.github.io/data/lists/news_tech.opml",
+    "title": "Tech News",
+    "date_updated": "2026-10-07T14:23:00Z"
   },
   {
-     "url" : "https://rumca-js.github.io/data/lists/news_world.opml",
-     "title" : "World News",
-     "date_updated": "2026-09-21T22:36:00Z"
+    "url": "https://rumca-js.github.io/data/lists/news_world.opml",
+    "title": "World News",
+    "date_updated": "2026-09-21T22:36:00Z"
   },
   {
-     "url" : "https://rumca-js.github.io/data/lists/science.opml",
-     "title" : "Science",
-     "date_updated": "2026-10-07T14:23:00Z"
+    "url": "https://rumca-js.github.io/data/lists/science.opml",
+    "title": "Science",
+    "date_updated": "2026-10-07T14:23:00Z"
   },
   {
-     "url" : "https://rumca-js.github.io/data/feeds.db.zip",
-     "title" : "Feeds",
-     "date_updated": "2026-11-11T19:00:00Z"
+    "url": "https://rumca-js.github.io/data/feeds.db.zip",
+    "title": "Feeds",
+    "date_updated": "2026-12-05T10:42:51Z"
   },
   {
-     "url" : "https://rumca-js.github.io/data/top.db.zip",
-     "title" : "Top domains",
-     "date_updated": "2026-11-26T19:00:00Z"
+    "url": "https://rumca-js.github.io/data/top.db.zip",
+    "title": "Top domains",
+    "date_updated": "2026-12-05T10:42:56Z"
   },
   {
-     "url" : "https://github.com/rumca-js/rumca-js.github.io/releases/download/1.0.0/youtube.db.zip",
-     "title" : "YouTube channels",
-     "date_updated": "2026-11-11T19:00:00Z"
+    "url": "https://github.com/rumca-js/rumca-js.github.io/releases/download/1.0.0/youtube.db.zip",
+    "title": "YouTube channels",
+    "date_updated": "2026-12-05T10:42:55Z"
   },
   {
-     "url" : "https://rumca-js.github.io/data/books.db.zip",
-     "title" : "Books",
-     "date_updated": "2026-10-04T22:36:00Z"
+    "url": "https://rumca-js.github.io/data/books.db.zip",
+    "title": "Books",
+    "date_updated": "2026-12-05T10:42:50Z"
   },
   {
-     "url" : "https://rumca-js.github.io/data/memes.db.zip",
-     "title" : "Memes",
-     "date_updated": "2026-08-28T22:36:00Z"
+    "url": "https://rumca-js.github.io/data/memes.db.zip",
+    "title": "Memes",
+    "date_updated": "2026-12-05T10:42:51Z"
   },
   {
-     "url" : "https://rumca-js.github.io/data/movies.db.zip",
-     "title" : "Movies",
-     "date_updated": "2026-11-11T19:00:00Z"
+    "url": "https://rumca-js.github.io/data/movies.db.zip",
+    "title": "Movies",
+    "date_updated": "2026-12-05T10:42:51Z"
   },
   {
-     "url" : "https://rumca-js.github.io/data/music.db.zip",
-     "title" : "Music",
-     "date_updated": "2026-11-11T19:00:00Z"
+    "url": "https://rumca-js.github.io/data/music.db.zip",
+    "title": "Music",
+    "date_updated": "2026-12-05T10:42:51Z"
   },
   {
-     "url" : "https://rumca-js.github.io/data/bookmarks.db.zip",
-     "title" : "Bookmarks",
-     "date_updated": "2026-08-28T22:36:00Z"
+    "url": "https://rumca-js.github.io/data/bookmarks.db.zip",
+    "title": "Bookmarks",
+    "date_updated": "2026-08-28T22:36:00Z"
   },
   {
-     "url" : "https://rumca-js.github.io/data/awesomelists.db.zip",
-     "title" : "Awesome lists links",
-     "date_updated": "2026-11-26T19:00:00Z"
+    "url": "https://rumca-js.github.io/data/awesomelists.db.zip",
+    "title": "Awesome lists links",
+    "date_updated": "2026-12-05T10:42:50Z"
   },
   {
-     "url" : "https://rumca-js.github.io/data/lists/youtube.sources",
-     "title" : "YouTube channels",
-     "date_updated": "2026-09-21T22:36:00Z"
+    "url": "https://rumca-js.github.io/data/lists/youtube.sources",
+    "title": "YouTube channels",
+    "date_updated": "2026-09-21T22:36:00Z"
   }
 ]
