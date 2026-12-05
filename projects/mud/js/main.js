@@ -164,7 +164,7 @@ async function init() {
       logView.append(desc, "info");
       logView.setLastOutput(raw, [
         { text: transitionMsg, kind: "success" },
-        { text: desc, kind: "info" },
+        { text: desc, kind: "info", isCellDescription: true },
       ]);
     }
 

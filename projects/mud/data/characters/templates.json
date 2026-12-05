@@ -32,6 +32,7 @@
     "name": "Village Guard",
     "race": "Human",
     "glyph": "H",
+    "role": "guard",
     "aggressiveness": "neutral",
     "hp": 20,
     "ac": 14,
@@ -40,6 +41,21 @@
     "xp": 30,
     "loot": ["iron-sword"],
     "description": "A watchman in chainmail keeping an eye on the village gate."
+  },
+  {
+    "id": "sanctuary-warden",
+    "name": "Sanctuary Warden",
+    "race": "Elf",
+    "glyph": "W",
+    "role": "guard",
+    "aggressiveness": "neutral",
+    "hp": 22,
+    "ac": 14,
+    "attackBonus": 4,
+    "damage": "1d8+1",
+    "xp": 35,
+    "loot": ["druid-staff"],
+    "description": "An elven grove warden in bark-weave armor, watching over the orchard."
   },
   {
     "id": "blighted-sapling",

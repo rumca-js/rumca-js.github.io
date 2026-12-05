@@ -400,7 +400,7 @@ export class GameEngine {
         result.sounds.push("ui");
         return result;
       case "look":
-        result.logs.push({ text: this.describeCurrentCell(), kind: "info" });
+        result.logs.push({ text: this.describeCurrentCell(), kind: "info", isCellDescription: true });
         return result;
       case "move":
         this.#handleMove(cmd, result);
@@ -526,7 +526,7 @@ export class GameEngine {
     this.player.y = ny;
     result.sounds.push("step");
     result.turnAdvanced = true;
-    result.logs.push({ text: this.describeCurrentCell(), kind: "info" });
+    result.logs.push({ text: this.describeCurrentCell(), kind: "info", isCellDescription: true });
 
     this.#triggerActivator(targetCell, result);
   }
@@ -935,7 +935,7 @@ export class GameEngine {
       target.hp = Math.max(0, target.hp - atk.damage);
       result.sounds.push("hit");
       result.logs.push({
-        text: `You strike ${target.name} with ${weapon?.name || "your fists"} (d20:${atk.d20} -> ${atk.attackRoll} vs AC ${atk.targetAc}) for ${atk.damage} damage!${atk.isCrit ? " CRITICAL!" : ""}`,
+        text: `You strike ${target.name} with ${weapon?.name || "your fists"} for ${atk.damage} damage!${atk.isCrit ? " CRITICAL!" : ""} ${target.name} (${target.hp}/${target.maxHp} HP)`,
         kind: "success",
       });
       if (target.hp <= 0) {
@@ -944,7 +944,7 @@ export class GameEngine {
     } else {
       result.sounds.push("miss");
       result.logs.push({
-        text: `You swing at ${target.name} (d20:${atk.d20} -> ${atk.attackRoll} vs AC ${atk.targetAc}) and miss!`,
+        text: `You swing at ${target.name} with ${weapon?.name || "your fists"} and miss! ${target.name} (${target.hp}/${target.maxHp} HP)`,
         kind: "warn",
       });
     }
@@ -990,7 +990,7 @@ export class GameEngine {
     result.sounds.push("spell");
     result.turnAdvanced = true;
     result.logs.push({
-      text: `You cast ${spell.name} at ${target.name} for ${dmg} arcane damage!`,
+      text: `You cast ${spell.name} at ${target.name} for ${dmg} arcane damage! ${target.name} (${target.hp}/${target.maxHp} HP)`,
       kind: "success",
     });
     if (target.hp <= 0) {
@@ -998,23 +998,30 @@ export class GameEngine {
     }
   }
 
-  #handleNpcDefeated(npc, result) {
+  #handleNpcDefeated(npc, result, { grantXpToPlayer = true } = {}) {
     npc.alive = false;
     const cell = this.world.getCell(npc.x, npc.y);
     if (cell) cell.skull = true;
     for (const lootId of npc.loot || []) {
       cell?.items.push({ id: lootId, ttl: 10 });
     }
-    const gainedXp = npc.xp || 20;
-    const levelsGained = grantXp(this.player, gainedXp);
-    result.logs.push({
-      text: `${npc.name} is defeated! (+${gainedXp} XP)`,
-      kind: "success",
-    });
-    if (levelsGained > 0) {
+    if (grantXpToPlayer) {
+      const gainedXp = npc.xp || 20;
+      const levelsGained = grantXp(this.player, gainedXp);
       result.logs.push({
-        text: `Level up! You reached Level ${this.player.level} (+${levelsGained} attribute point${levelsGained > 1 ? "s" : ""}).`,
+        text: `${npc.name} is defeated! (+${gainedXp} XP)`,
         kind: "success",
+      });
+      if (levelsGained > 0) {
+        result.logs.push({
+          text: `Level up! You reached Level ${this.player.level} (+${levelsGained} attribute point${levelsGained > 1 ? "s" : ""}).`,
+          kind: "success",
+        });
+      }
+    } else {
+      result.logs.push({
+        text: `${npc.name} is defeated!`,
+        kind: "info",
       });
     }
   }
@@ -1047,43 +1054,104 @@ export class GameEngine {
     result.logs.push({ text: `You whisper to ${npc.name}: "${cmd.message}"`, kind: "system" });
   }
 
+  #moveNpcToward(npc, targetX, targetY) {
+    const dx = Math.sign(targetX - npc.x);
+    const dy = Math.sign(targetY - npc.y);
+    const candidates =
+      Math.abs(targetX - npc.x) >= Math.abs(targetY - npc.y)
+        ? [
+            [npc.x + dx, npc.y],
+            [npc.x, npc.y + dy],
+          ]
+        : [
+            [npc.x, npc.y + dy],
+            [npc.x + dx, npc.y],
+          ];
+    for (const [tx, ty] of candidates) {
+      if ((tx !== this.player.x || ty !== this.player.y) && this.world.isPassable(tx, ty)) {
+        npc.x = tx;
+        npc.y = ty;
+        return true;
+      }
+    }
+    return false;
+  }
+
   #runNearbyNpcTurns(result) {
     const activeNpcs = this.world.getNearbyNpcs(this.player.x, this.player.y, 6);
+    const dist = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+
     for (const npc of activeNpcs) {
-      if (!npc.alive || npc.aggressiveness !== "hostile") continue;
-      const dist = Math.abs(npc.x - this.player.x) + Math.abs(npc.y - this.player.y);
-      if (dist === 1) {
-        const atk = resolveAttack(npc, this.player, null, this.rng);
-        if (atk.hit) {
-          this.player.hp = Math.max(0, this.player.hp - atk.damage);
-          result.sounds.push("hit");
-          result.logs.push({
-            text: `${npc.name} strikes you for ${atk.damage} damage! (${this.player.hp}/${this.player.maxHp} HP)`,
-            kind: "danger",
-          });
+      if (!npc.alive) continue;
+
+      if (npc.role === "guard" && npc.aggressiveness !== "hostile") {
+        const hostiles = this.world.npcs
+          .filter((h) => h.alive && h.aggressiveness === "hostile" && dist(npc, h) <= 5)
+          .sort((a, b) => dist(npc, a) - dist(npc, b));
+        const target = hostiles[0];
+        if (!target) continue;
+
+        if (dist(npc, target) === 1) {
+          const atk = resolveAttack(npc, target, null, this.rng);
+          if (atk.hit) {
+            target.hp = Math.max(0, target.hp - atk.damage);
+            result.sounds.push("hit");
+            result.logs.push({
+              text: `${npc.name} strikes ${target.name} for ${atk.damage} damage! ${target.name} (${target.hp}/${target.maxHp} HP)`,
+              kind: "info",
+            });
+            if (target.hp <= 0) {
+              this.#handleNpcDefeated(target, result, { grantXpToPlayer: false });
+            }
+          } else {
+            result.logs.push({ text: `${npc.name} swings at ${target.name} and misses.`, kind: "system" });
+          }
         } else {
-          result.logs.push({ text: `${npc.name} lunges at you and misses.`, kind: "system" });
+          this.#moveNpcToward(npc, target.x, target.y);
         }
-      } else if (dist <= 5) {
-        const dx = Math.sign(this.player.x - npc.x);
-        const dy = Math.sign(this.player.y - npc.y);
-        const candidates =
-          Math.abs(this.player.x - npc.x) >= Math.abs(this.player.y - npc.y)
-            ? [
-                [npc.x + dx, npc.y],
-                [npc.x, npc.y + dy],
-              ]
-            : [
-                [npc.x, npc.y + dy],
-                [npc.x + dx, npc.y],
-              ];
-        for (const [tx, ty] of candidates) {
-          if ((tx !== this.player.x || ty !== this.player.y) && this.world.isPassable(tx, ty)) {
-            npc.x = tx;
-            npc.y = ty;
-            break;
+        continue;
+      }
+
+      if (npc.aggressiveness !== "hostile") continue;
+
+      const nearbyGuards = this.world.npcs
+        .filter((g) => g.alive && g.role === "guard" && g.aggressiveness !== "hostile" && dist(npc, g) <= 5)
+        .sort((a, b) => dist(npc, a) - dist(npc, b));
+      const playerDist = dist(npc, this.player);
+      const guard = nearbyGuards[0];
+      const target = guard && dist(npc, guard) < playerDist ? guard : this.player;
+      const targetDist = dist(npc, target);
+
+      if (targetDist === 1) {
+        const atk = resolveAttack(npc, target, null, this.rng);
+        if (target === this.player) {
+          if (atk.hit) {
+            this.player.hp = Math.max(0, this.player.hp - atk.damage);
+            result.sounds.push("hit");
+            result.logs.push({
+              text: `${npc.name} strikes you for ${atk.damage} damage! (${this.player.hp}/${this.player.maxHp} HP)`,
+              kind: "danger",
+            });
+          } else {
+            result.logs.push({ text: `${npc.name} lunges at you and misses.`, kind: "system" });
+          }
+        } else {
+          if (atk.hit) {
+            target.hp = Math.max(0, target.hp - atk.damage);
+            result.sounds.push("hit");
+            result.logs.push({
+              text: `${npc.name} strikes ${target.name} for ${atk.damage} damage! ${target.name} (${target.hp}/${target.maxHp} HP)`,
+              kind: "system",
+            });
+            if (target.hp <= 0) {
+              this.#handleNpcDefeated(target, result, { grantXpToPlayer: false });
+            }
+          } else {
+            result.logs.push({ text: `${npc.name} lunges at ${target.name} and misses.`, kind: "system" });
           }
         }
+      } else if (targetDist <= 5) {
+        this.#moveNpcToward(npc, target.x, target.y);
       }
     }
   }

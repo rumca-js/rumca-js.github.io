@@ -572,10 +572,18 @@ test("LogView.setLastOutput populates dedicated last command output container", 
     const lastEl = makeNode();
     const view = new LogView(logEl, bannerEl, lastEl);
 
-    view.setLastOutput("look", [{ text: "Soft wild grass.", kind: "info" }]);
+    view.setLastOutput("look", [
+      { text: "Soft wild grass.", kind: "info", isCellDescription: true },
+      { text: "You spot a glint of gold.", kind: "success" },
+    ]);
     assert.equal(lastEl.hidden, false);
     assert.equal(lastEl.children.length, 2);
     assert.match(lastEl.children[0].textContent, /Last Command: > look/);
+    assert.equal(lastEl.children[1].children[0].textContent, "You spot a glint of gold.");
+
+    view.setLastOutput("n", [{ text: "Soft wild grass.", kind: "info", isCellDescription: true }]);
+    assert.equal(lastEl.hidden, true);
+    assert.equal(lastEl.children.length, 0);
 
     view.clear();
     assert.equal(lastEl.hidden, true);
@@ -583,4 +591,38 @@ test("LogView.setLastOutput populates dedicated last command output container", 
   } finally {
     globalThis.document = prevDoc;
   }
+});
+
+test("guards join the fight against nearby hostile mobs", () => {
+  const catalogs = loadTestCatalogs();
+  const worldData = loadJson("data/worlds/starter-village/world.json");
+  const buildingsData = loadJson("data/worlds/starter-village/buildings.json");
+  const world = new World(worldData, buildingsData, catalogs.props, catalogs.npcs);
+
+  const player = createPlayer({
+    name: "Watcher",
+    race: catalogs.races[0],
+    cls: catalogs.classes[0],
+    attributes: { STR: 10, DEX: 10, CON: 10, INT: 10, WIS: 10, CHA: 10 },
+    skills: ["athletics"],
+    itemsCatalog: catalogs.items,
+  });
+
+  const guard = world.npcs.find((n) => n.id === "wandering-guard");
+  const goblin = world.npcs.find((n) => n.id === "goblin-scout");
+  assert.equal(guard.role, "guard");
+
+  // Place player nearby so NPCs are active, and place goblin adjacent to guard
+  player.x = 7;
+  player.y = 6;
+  guard.x = 8;
+  guard.y = 6;
+  goblin.x = 9;
+  goblin.y = 6;
+  const initialGoblinHp = goblin.hp;
+
+  const engine = new GameEngine({ world, player, catalogs, rng: () => 0.9 });
+  const res = engine.execute("w"); // advances turn
+  assert.ok(goblin.hp < initialGoblinHp || !goblin.alive);
+  assert.ok(res.logs.some((l) => l.text.includes("Village Guard strikes Goblin Scout")));
 });

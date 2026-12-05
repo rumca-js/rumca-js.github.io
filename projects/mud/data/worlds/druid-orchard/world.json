@@ -59,6 +59,7 @@
   "spawns": [
     { "npcId": "sylvan", "x": 4, "y": 3 },
     { "npcId": "lyra", "x": 6, "y": 7 },
+    { "npcId": "sanctuary-warden", "x": 8, "y": 6 },
     { "npcId": "blighted-sapling", "x": 11, "y": 5 },
     { "npcId": "blighted-sapling", "x": 11, "y": 9 },
     { "npcId": "corrupted-druid", "x": 13, "y": 6 }
