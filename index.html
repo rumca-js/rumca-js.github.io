@@ -1,17 +1,16 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <title>rumca-js site</title>
 
-        <link rel="stylesheet"  href="styles/index.css?v=2">
+        <link rel="stylesheet" href="styles/index.css?v=3">
         <link rel="icon" href="/favicon.ico?v=2">
         <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Merriweather&family=Montserrat&family=Sacramento&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
         <meta name="description" content="rumca-js site. My blog, link library, music library"/>
         <meta property="og:title" content="rumca-js site"/>
@@ -29,61 +28,161 @@
                          __/ |                           
                         |___/                           
         -->
-        <div class="top-container">
-            <h1>Username: rumca-js</h1>
-            <p class="quote" >My personal site.</p>
-              <ul>
-                  My
-                  <li><a href="https://rumca-js.github.io/quickstart/public/me">$ Me</a></li>
-                  <li><a href="https://rumca-js.github.io/quickstart/public/posts">$ Blog</a></li>
-                  <li><a href="https://rumca-js.github.io/search">$ My search</a></li>
-                  <li><a href="https://rumca-js.github.io/feeds">$ My feeds</a></li>
-                  <li><a href="https://rumca-js.github.io/bookmarks">$ My bookmarks</a></li>
-                  <li><a href="https://rumca-js.github.io/music">$ My music</a></li>
-                  <li><a href="https://rumca-js.github.io/movies">$ My movies</a></li>
-                  <li><a href="https://rumca-js.github.io/books">$ My books</a></li>
-                  <li><a href="https://rumca-js.github.io/videogames">$ My video games</a></li>
-              </ul>
+        <canvas id="matrix-bg" aria-hidden="true"></canvas>
+        <div class="scanlines" aria-hidden="true"></div>
 
-              <ul>
-                  Projects
-                  <li><a href="https://f-droid.org/en/packages/io.github.rumcajs.offlinewebsearch/">$ OfflineWebSearch - F-Droid</a></li>
-                  <li><a href="https://github.com/rumca-js/crawler-buddy">$ Crawler buddy</a></li>
-                  <li><a href="https://github.com/rumca-js/Django-link-archive">$ Django link archive</a></li>
-                  <li><a href="https://rumca-js.github.io/url">$ Url helper</a></li>
-              </ul>
+        <main class="terminal-wrapper">
+            <div class="terminal-window">
+                <div class="terminal-bar">
+                    <div class="terminal-dots" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="terminal-title">rumca-js@matrix:~</div>
+                    <div class="terminal-status">[CONNECTED]</div>
+                </div>
 
-              <ul>
-                  Social
-                  <li><a href="https://github.com/rumca-js/">$ GitHub</a></li>
-                  <li><a href="https://hub.docker.com/r/rozbujnik/django-link-archive">$ docker hub</a></li>
-                  <li><a href="https://www.reddit.com/user/renegat0x0/">$ Reddit</a></li>
-                  <li><a href="https://www.youtube.com/channel/UCilzRuEs5uBWp06PWw1ejkA">$ YouTube</a></li>
-                  <li><a href="https://www.deviantart.com/renegat0x0">$ DeviantArt</a></li>
-              </ul>
+                <div class="terminal-body">
+                    <header class="prompt-header">
+                        <div class="prompt-line"><span class="prompt-user">rumca-js@matrix</span>:~$ whoami</div>
+                        <h1>Username: rumca-js<span class="cursor" aria-hidden="true"></span></h1>
+                        <p class="quote" id="typed-quote" data-text="My personal site."></p>
+                    </header>
 
-              <ul>
-                  My Internet Archive
-                  <li><a href="https://github.com/rumca-js/RSS-Link-Database">$ Bookmarks repository</a></li>
-                  <li><a href="https://github.com/rumca-js/RSS-Link-Database-2026">$ 2026 Year links</a></li>
-                  <li><a href="https://github.com/rumca-js/RSS-Link-Database-2025">$ 2025 Year links</a></li>
-                  <li><a href="https://github.com/rumca-js/RSS-Link-Database-2024">$ 2024 Year links</a></li>
-                  <li><a href="https://github.com/rumca-js/RSS-Link-Database-2023">$ 2023 Year links</a></li>
-                  <li><a href="https://github.com/rumca-js/RSS-Link-Database-2022">$ 2022 Year links</a></li>
-                  <li><a href="https://github.com/rumca-js/RSS-Link-Database-2021">$ 2021 Year links</a></li>
-                  <li><a href="https://github.com/rumca-js/RSS-Link-Database-2020">$ 2020 Year links</a></li>
-              </ul>
+                    <div class="sections-grid">
+                        <section class="section-card">
+                            <h2 class="section-heading">My</h2>
+                            <ul>
+                                <li><a href="https://rumca-js.github.io/quickstart/public/me">$ Me</a></li>
+                                <li><a href="https://rumca-js.github.io/quickstart/public/posts">$ Blog</a></li>
+                                <li><a href="https://rumca-js.github.io/search">$ My search</a></li>
+                                <li><a href="https://rumca-js.github.io/feeds">$ My feeds</a></li>
+                                <li><a href="https://rumca-js.github.io/bookmarks">$ My bookmarks</a></li>
+                                <li><a href="https://rumca-js.github.io/music">$ My music</a></li>
+                                <li><a href="https://rumca-js.github.io/movies">$ My movies</a></li>
+                                <li><a href="https://rumca-js.github.io/books">$ My books</a></li>
+                                <li><a href="https://rumca-js.github.io/videogames">$ My video games</a></li>
+                            </ul>
+                        </section>
 
-              <ul>
-                  Down the rabbit hole:
-                  <li><a href="https://github.com/rumca-js/Internet-Places-Database">$ Internet Domains repository</a></li>
-                  <li><a href="https://github.com/rumca-js/awesome-database-top">$ Top domains and places</a></li>
-                  <li><a href="https://github.com/rumca-js/awesome-database-feeds">$ Feeds</a></li>
-                  <li><a href="https://github.com/rumca-js/awesome-database-awesomelists">$ Awesome links database</a></li>
-                  <li><a href="https://rumca-js.github.io/data/list_awesome_links.links">$ Awesome lists</a></li>
-              </ul>
+                        <section class="section-card">
+                            <h2 class="section-heading">Projects</h2>
+                            <ul>
+                                <li><a href="https://f-droid.org/en/packages/io.github.rumcajs.offlinewebsearch/">$ OfflineWebSearch - F-Droid</a></li>
+                                <li><a href="https://github.com/rumca-js/crawler-buddy">$ Crawler buddy</a></li>
+                                <li><a href="https://github.com/rumca-js/Django-link-archive">$ Django link archive</a></li>
+                                <li><a href="https://rumca-js.github.io/url">$ Url helper</a></li>
+                            </ul>
+                        </section>
 
-            <img class="bottom-cloud" src="https://i.gifer.com/rkQ.gif"/>
-        </div>
+                        <section class="section-card">
+                            <h2 class="section-heading">Social</h2>
+                            <ul>
+                                <li><a href="https://github.com/rumca-js/">$ GitHub</a></li>
+                                <li><a href="https://hub.docker.com/r/rozbujnik/django-link-archive">$ docker hub</a></li>
+                                <li><a href="https://www.reddit.com/user/renegat0x0/">$ Reddit</a></li>
+                                <li><a href="https://www.youtube.com/channel/UCilzRuEs5uBWp06PWw1ejkA">$ YouTube</a></li>
+                                <li><a href="https://www.deviantart.com/renegat0x0">$ DeviantArt</a></li>
+                            </ul>
+                        </section>
+
+                        <section class="section-card">
+                            <h2 class="section-heading">My Internet Archive</h2>
+                            <ul>
+                                <li><a href="https://github.com/rumca-js/RSS-Link-Database">$ Bookmarks repository</a></li>
+                                <li><a href="https://github.com/rumca-js/RSS-Link-Database-2026">$ 2026 Year links</a></li>
+                                <li><a href="https://github.com/rumca-js/RSS-Link-Database-2025">$ 2025 Year links</a></li>
+                                <li><a href="https://github.com/rumca-js/RSS-Link-Database-2024">$ 2024 Year links</a></li>
+                                <li><a href="https://github.com/rumca-js/RSS-Link-Database-2023">$ 2023 Year links</a></li>
+                                <li><a href="https://github.com/rumca-js/RSS-Link-Database-2022">$ 2022 Year links</a></li>
+                                <li><a href="https://github.com/rumca-js/RSS-Link-Database-2021">$ 2021 Year links</a></li>
+                                <li><a href="https://github.com/rumca-js/RSS-Link-Database-2020">$ 2020 Year links</a></li>
+                            </ul>
+                        </section>
+
+                        <section class="section-card">
+                            <h2 class="section-heading">Down the rabbit hole</h2>
+                            <ul>
+                                <li><a href="https://github.com/rumca-js/Internet-Places-Database">$ Internet Domains repository</a></li>
+                                <li><a href="https://github.com/rumca-js/awesome-database-top">$ Top domains and places</a></li>
+                                <li><a href="https://github.com/rumca-js/awesome-database-feeds">$ Feeds</a></li>
+                                <li><a href="https://github.com/rumca-js/awesome-database-awesomelists">$ Awesome links database</a></li>
+                                <li><a href="https://rumca-js.github.io/data/list_awesome_links.links">$ Awesome lists</a></li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <footer class="terminal-footer">
+                        <div class="prompt-line">
+                            <span class="prompt-user">rumca-js@matrix</span>:~$ <span class="cursor" aria-hidden="true"></span>
+                        </div>
+                        <img class="bottom-cloud" src="https://i.gifer.com/rkQ.gif" alt="Matrix animation"/>
+                    </footer>
+                </div>
+            </div>
+        </main>
+
+        <script>
+            (function () {
+                var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                // Subtle typing effect for the subtitle
+                var quoteEl = document.getElementById('typed-quote');
+                if (quoteEl) {
+                    var fullText = quoteEl.getAttribute('data-text') || '';
+                    if (reducedMotion) {
+                        quoteEl.textContent = fullText;
+                    } else {
+                        var idx = 0;
+                        var typeTimer = setInterval(function () {
+                            idx += 1;
+                            quoteEl.textContent = fullText.slice(0, idx);
+                            if (idx >= fullText.length) {
+                                clearInterval(typeTimer);
+                            }
+                        }, 35);
+                    }
+                }
+
+                // Matrix digital rain background
+                var canvas = document.getElementById('matrix-bg');
+                if (!canvas || !canvas.getContext || reducedMotion) return;
+
+                var ctx = canvas.getContext('2d');
+                var chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF$>_';
+                var fontSize = 14;
+                var drops = [];
+
+                function resize() {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                    var cols = Math.floor(canvas.width / fontSize);
+                    drops = new Array(cols).fill(1).map(function () {
+                        return Math.floor(Math.random() * -40);
+                    });
+                }
+
+                function draw() {
+                    ctx.fillStyle = 'rgba(2, 6, 3, 0.08)';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    ctx.fillStyle = '#00ff41';
+                    ctx.font = fontSize + 'px monospace';
+
+                    for (var i = 0; i < drops.length; i++) {
+                        var text = chars.charAt(Math.floor(Math.random() * chars.length));
+                        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                            drops[i] = 0;
+                        }
+                        drops[i]++;
+                    }
+                }
+
+                resize();
+                window.addEventListener('resize', resize);
+                setInterval(draw, 55);
+            })();
+        </script>
     </body>
 </html>
