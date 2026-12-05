@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 900" width="2400" height="900">
+  <defs>
+    <linearGradient id="brassSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#291d0e"/>
+      <stop offset="55%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="2400" height="900" fill="url(#brassSky)"/>
+  <!-- Decorative Brass Gears -->
+  <g fill="none" stroke="#f59e0b" opacity="0.28">
+    <circle cx="380" cy="480" r="140" stroke-width="24" stroke-dasharray="28 18"/>
+    <circle cx="380" cy="480" r="95" stroke-width="10"/>
+    <circle cx="1050" cy="360" r="180" stroke-width="28" stroke-dasharray="32 20"/>
+    <circle cx="1050" cy="360" r="120" stroke-width="12"/>
+    <circle cx="1760" cy="520" r="155" stroke-width="26" stroke-dasharray="28 18"/>
+    <circle cx="1760" cy="520" r="100" stroke-width="10"/>
+  </g>
+  <!-- Clocktower Silhouette -->
+  <path d="M0,780 L550,780 L600,520 L660,420 L720,520 L770,780 L1550,780 L1610,480 L1680,350 L1750,480 L1810,780 L2400,780 L2400,900 L0,900 Z" fill="#1c1917"/>
+  <!-- Clock Face -->
+  <circle cx="660" cy="560" r="36" fill="#fef3c7" opacity="0.85"/>
+  <circle cx="1680" cy="530" r="42" fill="#fef3c7" opacity="0.85"/>
+</svg>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyKeys — Typing Arcade</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Game Canvas -->
+    <canvas id="game-canvas" aria-label="Keyboard game playfield"></canvas>
+
+    <!-- In-Game HUD -->
+    <header id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-group">
+        <div class="hud-stat">
+          <span class="hud-label">Level</span>
+          <span id="hud-level" class="hud-value">1</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Progress</span>
+          <span id="hud-progress" class="hud-value">0 / 25</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Remaining</span>
+          <span id="hud-remaining" class="hud-value">25</span>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div class="hud-stat">
+          <span class="hud-label">Accuracy</span>
+          <span id="hud-accuracy" class="hud-value">100%</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Score</span>
+          <span id="hud-score" class="hud-value">0</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Combo</span>
+          <span id="hud-combo" class="hud-value">0x</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Lives</span>
+          <span id="hud-lives" class="hud-value hud-lives">♥♥♥♥♥</span>
+        </div>
+        <button id="btn-pause" class="btn btn-icon" type="button" title="Pause (Esc)">⏸</button>
+      </div>
+    </header>
+
+    <!-- Start & Level Select Screen -->
+    <main id="screen-start" class="overlay">
+      <div class="panel panel-wide">
+        <div class="brand">
+          <h1>SkyKeys</h1>
+          <p class="subtitle">Type falling characters and words before they hit the ground.</p>
+        </div>
+
+        <div class="actions-row">
+          <button id="btn-start-game" class="btn btn-primary" type="button">Start Game</button>
+          <button id="btn-open-options" class="btn btn-secondary" type="button">Options</button>
+        </div>
+
+        <section class="level-select">
+          <h2>Select Level</h2>
+          <div id="level-grid" class="level-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Options Modal -->
+    <section id="screen-options" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="options-title">
+      <div class="panel">
+        <h2 id="options-title">Options</h2>
+
+        <div class="form-group">
+          <label for="opt-difficulty">Difficulty</label>
+          <select id="opt-difficulty">
+            <option value="easy">Easy (7 lives, slower)</option>
+            <option value="medium">Medium (5 lives, normal)</option>
+            <option value="hard">Hard (3 lives, faster)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="opt-speed">Speed Multiplier: <span id="opt-speed-val">1.0x</span></label>
+          <input id="opt-speed" type="range" min="0.6" max="1.8" step="0.1" value="1.0" />
+        </div>
+
+        <div class="form-group form-check">
+          <label>
+            <input id="opt-sound" type="checkbox" checked />
+            Sound Effects
+          </label>
+        </div>
+
+        <div class="form-group form-check">
+          <label>
+            <input id="opt-case" type="checkbox" />
+            Case Sensitive Letters
+          </label>
+        </div>
+
+        <div class="actions-row">
+          <button id="btn-close-options" class="btn btn-primary" type="button">Save &amp; Close</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section id="screen-pause" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="panel">
+        <h2>Paused</h2>
+        <div class="actions-col">
+          <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+          <button id="btn-restart-pause" class="btn btn-secondary" type="button">Restart Level</button>
+          <button id="btn-quit-pause" class="btn btn-ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Level Complete / Game Over Overlay -->
+    <section id="screen-result" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="panel">
+        <h2 id="result-title">Level Complete!</h2>
+        <p id="result-subtitle" class="subtitle"></p>
+
+        <div class="result-stats">
+          <div class="result-stat">
+            <span class="hud-label">Score</span>
+            <span id="res-score" class="hud-value">0</span>
+          </div>
+          <div class="result-stat">
+            <span class="hud-label">Accuracy</span>
+            <span id="res-accuracy" class="hud-value">100%</span>
+          </div>
+          <div class="result-stat">
+            <span class="hud-label">Destroyed</span>
+            <span id="res-destroyed" class="hud-value">0</span>
+          </div>
+          <div class="result-stat">
+            <span class="hud-label">Max Combo</span>
+            <span id="res-combo" class="hud-value">0x</span>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button id="btn-next-level" class="btn btn-primary" type="button">Next Level</button>
+          <button id="btn-retry-level" class="btn btn-secondary" type="button">Play Again</button>
+          <button id="btn-result-menu" class="btn btn-ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 900" width="2400" height="900">
+  <defs>
+    <linearGradient id="autumnSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#451a03"/>
+      <stop offset="55%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <rect width="2400" height="900" fill="url(#autumnSky)"/>
+  <!-- Warm Sun -->
+  <circle cx="1200" cy="430" r="110" fill="#fde68a" opacity="0.65"/>
+  <!-- Distant Ridge -->
+  <path d="M0,650 Q380,530 760,640 T1520,610 T2400,645 L2400,900 L0,900 Z" fill="#7c2d12" opacity="0.85"/>
+  <!-- Stylized Autumn Trees -->
+  <g>
+    <rect x="190" y="610" width="22" height="170" fill="#431407"/>
+    <circle cx="201" cy="575" r="72" fill="#ea580c"/>
+    <rect x="520" y="630" width="24" height="170" fill="#431407"/>
+    <circle cx="532" cy="590" r="82" fill="#d97706"/>
+    <rect x="890" y="600" width="22" height="180" fill="#431407"/>
+    <circle cx="901" cy="560" r="76" fill="#dc2626"/>
+    <rect x="1420" y="620" width="24" height="170" fill="#431407"/>
+    <circle cx="1432" cy="580" r="85" fill="#ea580c"/>
+    <rect x="1810" y="605" width="22" height="180" fill="#431407"/>
+    <circle cx="1821" cy="565" r="74" fill="#d97706"/>
+    <rect x="2160" y="625" width="24" height="170" fill="#431407"/>
+    <circle cx="2172" cy="585" r="80" fill="#dc2626"/>
+  </g>
+  <!-- Forest Floor -->
+  <path d="M0,760 Q600,730 1200,765 T2400,750 L2400,900 L0,900 Z" fill="#431407"/>
+</svg>

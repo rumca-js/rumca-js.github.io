@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 900" width="2400" height="900">
+  <defs>
+    <linearGradient id="neonSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090418"/>
+      <stop offset="62%" stop-color="#2e1065"/>
+      <stop offset="100%" stop-color="#be185d"/>
+    </linearGradient>
+    <linearGradient id="synthSun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="2400" height="900" fill="url(#neonSky)"/>
+  <!-- Synthwave Sun -->
+  <circle cx="1200" cy="540" r="170" fill="url(#synthSun)" opacity="0.9"/>
+  <g fill="#2e1065">
+    <rect x="1020" y="545" width="360" height="10"/><rect x="1020" y="575" width="360" height="14"/>
+    <rect x="1020" y="610" width="360" height="18"/><rect x="1020" y="650" width="360" height="24"/>
+  </g>
+  <!-- Horizon Floor -->
+  <rect x="0" y="630" width="2400" height="270" fill="#0f0720"/>
+  <!-- Neon Grid -->
+  <g stroke="#22d3ee" stroke-width="2" opacity="0.55">
+    <line x1="0" y1="630" x2="2400" y2="630"/>
+    <line x1="0" y1="670" x2="2400" y2="670"/>
+    <line x1="0" y1="725" x2="2400" y2="725"/>
+    <line x1="0" y1="795" x2="2400" y2="795"/>
+    <line x1="200" y1="630" x2="0" y2="900"/><line x1="500" y1="630" x2="250" y2="900"/>
+    <line x1="800" y1="630" x2="620" y2="900"/><line x1="1200" y1="630" x2="1200" y2="900"/>
+    <line x1="1600" y1="630" x2="1780" y2="900"/><line x1="1900" y1="630" x2="2150" y2="900"/>
+    <line x1="2200" y1="630" x2="2400" y2="900"/>
+  </g>
+</svg>

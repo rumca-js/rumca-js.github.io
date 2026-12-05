@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 900" width="2400" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a5f"/>
+      <stop offset="55%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+  </defs>
+  <rect width="2400" height="900" fill="url(#sky)"/>
+  <!-- Sun -->
+  <circle cx="420" cy="480" r="95" fill="#fef08a" opacity="0.9"/>
+  <circle cx="420" cy="480" r="145" fill="#fde047" opacity="0.25"/>
+  <!-- Drifting Clouds -->
+  <g fill="#ffffff" opacity="0.75">
+    <ellipse cx="300" cy="180" rx="110" ry="38"/><ellipse cx="360" cy="165" rx="70" ry="34"/>
+    <ellipse cx="920" cy="140" rx="130" ry="42"/><ellipse cx="990" cy="125" rx="80" ry="36"/>
+    <ellipse cx="1580" cy="210" rx="120" ry="36"/><ellipse cx="1650" cy="195" rx="75" ry="32"/>
+    <ellipse cx="2120" cy="150" rx="115" ry="38"/><ellipse cx="2180" cy="135" rx="70" ry="32"/>
+  </g>
+  <!-- Distant Hills -->
+  <path d="M0,660 Q320,540 680,640 T1380,620 T2050,650 T2400,610 L2400,900 L0,900 Z" fill="url(#hill1)" opacity="0.85"/>
+  <!-- Foreground Meadow -->
+  <path d="M0,740 Q420,660 880,740 T1720,720 T2400,745 L2400,900 L0,900 Z" fill="url(#hill2)"/>
+</svg>

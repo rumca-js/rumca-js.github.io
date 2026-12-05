@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 900" width="2400" height="900">
+  <defs>
+    <linearGradient id="cyberBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="100%" stop-color="#052e16"/>
+    </linearGradient>
+  </defs>
+  <rect width="2400" height="900" fill="url(#cyberBg)"/>
+  <!-- Circuit Traces -->
+  <g stroke="#22c55e" stroke-width="2.5" fill="none" opacity="0.25">
+    <path d="M80,750 L260,750 L320,690 L640,690"/>
+    <path d="M520,820 L760,820 L830,740 L1220,740"/>
+    <path d="M1100,660 L1450,660 L1520,730 L1920,730"/>
+    <path d="M1680,810 L1980,810 L2050,720 L2340,720"/>
+  </g>
+  <g fill="#4ade80" opacity="0.35">
+    <circle cx="640" cy="690" r="6"/><circle cx="1220" cy="740" r="6"/>
+    <circle cx="1920" cy="730" r="6"/><circle cx="2340" cy="720" r="6"/>
+  </g>
+</svg>

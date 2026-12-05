@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 900" width="2400" height="900">
+  <defs>
+    <linearGradient id="desertSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090d26"/>
+      <stop offset="60%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+  </defs>
+  <rect width="2400" height="900" fill="url(#desertSky)"/>
+  <!-- Crescent Moon -->
+  <circle cx="1850" cy="180" r="55" fill="#fef08a"/>
+  <circle cx="1872" cy="168" r="50" fill="#13163b"/>
+  <!-- Distant Dunes -->
+  <path d="M0,690 Q350,600 720,690 T1460,675 T2180,695 L2400,680 L2400,900 L0,900 Z" fill="#4338ca" opacity="0.45"/>
+  <!-- Foreground Sand Dunes -->
+  <path d="M0,760 Q450,670 920,760 T1840,745 T2400,770 L2400,900 L0,900 Z" fill="#78350f"/>
+  <path d="M0,810 Q520,745 1060,815 T2080,795 L2400,820 L2400,900 L0,900 Z" fill="#451a03"/>
+</svg>

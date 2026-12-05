@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 900" width="2400" height="900">
+  <defs>
+    <linearGradient id="stormSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+  </defs>
+  <rect width="2400" height="900" fill="url(#stormSky)"/>
+  <!-- Storm Clouds -->
+  <g fill="#1e293b" opacity="0.8">
+    <ellipse cx="400" cy="140" rx="220" ry="65"/><ellipse cx="1100" cy="110" rx="260" ry="70"/>
+    <ellipse cx="1850" cy="150" rx="240" ry="65"/>
+  </g>
+  <!-- Lightning Bolt -->
+  <polygon points="1130,170 1095,280 1135,280 1105,390 1180,255 1140,255" fill="#fef08a" opacity="0.75"/>
+  <!-- Mountain Peaks -->
+  <polygon points="0,900 280,460 560,900" fill="#1e293b"/>
+  <polygon points="410,900 760,380 1120,900" fill="#0f172a"/>
+  <polygon points="950,900 1320,430 1690,900" fill="#1e293b"/>
+  <polygon points="1510,900 1890,370 2270,900" fill="#0f172a"/>
+  <polygon points="2050,900 2320,480 2400,620 2400,900" fill="#1e293b"/>
+</svg>

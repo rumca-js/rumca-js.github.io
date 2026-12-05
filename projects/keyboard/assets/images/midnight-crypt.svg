@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 900" width="2400" height="900">
+  <defs>
+    <linearGradient id="cryptSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#09030b"/>
+      <stop offset="55%" stop-color="#2a0a18"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </linearGradient>
+    <radialGradient id="bloodMoon" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fecaca"/>
+      <stop offset="65%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#7f1d1d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="2400" height="900" fill="url(#cryptSky)"/>
+  <!-- Blood Moon & Halo -->
+  <circle cx="1450" cy="240" r="145" fill="url(#bloodMoon)" opacity="0.45"/>
+  <circle cx="1450" cy="240" r="82" fill="#dc2626"/>
+  <!-- Distant Hills & Manor Silhouette -->
+  <path d="M0,690 Q350,620 750,680 T1550,660 T2400,690 L2400,900 L0,900 Z" fill="#140814"/>
+  <g fill="#09040a">
+    <!-- Haunted Manor -->
+    <rect x="640" y="510" width="180" height="190"/>
+    <polygon points="625,510 730,420 835,510"/>
+    <rect x="705" y="385" width="50" height="125"/>
+    <polygon points="695,385 730,315 765,385"/>
+    <!-- Lit Eerie Windows -->
+    <rect x="675" y="555" width="18" height="28" fill="#fbbf24" opacity="0.7"/>
+    <rect x="765" y="555" width="18" height="28" fill="#fbbf24" opacity="0.7"/>
+    <rect x="721" y="425" width="18" height="26" fill="#ef4444" opacity="0.8"/>
+    <!-- Tombstones & Crosses -->
+    <rect x="210" y="695" width="38" height="65" rx="18"/>
+    <rect x="340" y="710" width="32" height="50" rx="14"/>
+    <rect x="1120" y="690" width="42" height="72" rx="20"/>
+    <rect x="1290" y="705" width="12" height="65"/><rect x="1272" y="722" width="48" height="10"/>
+    <rect x="1860" y="695" width="40" height="68" rx="18"/>
+    <rect x="2060" y="705" width="34" height="58" rx="16"/>
+    <!-- Dead Trees -->
+    <path d="M470,760 L470,560 L425,500 M470,595 L515,535" stroke="#09040a" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M1680,760 L1680,540 L1625,475 M1680,585 L1735,515" stroke="#09040a" stroke-width="15" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Ground -->
+  <rect x="0" y="755" width="2400" height="145" fill="#070308"/>
+</svg>

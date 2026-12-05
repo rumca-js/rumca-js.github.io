@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 900" width="2400" height="900">
+  <defs>
+    <linearGradient id="coastSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="60%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </linearGradient>
+  </defs>
+  <rect width="2400" height="900" fill="url(#coastSky)"/>
+  <!-- Sun -->
+  <circle cx="1900" cy="210" r="85" fill="#fef9c3" opacity="0.95"/>
+  <!-- Clouds -->
+  <g fill="#ffffff" opacity="0.82">
+    <ellipse cx="450" cy="170" rx="125" ry="36"/>
+    <ellipse cx="1150" cy="130" rx="140" ry="40"/>
+    <ellipse cx="1700" cy="240" rx="110" ry="32"/>
+  </g>
+  <!-- Distant Islands -->
+  <path d="M220,630 Q340,560 470,630 Z" fill="#0f766e" opacity="0.7"/>
+  <path d="M1380,630 Q1540,545 1710,630 Z" fill="#0f766e" opacity="0.65"/>
+  <!-- Ocean -->
+  <rect x="0" y="630" width="2400" height="270" fill="url(#ocean)"/>
+  <!-- Wave Highlights -->
+  <g stroke="#bae6fd" stroke-width="4" fill="none" opacity="0.45">
+    <path d="M60,690 Q180,675 300,690 T540,690 T780,690"/>
+    <path d="M920,740 Q1060,722 1200,740 T1480,740"/>
+    <path d="M1640,700 Q1790,682 1940,700 T2240,700"/>
+  </g>
+  <!-- Shoreline Sand -->
+  <path d="M0,810 Q600,770 1200,815 T2400,800 L2400,900 L0,900 Z" fill="#fde68a"/>
+</svg>
