@@ -4,3 +4,4 @@
  - describe magic system
  - describe weapons
  - more books, stuff on each cell
+ - should each character have unique id?
