@@ -1,3 +1,5 @@
  - if TODO item is done, check if it should be moved as 'Decision' into other files, like PROJECT.md or WORLD.md, etc.
 
 # TODO
+ - describe magic system
+ - describe weapons 
