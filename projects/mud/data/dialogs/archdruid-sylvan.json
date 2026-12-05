@@ -1,0 +1,51 @@
+{
+  "id": "archdruid-sylvan",
+  "npcName": "Archdruid Sylvan",
+  "start": "root",
+  "nodes": {
+    "root": {
+      "text": "Peace be with you, traveler. Welcome to the Mossbound Sanctuary—though I fear the eastern rows of our orchard are no longer safe.",
+      "choices": [
+        { "text": "What happened to the eastern orchard?", "next": "blight" },
+        {
+          "text": "I defeated the Corrupted Druid and brought this Blight Core.",
+          "condition": { "hasItem": "blight-core" },
+          "next": "reward"
+        },
+        {
+          "text": "[Arcana DC 12] Can you share any druidic insight about this blight?",
+          "condition": { "skill": "arcana", "dc": 12 },
+          "next": "arcana_pass",
+          "failNext": "arcana_fail"
+        },
+        { "text": "Farewell.", "next": null }
+      ]
+    },
+    "blight": {
+      "text": "A renegade circle member succumbed to the dark whispers beneath the roots. Now twisted saplings prowl the eastern sundial. If you can stop the Corrupted Druid and bring me the Blight Core, I will reward you.",
+      "choices": [
+        { "text": "I will cleanse the eastern grove.", "next": null }
+      ]
+    },
+    "arcana_pass": {
+      "text": "You have a keen sense for the ley lines! The blight feeds on stagnant sap—fire or decisive steel will sever its hold. Take this draught for the road.",
+      "effects": [
+        { "type": "giveItem", "itemId": "mana-potion", "once": true },
+        { "type": "xp", "amount": 25, "once": true }
+      ],
+      "choices": [{ "text": "Thank you, Archdruid.", "next": null }]
+    },
+    "arcana_fail": {
+      "text": "The threads of nature are tangled here; even seasoned mages struggle to read them. Tread carefully near the eastern sundial.",
+      "choices": [{ "text": "I will be careful.", "next": null }]
+    },
+    "reward": {
+      "text": "The air already feels lighter! Take this Living Ash Staff and our deepest gratitude, friend of the grove.",
+      "effects": [
+        { "type": "giveItem", "itemId": "druid-staff", "once": true },
+        { "type": "xp", "amount": 60, "once": true }
+      ],
+      "choices": [{ "text": "May the orchard flourish again.", "next": null }]
+    }
+  }
+}

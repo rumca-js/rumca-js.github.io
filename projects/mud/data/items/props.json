@@ -33,5 +33,14 @@
     "choppable": true,
     "glyph": "T",
     "description": "A towering oak tree. An axe could fell it."
+  },
+  {
+    "type": "fruit-tree",
+    "name": "apple tree",
+    "passable": false,
+    "choppable": true,
+    "harvestable": true,
+    "glyph": "O",
+    "description": "A gnarled orchard apple tree heavy with crisp red fruit."
   }
 ]

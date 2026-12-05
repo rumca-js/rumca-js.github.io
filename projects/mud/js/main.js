@@ -2,7 +2,7 @@
  * Application bootstrap: loads JSON catalogs, wires screens, options, audio, and game loop.
  */
 import { AudioEngine } from "./engine/audio.js";
-import { GameEngine } from "./engine/game.js";
+import { GameEngine, xpForNextLevel } from "./engine/game.js";
 import { CommandHistory } from "./engine/parser.js";
 import {
   hasSavedGame,
@@ -89,13 +89,23 @@ async function init() {
 
   const logView = new LogView(
     document.getElementById("log-output"),
-    document.getElementById("cell-banner")
+    document.getElementById("cell-banner"),
+    document.getElementById("last-output")
   );
 
   const refreshUI = () => {
     if (!game) return;
     const p = game.player;
     document.getElementById("hud-name").textContent = `${p.name} (${p.className})`;
+    const neededXp = xpForNextLevel(p.level);
+    const xpPct = Math.min(100, Math.round(((p.xp || 0) / neededXp) * 100));
+    document.getElementById("hud-level-text").textContent = `Lv ${p.level}`;
+    document.getElementById("hud-xp-fill").style.width = `${xpPct}%`;
+    document.getElementById("hud-xp-text").textContent = `${p.xp || 0}/${neededXp}`;
+    const ptsBadge = document.getElementById("hud-attr-pts");
+    const pts = p.attributePoints || 0;
+    ptsBadge.hidden = pts <= 0;
+    ptsBadge.textContent = `+${pts} pt`;
     document.getElementById("hud-hp").textContent = `HP: ${p.hp}/${p.maxHp}`;
     document.getElementById("hud-stamina").textContent = `STM: ${p.stamina}/${p.maxStamina}`;
     const manaEl = document.getElementById("hud-mana");
@@ -120,6 +130,7 @@ async function init() {
     if (res.clearLog) logView.clear();
     for (const s of res.sounds) audio.play(s);
     for (const entry of res.logs) logView.append(entry.text, entry.kind);
+    if (!res.clearLog) logView.setLastOutput(raw, res.logs);
 
     if (res.openPanel === "help") windows.showHelp();
     if (res.openPanel === "stats") windows.showStats(game.player);
@@ -137,6 +148,24 @@ async function init() {
     if (res.startDialog) {
       const dialogData = await fetchJson(`data/dialogs/${res.startDialog}.json`);
       inlineDialog.open(dialogData, game.player);
+    }
+
+    if (res.transitionWorld) {
+      inlineDialog.close();
+      const { worldId, spawn, message } = res.transitionWorld;
+      const nextWorld = await getOrLoadWorld(worldId);
+      game.world = nextWorld;
+      game.player.x = spawn?.x ?? nextWorld.spawn.x;
+      game.player.y = spawn?.y ?? nextWorld.spawn.y;
+      game.player.sitting = false;
+      const transitionMsg = message || `You arrive at ${nextWorld.name}.`;
+      logView.append(transitionMsg, "success");
+      const desc = game.describeCurrentCell();
+      logView.append(desc, "info");
+      logView.setLastOutput(raw, [
+        { text: transitionMsg, kind: "success" },
+        { text: desc, kind: "info" },
+      ]);
     }
 
     const cell = game.world.getCell(game.player.x, game.player.y);
@@ -160,17 +189,40 @@ async function init() {
     }
   );
 
-  const startWorld = async (player, savedNpcs = null) => {
+  const worldCache = new Map();
+
+  const getOrLoadWorld = async (worldId, savedState = null) => {
+    if (!savedState && worldCache.has(worldId)) {
+      return worldCache.get(worldId);
+    }
     const [worldData, buildingsData] = await Promise.all([
-      fetchJson("data/worlds/starter-village/world.json"),
-      fetchJson("data/worlds/starter-village/buildings.json"),
+      fetchJson(`data/worlds/${worldId}/world.json`),
+      fetchJson(`data/worlds/${worldId}/buildings.json`),
     ]);
     const world = new World(worldData, buildingsData, catalogs.props, catalogs.npcs);
-    if (savedNpcs) {
-      for (const sn of savedNpcs) {
+    if (savedState?.npcs) {
+      for (const sn of savedState.npcs) {
         const target = world.npcs.find((n) => n.instanceId === sn.instanceId);
         if (target) Object.assign(target, sn);
       }
+    }
+    if (savedState?.skulls) {
+      for (const sk of savedState.skulls) {
+        const c = world.getCell(sk.x, sk.y);
+        if (c) c.skull = true;
+      }
+    }
+    worldCache.set(worldId, world);
+    return world;
+  };
+
+  const startWorld = async (player, savedState = null) => {
+    worldCache.clear();
+    const worldId = savedState?.worldId || "starter-village";
+    const world = await getOrLoadWorld(worldId, savedState);
+    if (!savedState) {
+      player.x = world.spawn.x;
+      player.y = world.spawn.y;
     }
     game = new GameEngine({ world, player, catalogs });
     inlineDialog.close();
@@ -186,7 +238,7 @@ async function init() {
   continueBtn.hidden = !hasSavedGame();
   continueBtn.addEventListener("click", () => {
     const saved = loadGameState();
-    if (saved?.player) startWorld(saved.player, saved.npcs);
+    if (saved?.player) startWorld(saved.player, saved);
   });
 
   document.getElementById("btn-start-game").addEventListener("click", () => {

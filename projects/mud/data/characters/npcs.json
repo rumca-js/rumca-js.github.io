@@ -24,5 +24,31 @@
     "damage": "1d4",
     "dialogId": "elder-mira",
     "description": "The village elder, draped in silver-threaded robes."
+  },
+  {
+    "id": "sylvan",
+    "name": "Archdruid Sylvan",
+    "race": "Elf",
+    "glyph": "D",
+    "aggressiveness": "friendly",
+    "hp": 24,
+    "ac": 13,
+    "attackBonus": 4,
+    "damage": "1d6",
+    "dialogId": "archdruid-sylvan",
+    "description": "An elder druid in moss-green vestments, leaning on an ashwood staff."
+  },
+  {
+    "id": "lyra",
+    "name": "Initiate Lyra",
+    "race": "Human",
+    "glyph": "d",
+    "aggressiveness": "friendly",
+    "hp": 16,
+    "ac": 11,
+    "attackBonus": 2,
+    "damage": "1d4",
+    "dialogId": "druid-lyra",
+    "description": "A young orchard tender carrying a woven basket of fresh apples."
   }
 ]

@@ -40,5 +40,33 @@
     "xp": 30,
     "loot": ["iron-sword"],
     "description": "A watchman in chainmail keeping an eye on the village gate."
+  },
+  {
+    "id": "blighted-sapling",
+    "name": "Blighted Sapling",
+    "race": "Troll",
+    "glyph": "b",
+    "aggressiveness": "hostile",
+    "hp": 14,
+    "ac": 11,
+    "attackBonus": 3,
+    "damage": "1d4+1",
+    "xp": 30,
+    "loot": ["firewood"],
+    "description": "A twisted, thorn-wrapped sapling animated by dark forest blight."
+  },
+  {
+    "id": "corrupted-druid",
+    "name": "Corrupted Druid",
+    "race": "Elf",
+    "glyph": "C",
+    "aggressiveness": "hostile",
+    "hp": 26,
+    "ac": 13,
+    "attackBonus": 4,
+    "damage": "1d6+2",
+    "xp": 65,
+    "loot": ["blight-core", "mana-potion"],
+    "description": "A wild-eyed renegade druid wreathed in blackened thorns."
   }
 ]

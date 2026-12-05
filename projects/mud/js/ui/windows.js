@@ -2,6 +2,7 @@
  * Closable modal windows for Stats, Inventory/Equipment, Commands Help, and Game Menu.
  */
 import { attrModifier } from "../engine/combat.js";
+import { spendAttributePoint, xpForNextLevel } from "../engine/game.js";
 
 export class WindowManager {
   constructor({ catalogs, onCommand, onRefresh }) {
@@ -39,30 +40,58 @@ export class WindowManager {
   }
 
   showStats(player) {
-    const attrs = Object.entries(player.attributes)
-      .map(([k, v]) => {
-        const m = attrModifier(v);
-        return `<div><strong>${k}:</strong> ${v} (${m >= 0 ? `+${m}` : m})</div>`;
-      })
-      .join("");
+    const neededXp = xpForNextLevel(player.level);
+    const pct = Math.min(100, Math.round(((player.xp || 0) / neededXp) * 100));
+    const pts = player.attributePoints || 0;
+
+    const wrap = document.createElement("div");
+    wrap.innerHTML = `
+      <p><strong>Level:</strong> ${player.level} &nbsp;|&nbsp; <strong>XP:</strong> ${player.xp}/${neededXp} &nbsp;|&nbsp; <strong>AC:</strong> ${player.ac}</p>
+      <div class="xp-bar xp-bar-lg"><div class="xp-bar-fill" style="width:${pct}%"></div></div>
+      <p><strong>HP:</strong> ${player.hp}/${player.maxHp} &nbsp;|&nbsp; <strong>Stamina:</strong> ${player.stamina}/${player.maxStamina}${player.maxMana ? ` &nbsp;|&nbsp; <strong>Mana:</strong> ${player.mana}/${player.maxMana}` : ""}</p>
+      <h4>Attributes ${pts > 0 ? `<span class="badge">Points available: ${pts}</span>` : ""}</h4>
+    `;
+
+    const grid = document.createElement("div");
+    grid.className = "creator-grid";
+    for (const [k, v] of Object.entries(player.attributes)) {
+      const m = attrModifier(v);
+      const row = document.createElement("div");
+      row.className = "stat-attr-row";
+      row.innerHTML = `<span><strong>${k}:</strong> ${v} (${m >= 0 ? `+${m}` : m})</span>`;
+      if (pts > 0) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-sm";
+        btn.textContent = "+1";
+        btn.title = `Increase ${k} by 1`;
+        btn.addEventListener("click", () => {
+          if (spendAttributePoint(player, k, this.catalogs.items)) {
+            this.onRefresh();
+            this.showStats(player);
+          }
+        });
+        row.appendChild(btn);
+      }
+      grid.appendChild(row);
+    }
+    wrap.appendChild(grid);
+
     const skills = player.skills.length ? player.skills.join(", ") : "None";
     const spells = player.spells.length
       ? player.spells.map((s) => `<li><strong>${s.name}</strong> (${s.manaCost} MP) — ${s.description}</li>`).join("")
       : "<li>None</li>";
 
-    this.#open(
-      `${player.name} — ${player.raceName} ${player.className}`,
-      `
-      <p><strong>Level:</strong> ${player.level} &nbsp;|&nbsp; <strong>XP:</strong> ${player.xp} &nbsp;|&nbsp; <strong>AC:</strong> ${player.ac}</p>
-      <p><strong>HP:</strong> ${player.hp}/${player.maxHp} &nbsp;|&nbsp; <strong>Stamina:</strong> ${player.stamina}/${player.maxStamina}${player.maxMana ? ` &nbsp;|&nbsp; <strong>Mana:</strong> ${player.mana}/${player.maxMana}` : ""}</p>
-      <h4>Attributes</h4>
-      <div class="creator-grid">${attrs}</div>
+    const extra = document.createElement("div");
+    extra.innerHTML = `
       <h4>Proficient Skills</h4>
       <p>${skills}</p>
       <h4>Spells</h4>
       <ul>${spells}</ul>
-      `
-    );
+    `;
+    wrap.appendChild(extra);
+
+    this.#open(`${player.name} — ${player.raceName} ${player.className}`, wrap);
   }
 
   showInventory(player) {

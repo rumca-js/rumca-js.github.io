@@ -1,0 +1,29 @@
+{
+  "id": "druid-lyra",
+  "npcName": "Initiate Lyra",
+  "start": "root",
+  "nodes": {
+    "root": {
+      "text": "Mind your step along the gravel! The western trees still bear sweet fruit, but the eastern rows have turned hostile.",
+      "choices": [
+        { "text": "Can I gather apples from the trees?", "next": "apples" },
+        { "text": "Are you hurt? Here, let me check on you.", "next": "blessing" },
+        { "text": "Take care, Lyra.", "next": null }
+      ]
+    },
+    "apples": {
+      "text": "Of course! Stand beside any healthy apple tree and use 'harvest apple tree' to gather fruit. They're great for mending scrapes on the trail.",
+      "choices": [
+        { "text": "Good to know. Thanks!", "next": null }
+      ]
+    },
+    "blessing": {
+      "text": "I'm fine, thank you—just shaken by those Blighted Saplings. Here, take an apple from my basket to keep your strength up.",
+      "effects": [
+        { "type": "giveItem", "itemId": "orchard-apple", "once": true },
+        { "type": "heal", "amount": 4, "once": true }
+      ],
+      "choices": [{ "text": "Thank you!", "next": null }]
+    }
+  }
+}

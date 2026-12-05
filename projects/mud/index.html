@@ -102,6 +102,12 @@
     <header class="topbar">
       <div class="hud-stats">
         <span id="hud-name" class="hud-pill">Hero</span>
+        <div id="hud-level" class="hud-pill hud-level-wrap">
+          <span id="hud-level-text">Lv 1</span>
+          <div class="xp-bar"><div id="hud-xp-fill" class="xp-bar-fill"></div></div>
+          <span id="hud-xp-text">0/100</span>
+          <span id="hud-attr-pts" class="badge" hidden>+1 pt</span>
+        </div>
         <span id="hud-hp" class="hud-pill hp">HP: 20/20</span>
         <span id="hud-stamina" class="hud-pill stam">STM: 16/16</span>
         <span id="hud-mana" class="hud-pill mana" hidden>MP: 20/20</span>
@@ -159,6 +165,7 @@
           <button type="submit" class="btn btn-primary btn-sm">Send</button>
         </form>
 
+        <div id="last-output" class="last-output" aria-live="polite" hidden></div>
         <div id="log-output" class="log-output" aria-live="polite"></div>
       </div>
     </main>

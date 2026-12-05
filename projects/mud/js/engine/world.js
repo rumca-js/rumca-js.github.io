@@ -58,6 +58,7 @@ export class World {
           activator: override.activator ? { ...override.activator, triggered: false } : null,
           ambientSound: override.ambientSound || null,
           lit: false,
+          skull: false,
         });
       }
       this.grid.push(row);

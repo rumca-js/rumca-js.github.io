@@ -44,6 +44,11 @@ export function parseCommand(rawInput) {
       return { type: "stand", raw: trimmed };
     case "chop":
       return { type: "chop", target: rest, raw: trimmed };
+    case "harvest":
+      return { type: "harvest", target: rest, raw: trimmed };
+    case "enter":
+    case "travel":
+      return { type: "enter", target: rest, raw: trimmed };
     case "take":
     case "get":
     case "pickup":

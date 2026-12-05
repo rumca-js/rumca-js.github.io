@@ -1,0 +1,10 @@
+{
+  "buildings": [
+    {
+      "id": "druid-sanctuary",
+      "name": "The Mossbound Sanctuary",
+      "bounds": { "x": 3, "y": 1, "w": 5, "h": 4 },
+      "floorDescription": "Smooth slate flagstones form the floor of the Mossbound Sanctuary, inlaid with a silver-leaf sun dial at the center. Bundles of dried sage and lavender hang from cedar rafters, filling the quiet room with an earthy aroma. Sunlight filters through narrow lancet windows onto woven reed mats."
+    }
+  ]
+}

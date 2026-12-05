@@ -14,7 +14,8 @@
     "T": { "terrain": "tree", "passable": false, "prop": "tree", "description": "A towering old oak rises with rough, knotted bark and a dense canopy of whispering leaves. Thick roots twist deep into the mossy earth around its trunk. Filtered sunlight dapples the ground beneath its sprawling boughs." },
     "+": { "terrain": "floor", "passable": false, "prop": "door", "description": "A sturdy iron-bound timber door set into a heavy frame, fitted with a tarnished brass latch. Scratches around the keyhole speak of countless hands hurrying through. Cold drafts whisper along the threshold beneath it." },
     "h": { "terrain": "floor", "passable": true, "prop": "chair", "description": "A high-backed wooden chair sits beside a scarred table, offering a welcome place to rest. Its smooth armrests are darkened from decades of weary travelers leaning in. The faint warmth of the nearby hearth reaches even here." },
-    "W": { "terrain": "floor", "passable": false, "prop": "wardrobe", "description": "A heavy oak wardrobe stands against the wall, its carved doors fastened with iron hinges. The scent of cedar and old wool clings to its panels. Brass corner brackets gleam faintly in the dim room light." }
+    "W": { "terrain": "floor", "passable": false, "prop": "wardrobe", "description": "A heavy oak wardrobe stands against the wall, its carved doors fastened with iron hinges. The scent of cedar and old wool clings to its panels. Brass corner brackets gleam faintly in the dim room light." },
+    ">": { "terrain": "portal", "passable": true, "description": "A stone-framed trailhead archway draped in silver ivy marks the border of the valley. Beyond its mossy threshold, a gentle slope leads toward an ancient hillside orchard. Warm sunlight and the sweet scent of apple blossoms drift through the opening." }
   },
   "rows": [
     "################",
@@ -23,7 +24,7 @@
     "#,,,,,#...==...#",
     "###+###..=..T..#",
     "#..=....==....T#",
-    "#..======..T...#",
+    "#..======..T..>#",
     "#....=....T..TT#",
     "#~~~.=.........#",
     "#~~~.==..T....T#",
@@ -76,6 +77,17 @@
         "message": "Rustling branches! A Goblin Scout leaps out from behind the oaks!",
         "sound": "shout",
         "once": true
+      }
+    },
+    "14,6": {
+      "description": "A mossy stone archway stands at the eastern edge of the woods, opening onto a sun-dappled path toward the Druid's Orchard. Carved leaf motifs wind up the pillars, still warm to the touch. Stepping through will carry you out of Oakhollow and into the hillside grove.",
+      "activator": {
+        "type": "portal",
+        "targetWorld": "druid-orchard",
+        "targetSpawn": { "x": 2, "y": 6 },
+        "message": "You pass beneath the ivy-draped archway and arrive at the Druid's Orchard.",
+        "sound": "ui",
+        "once": false
       }
     }
   },

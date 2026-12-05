@@ -38,5 +38,20 @@
     "category": "quest",
     "tags": ["trophy"],
     "description": "A crude brass clan badge taken from a goblin."
+  },
+  {
+    "id": "orchard-apple",
+    "name": "Orchard Apple",
+    "category": "consumable",
+    "heal": "1d4+2",
+    "tags": ["food"],
+    "description": "A crisp, sun-ripened apple from the Druid's Orchard that restores health."
+  },
+  {
+    "id": "blight-core",
+    "name": "Blight Core",
+    "category": "quest",
+    "tags": ["trophy", "arcane"],
+    "description": "A pulsing knot of blackened heartwood taken from a corrupted druid."
   }
 ]

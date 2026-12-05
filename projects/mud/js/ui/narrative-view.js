@@ -27,13 +27,31 @@ function renderRichText(target, text) {
 }
 
 export class LogView {
-  constructor(logEl, bannerEl) {
+  constructor(logEl, bannerEl, lastOutputEl = null) {
     this.logEl = logEl;
     this.bannerEl = bannerEl;
+    this.lastOutputEl = lastOutputEl;
   }
 
   setBanner(text) {
     renderRichText(this.bannerEl, text);
+  }
+
+  setLastOutput(commandText, entries = []) {
+    if (!this.lastOutputEl) return;
+    this.lastOutputEl.innerHTML = "";
+    const label = document.createElement("div");
+    label.className = "last-output-label";
+    label.textContent = `Last Command: > ${commandText}`;
+    this.lastOutputEl.appendChild(label);
+
+    for (const entry of entries) {
+      const div = document.createElement("div");
+      div.className = `log-entry log-${entry.kind || "info"}`;
+      renderRichText(div, entry.text);
+      this.lastOutputEl.appendChild(div);
+    }
+    this.lastOutputEl.hidden = entries.length === 0;
   }
 
   append(text, kind = "info") {
@@ -46,5 +64,9 @@ export class LogView {
 
   clear() {
     this.logEl.innerHTML = "";
+    if (this.lastOutputEl) {
+      this.lastOutputEl.innerHTML = "";
+      this.lastOutputEl.hidden = true;
+    }
   }
 }

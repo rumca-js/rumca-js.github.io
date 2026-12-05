@@ -40,6 +40,7 @@ export function createPlayer({ name, race, cls, attributes, skills, itemsCatalog
     spells: [...(cls.spells || [])],
     level: 1,
     xp: 0,
+    attributePoints: 0,
     maxHp,
     hp: maxHp,
     maxStamina,
@@ -64,6 +65,47 @@ function computeAc(baseAc, equipment, itemsCatalog) {
     if (item?.acBonus) ac += item.acBonus;
   }
   return ac;
+}
+
+export function xpForNextLevel(level) {
+  return Math.max(1, level) * 100;
+}
+
+export function grantXp(player, amount) {
+  player.xp = (player.xp || 0) + amount;
+  let levelsGained = 0;
+  while (player.xp >= xpForNextLevel(player.level)) {
+    player.xp -= xpForNextLevel(player.level);
+    player.level += 1;
+    player.attributePoints = (player.attributePoints || 0) + 1;
+    levelsGained += 1;
+  }
+  return levelsGained;
+}
+
+export function spendAttributePoint(player, attrKey, itemsCatalog = []) {
+  if ((player.attributePoints || 0) <= 0) return false;
+  if (!Object.prototype.hasOwnProperty.call(player.attributes, attrKey)) return false;
+
+  const oldMod = attrModifier(player.attributes[attrKey]);
+  player.attributes[attrKey] += 1;
+  player.attributePoints -= 1;
+  const newMod = attrModifier(player.attributes[attrKey]);
+  const deltaMod = newMod - oldMod;
+
+  if (attrKey === "CON" && deltaMod !== 0) {
+    player.maxHp = Math.max(8, player.maxHp + deltaMod * 2);
+    player.hp = Math.min(player.maxHp, player.hp + Math.max(0, deltaMod * 2));
+    player.maxStamina = Math.max(8, player.maxStamina + deltaMod);
+    player.stamina = Math.min(player.maxStamina, player.stamina + Math.max(0, deltaMod));
+  } else if (attrKey === "DEX") {
+    player.baseAc = 10 + newMod;
+    player.ac = computeAc(player.baseAc, player.equipment || {}, itemsCatalog);
+  } else if (attrKey === "INT" && player.maxMana > 0 && deltaMod !== 0) {
+    player.maxMana = Math.max(0, player.maxMana + deltaMod * 2);
+    player.mana = Math.min(player.maxMana, player.mana + Math.max(0, deltaMod * 2));
+  }
+  return true;
 }
 
 const COMMAND_VERBS = [
@@ -374,8 +416,12 @@ export class GameEngine {
         this.#handleDoor(cmd, result);
         break;
       case "chop":
-        this.#handleChop(cmd, result);
+      case "harvest":
+        this.#handleAction(cmd.type, cmd, result);
         break;
+      case "enter":
+        this.#handleEnter(result);
+        return result;
       case "take":
         this.#handleTake(cmd, result);
         break;
@@ -417,6 +463,10 @@ export class GameEngine {
         return result;
     }
 
+    if (result.transitionWorld) {
+      return result;
+    }
+
     if (result.turnAdvanced) {
       this.turn += 1;
       if (this.player.sitting) {
@@ -429,6 +479,8 @@ export class GameEngine {
     }
 
     if (this.player.hp <= 0) {
+      const pCell = this.world.getCell(this.player.x, this.player.y);
+      if (pCell) pCell.skull = true;
       result.openPanel = "slain";
       result.logs.push({ text: "You have been slain!", kind: "danger" });
     }
@@ -510,6 +562,12 @@ export class GameEngine {
         this.world.spawnNpc(tpl, act.x, act.y);
       }
       result.logs.push({ text: act.message, kind: "danger" });
+    } else if (act.type === "portal") {
+      result.transitionWorld = {
+        worldId: act.targetWorld,
+        spawn: act.targetSpawn,
+        message: act.message,
+      };
     } else if (act.message) {
       result.logs.push({ text: act.message, kind: "info" });
     }
@@ -574,23 +632,43 @@ export class GameEngine {
     });
   }
 
-  #handleChop(cmd, result) {
-    const actionDef = this.catalogs.actions.find((a) => a.verb === "chop");
+  #handleEnter(result) {
+    const cell = this.world.getCell(this.player.x, this.player.y);
+    const act = cell?.activator;
+    if (act?.type === "portal") {
+      if (act.sound) result.sounds.push(act.sound);
+      result.transitionWorld = {
+        worldId: act.targetWorld,
+        spawn: act.targetSpawn,
+        message: act.message,
+      };
+      return;
+    }
+    result.logs.push({ text: "There is no portal or trailhead here to enter.", kind: "warn" });
+  }
+
+  #handleAction(verb, cmd, result) {
+    const actionDef = this.catalogs.actions.find((a) => a.verb === verb);
     if (!actionDef) return;
 
     const adj = this.world.getAdjacentCells(this.player.x, this.player.y);
-    const treeCell = adj.find((c) => c.props.some((p) => p.type === actionDef.targetProp));
-    if (!treeCell) {
-      result.logs.push({ text: "There is no tree nearby to chop.", kind: "warn" });
+    const targetCell = adj.find((c) => c.props.some((p) => p.type === actionDef.targetProp));
+    if (!targetCell) {
+      result.logs.push({
+        text: verb === "harvest" ? "There is no fruit tree nearby to harvest." : "There is no tree nearby to chop.",
+        kind: "warn",
+      });
       return;
     }
 
-    const hasAxe = this.player.inventory.some((id) =>
-      this.getItemDef(id)?.tags?.includes(actionDef.requiresTag)
-    );
-    if (!hasAxe) {
-      result.logs.push({ text: "You need an axe in your inventory to chop a tree.", kind: "warn" });
-      return;
+    if (actionDef.requiresTag) {
+      const hasTool = this.player.inventory.some((id) =>
+        this.getItemDef(id)?.tags?.includes(actionDef.requiresTag)
+      );
+      if (!hasTool) {
+        result.logs.push({ text: `You need a ${actionDef.requiresTag} in your inventory to ${verb} this.`, kind: "warn" });
+        return;
+      }
     }
 
     if (this.player.stamina < actionDef.staminaCost) {
@@ -609,22 +687,25 @@ export class GameEngine {
       this.catalogs.skills,
       this.rng
     );
+    const skillName = this.catalogs.skills.find((s) => s.id === actionDef.skill)?.name || actionDef.skill;
     if (check.success) {
-      treeCell.props = treeCell.props.filter((p) => p.type !== actionDef.targetProp);
-      treeCell.terrain = "grass";
-      treeCell.passable = true;
-      treeCell.description =
-        "A freshly cut tree stump sits in the grass, pale rings of heartwood gleaming with sticky sap. Woodchips and torn bark scatter across the trampled earth around its base. Sunlight now pours unhindered into the small gap in the canopy above.";
+      if (actionDef.replaceTerrain) {
+        targetCell.props = targetCell.props.filter((p) => p.type !== actionDef.targetProp);
+        targetCell.terrain = "grass";
+        targetCell.passable = true;
+        targetCell.description =
+          "A freshly cut tree stump sits in the grass, pale rings of heartwood gleaming with sticky sap. Woodchips and torn bark scatter across the trampled earth around its base. Sunlight now pours unhindered into the small gap in the canopy above.";
+      }
       if (actionDef.rewardItem) {
         this.player.inventory.push(actionDef.rewardItem);
       }
       result.logs.push({
-        text: `${actionDef.successText} (Woodcutting ${check.total} vs DC ${check.dc})`,
+        text: `${actionDef.successText} (${skillName} ${check.total} vs DC ${check.dc})`,
         kind: "success",
       });
     } else {
       result.logs.push({
-        text: `${actionDef.failText} (Woodcutting ${check.total} vs DC ${check.dc})`,
+        text: `${actionDef.failText} (${skillName} ${check.total} vs DC ${check.dc})`,
         kind: "warn",
       });
     }
@@ -920,14 +1001,22 @@ export class GameEngine {
   #handleNpcDefeated(npc, result) {
     npc.alive = false;
     const cell = this.world.getCell(npc.x, npc.y);
+    if (cell) cell.skull = true;
     for (const lootId of npc.loot || []) {
       cell?.items.push({ id: lootId, ttl: 10 });
     }
-    this.player.xp += npc.xp || 20;
+    const gainedXp = npc.xp || 20;
+    const levelsGained = grantXp(this.player, gainedXp);
     result.logs.push({
-      text: `${npc.name} is defeated! (+${npc.xp || 20} XP)`,
+      text: `${npc.name} is defeated! (+${gainedXp} XP)`,
       kind: "success",
     });
+    if (levelsGained > 0) {
+      result.logs.push({
+        text: `Level up! You reached Level ${this.player.level} (+${levelsGained} attribute point${levelsGained > 1 ? "s" : ""}).`,
+        kind: "success",
+      });
+    }
   }
 
   #handleShout(cmd, result) {

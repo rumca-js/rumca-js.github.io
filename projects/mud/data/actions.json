@@ -11,5 +11,16 @@
     "failText": "Your axe bites shallowly into the tough bark. Try again!",
     "rewardItem": "firewood",
     "replaceTerrain": "."
+  },
+  {
+    "verb": "harvest",
+    "targetProp": "fruit-tree",
+    "skill": "survival",
+    "dc": 8,
+    "staminaCost": 2,
+    "sound": "pickup",
+    "successText": "You reach into the leafy boughs and pluck a crisp Orchard Apple.",
+    "failText": "The highest apples stay just out of reach among the branches. Try again!",
+    "rewardItem": "orchard-apple"
   }
 ]

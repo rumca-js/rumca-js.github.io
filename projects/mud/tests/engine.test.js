@@ -6,10 +6,12 @@ import { fileURLToPath } from "node:url";
 
 import { attrModifier, resolveAttack, rollDice, skillCheck } from "../js/engine/combat.js";
 import { DialogRunner } from "../js/engine/dialog.js";
-import { createPlayer, GameEngine } from "../js/engine/game.js";
+import { createPlayer, GameEngine, grantXp, spendAttributePoint, xpForNextLevel } from "../js/engine/game.js";
 import { CommandHistory, parseCommand } from "../js/engine/parser.js";
 import { World } from "../js/engine/world.js";
+import { getViewportCoords, VIEWPORT_HEIGHT, VIEWPORT_WIDTH } from "../js/renderers/renderer.js";
 import { InlineDialogView } from "../js/ui/dialog-view.js";
+import { LogView } from "../js/ui/narrative-view.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -422,4 +424,163 @@ test("execute returns openPanel 'slain' when player HP drops to 0", () => {
 
   const nextRes = engine.execute("look");
   assert.equal(nextRes.openPanel, "slain");
+  assert.equal(world.getCell(player.x, player.y).skull, true);
+});
+
+test("getViewportCoords centers player in an odd-sized 15x11 viewport", () => {
+  const rows = getViewportCoords({ x: 2, y: 2 });
+  assert.equal(rows.length, VIEWPORT_HEIGHT);
+  assert.equal(rows[0].length, VIEWPORT_WIDTH);
+  const center = rows[Math.floor(VIEWPORT_HEIGHT / 2)][Math.floor(VIEWPORT_WIDTH / 2)];
+  assert.deepEqual(center, { x: 2, y: 2 });
+  assert.deepEqual(rows[0][0], { x: 2 - 7, y: 2 - 5 });
+});
+
+test("defeating an NPC places a skull on its death cell", () => {
+  const catalogs = loadTestCatalogs();
+  const worldData = loadJson("data/worlds/starter-village/world.json");
+  const buildingsData = loadJson("data/worlds/starter-village/buildings.json");
+  const world = new World(worldData, buildingsData, catalogs.props, catalogs.npcs);
+  const player = createPlayer({
+    name: "Slayer",
+    race: catalogs.races[0],
+    cls: catalogs.classes[0],
+    attributes: { STR: 18, DEX: 12, CON: 14, INT: 10, WIS: 10, CHA: 10 },
+    skills: ["athletics"],
+    itemsCatalog: catalogs.items,
+  });
+
+  const goblin = world.npcs.find((n) => n.id === "goblin-scout");
+  goblin.hp = 1;
+  player.x = goblin.x - 1;
+  player.y = goblin.y;
+
+  const engine = new GameEngine({ world, player, catalogs, rng: () => 0.9 });
+  engine.execute("attack Goblin Scout");
+  assert.equal(goblin.alive, false);
+  assert.equal(world.getCell(goblin.x, goblin.y).skull, true);
+});
+
+test("grantXp levels up player and spendAttributePoint updates derived stats", () => {
+  const catalogs = loadTestCatalogs();
+  const player = createPlayer({
+    name: "Scholar",
+    race: catalogs.races[0],
+    cls: catalogs.classes[0],
+    attributes: { STR: 12, DEX: 11, CON: 11, INT: 10, WIS: 10, CHA: 10 },
+    skills: ["athletics"],
+    itemsCatalog: catalogs.items,
+  });
+
+  assert.equal(xpForNextLevel(1), 100);
+  const gained = grantXp(player, 120);
+  assert.equal(gained, 1);
+  assert.equal(player.level, 2);
+  assert.equal(player.xp, 20);
+  assert.equal(player.attributePoints, 1);
+
+  const prevCon = player.attributes.CON;
+  const prevHp = player.maxHp;
+  const ok = spendAttributePoint(player, "CON", catalogs.items);
+  assert.equal(ok, true);
+  assert.equal(player.attributes.CON, prevCon + 1);
+  assert.equal(player.attributePoints, 0);
+  if (prevCon % 2 === 1) {
+    assert.equal(player.maxHp, prevHp + 2);
+  }
+});
+
+test("druid-orchard loads with outer walls, 3-sentence cells, harvestable trees, and portals", () => {
+  const catalogs = loadTestCatalogs();
+  const orchardData = loadJson("data/worlds/druid-orchard/world.json");
+  const orchardBuildings = loadJson("data/worlds/druid-orchard/buildings.json");
+  const orchard = new World(orchardData, orchardBuildings, catalogs.props, catalogs.npcs);
+
+  // Outer perimeter is walls
+  for (let x = 0; x < orchard.width; x++) {
+    assert.equal(orchard.getCell(x, 0).terrain, "wall");
+    assert.equal(orchard.getCell(x, orchard.height - 1).terrain, "wall");
+  }
+  for (let y = 0; y < orchard.height; y++) {
+    assert.equal(orchard.getCell(0, y).terrain, "wall");
+    assert.equal(orchard.getCell(orchard.width - 1, y).terrain, "wall");
+  }
+
+  const countSentences = (text) =>
+    String(text || "")
+      .split(/[.!?]+/)
+      .map((s) => s.trim())
+      .filter(Boolean).length;
+  for (let y = 0; y < orchard.height; y++) {
+    for (let x = 0; x < orchard.width; x++) {
+      assert.ok(countSentences(orchard.getCell(x, y).description) >= 3);
+    }
+  }
+
+  const player = createPlayer({
+    name: "Forager",
+    race: catalogs.races[0],
+    cls: catalogs.classes[3],
+    attributes: { STR: 10, DEX: 12, CON: 12, INT: 10, WIS: 14, CHA: 10 },
+    skills: ["survival"],
+    itemsCatalog: catalogs.items,
+  });
+
+  // Harvest apple tree at (3,7) from (3,6)
+  player.x = 3;
+  player.y = 6;
+  const orchardEngine = new GameEngine({ world: orchard, player, catalogs, rng: () => 0.9 });
+  const harvestRes = orchardEngine.execute("harvest apple tree");
+  assert.ok(harvestRes.logs.some((l) => l.kind === "success"));
+  assert.ok(player.inventory.includes("orchard-apple"));
+
+  // Portal from starter-village (13,6) -> (14,6) transitions to druid-orchard
+  const villageData = loadJson("data/worlds/starter-village/world.json");
+  const villageBuildings = loadJson("data/worlds/starter-village/buildings.json");
+  const village = new World(villageData, villageBuildings, catalogs.props, catalogs.npcs);
+  player.x = 13;
+  player.y = 6;
+  const villageEngine = new GameEngine({ world: village, player, catalogs });
+  const portalRes = villageEngine.execute("e");
+  assert.equal(portalRes.transitionWorld?.worldId, "druid-orchard");
+});
+
+test("LogView.setLastOutput populates dedicated last command output container", () => {
+  const prevDoc = globalThis.document;
+  const makeNode = () => ({
+    className: "",
+    textContent: "",
+    hidden: false,
+    children: [],
+    scrollTop: 0,
+    scrollHeight: 0,
+    set innerHTML(val) {
+      if (val === "") this.children = [];
+    },
+    appendChild(c) {
+      this.children.push(c);
+    },
+  });
+  globalThis.document = {
+    createElement: () => makeNode(),
+    createTextNode: (t) => ({ textContent: t }),
+  };
+
+  try {
+    const logEl = makeNode();
+    const bannerEl = makeNode();
+    const lastEl = makeNode();
+    const view = new LogView(logEl, bannerEl, lastEl);
+
+    view.setLastOutput("look", [{ text: "Soft wild grass.", kind: "info" }]);
+    assert.equal(lastEl.hidden, false);
+    assert.equal(lastEl.children.length, 2);
+    assert.match(lastEl.children[0].textContent, /Last Command: > look/);
+
+    view.clear();
+    assert.equal(lastEl.hidden, true);
+    assert.equal(lastEl.children.length, 0);
+  } finally {
+    globalThis.document = prevDoc;
+  }
 });

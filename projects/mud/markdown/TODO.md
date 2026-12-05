@@ -1,7 +1,3 @@
- - center the map. character should be in the middle. is cell is not available, beyond scope it should be black.
- - add second level. orchard with druids. trees?
- - skull in place of death on map
- - each space surrounded by walls?
- - think of more levels
- - level progress bars. allow 1 point adding
- - last command output
+ - if TODO item is done, check if it should be moved as 'Decision' into other files, like PROJECT.md or WORLD.md, etc.
+
+# TODO

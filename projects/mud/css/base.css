@@ -343,7 +343,45 @@ select {
 .cell-door { color: #d89b52; font-weight: 700; }
 .cell-chair, .cell-wardrobe { color: #b5885a; }
 .cell-item { color: #f5d15b; font-weight: 700; }
+.cell-portal { color: #b68cff; font-weight: 700; }
+.cell-skull { color: #e8e8e8; font-weight: 700; }
+.cell-void { background: #000000; }
 .cell-lit { background: rgba(255, 224, 102, 0.14); border-radius: 2px; }
+
+.hud-level-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.xp-bar {
+  width: 68px;
+  height: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.xp-bar-lg {
+  width: 100%;
+  height: 10px;
+  margin: 0.35rem 0 0.75rem;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+.stat-attr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
 
 .cell-banner {
   background: var(--bg);
@@ -356,6 +394,27 @@ select {
   overflow-y: auto;
   border-radius: 4px;
   white-space: pre-wrap;
+}
+
+.last-output {
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.65rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  max-height: 140px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.last-output-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
 }
 
 .log-output {

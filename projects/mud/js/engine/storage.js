@@ -39,8 +39,16 @@ export function hasSavedGame() {
 
 export function saveGameState(player, world) {
   try {
+    const skulls = [];
+    for (let y = 0; y < world.height; y++) {
+      for (let x = 0; x < world.width; x++) {
+        if (world.getCell(x, y)?.skull) skulls.push({ x, y });
+      }
+    }
     const payload = {
       player,
+      worldId: world.id,
+      skulls,
       npcs: world.npcs.map((n) => ({
         instanceId: n.instanceId,
         x: n.x,

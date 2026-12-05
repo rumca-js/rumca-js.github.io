@@ -2,6 +2,7 @@
  * Branching NPC dialog runner with skill/item conditions and effects.
  */
 import { skillCheck } from "./combat.js";
+import { grantXp } from "./game.js";
 
 export class DialogRunner {
   constructor(dialogData, player, skillsCatalog, itemsCatalog, rng = Math.random) {
@@ -67,8 +68,11 @@ export class DialogRunner {
           const item = this.itemsCatalog.find((it) => it.id === eff.itemId);
           logs.push(`Received: ${item ? item.name : eff.itemId}`);
         } else if (eff.type === "xp") {
-          this.player.xp = (this.player.xp || 0) + eff.amount;
+          const levelsGained = grantXp(this.player, eff.amount);
           logs.push(`Gained ${eff.amount} XP.`);
+          if (levelsGained > 0) {
+            logs.push(`Level up! You reached Level ${this.player.level} (+${levelsGained} attribute point${levelsGained > 1 ? "s" : ""}).`);
+          }
         } else if (eff.type === "heal") {
           this.player.hp = Math.min(this.player.maxHp, this.player.hp + eff.amount);
           logs.push(`Restored ${eff.amount} HP.`);

@@ -57,5 +57,15 @@
     "attackAttr": "DEX",
     "tags": ["dagger"],
     "description": "A jagged goblin-forged blade."
+  },
+  {
+    "id": "druid-staff",
+    "name": "Living Ash Staff",
+    "category": "weapon",
+    "slot": "mainHand",
+    "damage": "1d8+1",
+    "attackAttr": "INT",
+    "tags": ["staff", "arcane"],
+    "description": "A living ashwood staff wound with silverleaf vines."
   }
 ]

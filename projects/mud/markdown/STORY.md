@@ -43,7 +43,18 @@ You arrive in Oakhollow as a new adventurer (Warrior, Rogue, Mage, or Ranger) at
   - **Ancient Stone Shrine** (light activator + Mana Potion).
 - **Enemies**: **Goblin Scouts** and the **Moss Troll** in the southeast clearing.
 
-## 4. Future Expansion Ideas
-- **Goblin Caves**: Underground 2D map accessed via a cave entrance portal from the eastern woods.
-- **Abandoned Watchtower**: Multi-floor tower (stairs transitioning between 2D floor grids) overlooking the valley.
-- **Whispering Bog**: Misty swampland west of the brook with alchemy herbs and undead guardians.
+## 4. The Druid's Orchard (Level 2 — Hillside Grove)
+- **Atmosphere**: Sun-dappled terraced fruit trees, stone-lined irrigation rills, and a quiet slate sanctuary—shadowed in the east by creeping dark thorns.
+- **Key Features**:
+  - Portal archway (`>`) at the eastern edge of Oakhollow Woods leading to the orchard (`<` returns to Oakhollow).
+  - **The Mossbound Sanctuary** (multi-cell stone building with meditation chair and ashwood door).
+  - Harvestable **apple trees** (`harvest apple tree` yields **Orchard Apples** via Survival check).
+- **Characters & Enemies**: **Archdruid Sylvan** (offers blight quest & **Living Ash Staff** reward), **Initiate Lyra** (apple tender), **Blighted Saplings**, and the **Corrupted Druid** guarding the eastern sundial.
+
+## 5. Future Expansion Ideas
+- **Goblin Caves**: Underground 2D map accessed via a cave entrance portal from the eastern woods, featuring narrow torch-lit tunnels and a Goblin Chieftain.
+- **Abandoned Watchtower**: Multi-floor tower (stairs transitioning between 2D floor grids) overlooking the valley, with crumbling battlements and a signal beacon.
+- **Whispering Bog**: Misty swampland west of the brook with alchemy herbs, sunken boardwalks, and undead guardians.
+- **Dwarven Ironworks Outpost**: Mountain-pass forge settlement tied to the elf-dwarf war, with locked storerooms, anvil crafting, and neutral dwarven sentries.
+- **Sunken Elven Ruins**: Overgrown marble temple east of the Druid's Orchard, with arcane rune puzzles and ancient elven wards.
+- **Moonlit Ferry Crossing**: Riverbank pier and tollhouse connecting Oakhollow to distant trade roads, with smugglers and river-troll ambushes.

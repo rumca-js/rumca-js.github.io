@@ -59,7 +59,7 @@ It is a mud game
  - save state / persistence (`localStorage`): implemented for options and game save/continue
  - switching from a file representing a part of world (starter village?) should be seamless
 
-# Decision log
+# Decisions
  - mobile support: responsive layout + optional on-screen D-pad / quick-action buttons (toggled in Options) is enough for now
  - UI layout: current tile description appears above the command input; command history appears below the command input
  - map display mode: supports `ascii`, `glyph`, `svg`, and `none` (`Disabled (Text Only)`) in Options
@@ -70,6 +70,12 @@ It is a mud game
  - inventory actions: supports `equip`, `unequip`, `use`, and `drop` (both typed and via Inventory window buttons); dropped items last 10 turns on the ground
  - story & authoring docs: `markdown/STORY.md` (premise, character arc, areas) and `markdown/CONTENT_GUIDE.md` (JSON schemas)
  - cell descriptions: all cell, terrain legend, building floor, and dynamic cell descriptions (e.g. chopped tree stumps) must be at least 3 sentences long
+ - map viewport: 15x11 odd-sized viewport centered on the player, with out-of-bounds cells rendered black
+ - world borders: every playable 2D map/space is surrounded by `#` walls along its outer perimeter
+ - death markers: defeated NPCs and slain players leave a persistent skull marker (`☠` / `💀` / SVG skull) on the death cell
+ - leveling & progression: XP progress bars appear in both Top HUD and Stats window; leveling up (`level * 100` XP) grants +1 attribute point spendable in the Stats window
+ - last command output: a dedicated Last Command Output box below the command input displays the latest command's output separately from the full narrative history
+ - multi-level worlds: `portal` terrain/activators and `enter`/`travel` commands transition seamlessly between `starter-village` and `druid-orchard` (and future levels)
 
 # Decisions to be resolved
  - how many characters or items be on a cell?

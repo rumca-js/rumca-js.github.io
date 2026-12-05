@@ -1,6 +1,7 @@
 /**
  * Unicode / Emoji glyph grid renderer.
  */
+import { VIEWPORT_WIDTH, getViewportCoords } from "./renderer.js";
 
 const TERRAIN_GLYPHS = {
   grass: "·",
@@ -9,12 +10,14 @@ const TERRAIN_GLYPHS = {
   wall: "🧱",
   water: "🌊",
   tree: "🌲",
+  portal: "🌀",
 };
 
 const PROP_GLYPHS = {
   chair: "🪑",
   wardrobe: "🗄",
   tree: "🌲",
+  "fruit-tree": "🌳",
 };
 
 const NPC_GLYPHS = {
@@ -26,14 +29,22 @@ const NPC_GLYPHS = {
 
 export function renderGlyph(container, world, player) {
   container.className = "map-grid map-glyph";
-  container.style.gridTemplateColumns = `repeat(${world.width}, 1.7rem)`;
+  container.style.gridTemplateColumns = `repeat(${VIEWPORT_WIDTH}, 1.7rem)`;
   container.innerHTML = "";
 
   const frag = document.createDocumentFragment();
-  for (let y = 0; y < world.height; y++) {
-    for (let x = 0; x < world.width; x++) {
+  for (const row of getViewportCoords(player)) {
+    for (const { x, y } of row) {
       const cell = world.getCell(x, y);
       const span = document.createElement("span");
+      if (!cell) {
+        span.className = "map-cell cell-void";
+        span.textContent = " ";
+        span.title = `Beyond map (${x},${y})`;
+        frag.appendChild(span);
+        continue;
+      }
+
       let glyph = TERRAIN_GLYPHS[cell.terrain] || "·";
       let cls = `cell-${cell.terrain}`;
       let title = cell.terrain;
@@ -54,6 +65,12 @@ export function renderGlyph(container, world, player) {
         title = "Item on ground";
       }
 
+      if (cell.skull) {
+        glyph = "💀";
+        cls = "cell-skull";
+        title = "Skull (site of death)";
+      }
+
       const npc = world.getNpcAt(x, y);
       if (npc) {
         glyph = NPC_GLYPHS[npc.race] || "👤";
@@ -62,9 +79,15 @@ export function renderGlyph(container, world, player) {
       }
 
       if (player.x === x && player.y === y) {
-        glyph = "🧙";
-        cls = "cell-player";
-        title = "You";
+        if (player.hp <= 0) {
+          glyph = "💀";
+          cls = "cell-skull";
+          title = "You (Slain)";
+        } else {
+          glyph = "🧙";
+          cls = "cell-player";
+          title = "You";
+        }
       }
 
       span.className = `map-cell ${cls}${cell.lit ? " cell-lit" : ""}`;

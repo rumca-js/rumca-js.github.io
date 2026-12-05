@@ -5,6 +5,8 @@
   { "command": "open / close", "usage": "open <target> | close <target>", "description": "Open or close a door or container." },
   { "command": "sit / stand", "usage": "sit <target> | stand", "description": "Sit on a chair to recover stamina, or stand up." },
   { "command": "chop", "usage": "chop <target>", "description": "Chop a nearby tree (requires an axe & Woodcutting check)." },
+  { "command": "harvest", "usage": "harvest <target>", "description": "Harvest fruit or herbs from a nearby tree or plant." },
+  { "command": "enter / travel", "usage": "enter | travel", "description": "Use a portal or trailhead on the current cell to travel to another area." },
   { "command": "take / drop", "usage": "take <item> | drop <item>", "description": "Pick up an item from the cell or drop one from inventory." },
   { "command": "equip / unequip / use", "usage": "equip <item> | unequip <item> | use <item>", "description": "Equip or unequip a weapon/tool, or consume a potion." },
   { "command": "talk", "usage": "talk <npc>", "description": "Start a dialog with a nearby NPC." },

@@ -1,0 +1,66 @@
+{
+  "id": "druid-orchard",
+  "name": "Druid's Orchard",
+  "width": 16,
+  "height": 12,
+  "spawn": { "x": 2, "y": 6 },
+  "defaultAmbient": "wind",
+  "legend": {
+    ".": { "terrain": "grass", "passable": true, "description": "Lush clover and wild chamomile carpet the terraced orchard floor beneath a bright sky. Warm air carries the sweet scent of ripe apples and crushed mint across the hillside. Bees hum lazily between mossy stone markers and sunlit grass." },
+    ",": { "terrain": "floor", "passable": true, "description": "Cool slate flagstones fit seamlessly together inside the druid sanctuary, polished smooth by generations of bare feet. Faint carved spirals trace the edges of the stonework. The quiet air smells faintly of rain, cedarwood, and dried herbs." },
+    "=": { "terrain": "road", "passable": true, "description": "A packed gravel garden path winds neatly between rows of ancient fruit trees. Fallen apple blossoms and pale pebbles crunch softly underfoot as you follow the lane. Low stone borders keep the creeping clover from overtaking the trail." },
+    "#": { "terrain": "wall", "passable": false, "description": "A dry-stone orchard wall bound with living ivy and thick hawthorn hedges blocks further passage. Smooth river boulders form its base, warm from the afternoon sun. Small songbirds dart in and out of the thorny branches overhead." },
+    "~": { "terrain": "water", "passable": false, "description": "A clear spring-fed irrigation rill babbles through a stone-lined channel, nourishing the orchard roots. Bright pebbles gleam beneath the shallow, sunlit current. Cool mist rises where the water tumbles over a mossy weir." },
+    "O": { "terrain": "tree", "passable": false, "prop": "fruit-tree", "description": "An ancient, gnarled apple tree spreads its sunlit boughs overhead, heavy with glossy crimson fruit. Bees drift among the remaining pale blossoms while birds nest high in the canopy. You can harvest ripe apples from its lower branches." },
+    "+": { "terrain": "floor", "passable": false, "prop": "door", "description": "A carved ashwood sanctuary door bound with copper bands stands set into the stone arch. Leaf-shaped iron hinges creak softly whenever a breeze brushes the threshold. A small bronze chime hangs beside the lintel." },
+    "h": { "terrain": "floor", "passable": true, "prop": "chair", "description": "A woven willow meditation chair rests beside a low stone brazier, offering a peaceful place to recover your breath. Smooth wooden armrests bear faint carved runes of growth and renewal. Warmth from the sanctuary hearth lingers nearby." },
+    "<": { "terrain": "portal", "passable": true, "description": "A mossy stone archway draped in silver ivy leads back down the hillside toward Oakhollow Village. Beyond the threshold, the dark canopy of the Eastern Woods stretches toward the valley floor. Stepping through returns you to the village outskirts." }
+  },
+  "rows": [
+    "################",
+    "#..#####..O...O#",
+    "#..#,h,#..=....#",
+    "#..#,,,#..==..O#",
+    "#..##+##...=...#",
+    "#.....=....O...#",
+    "#<======...==..#",
+    "#..O....O..=...#",
+    "#..=..O....==.O#",
+    "#..==...~~~.=..#",
+    "#....O..~~~....#",
+    "################"
+  ],
+  "cells": {
+    "1,6": {
+      "description": "You stand at the western ivy-draped archway overlooking the trail back to Oakhollow Village. Smooth flagstones mark the threshold between the sunlit orchard and the shadowy forest below. Stepping through returns you to the Eastern Woods.",
+      "activator": {
+        "type": "portal",
+        "targetWorld": "starter-village",
+        "targetSpawn": { "x": 13, "y": 6 },
+        "message": "You step back through the mossy archway into the Eastern Woods of Oakhollow.",
+        "sound": "ui",
+        "once": false
+      }
+    },
+    "6,8": {
+      "description": "Beneath a broad apple tree, a woven harvest crate sits beside the clover-lined path. Fallen petals and sweet-smelling fruit dot the soft grass around its base. Faint footprints suggest Initiate Lyra tends this corner of the grove often.",
+      "items": ["orchard-apple"]
+    },
+    "13,6": {
+      "description": "A blackened stone sundial stands in the eastern corner of the orchard, choked by creeping dark thorns. The air here feels heavy and cold, smelling of scorched bark and sour sap. Sunlight struggles to pierce the twisted canopy above the corrupted grove.",
+      "activator": {
+        "type": "light",
+        "message": "As you step up to the sundial, a sliver of pure sunlight breaks through the thorns, illuminating the eastern grove!",
+        "sound": "spell",
+        "once": true
+      }
+    }
+  },
+  "spawns": [
+    { "npcId": "sylvan", "x": 4, "y": 3 },
+    { "npcId": "lyra", "x": 6, "y": 7 },
+    { "npcId": "blighted-sapling", "x": 11, "y": 5 },
+    { "npcId": "blighted-sapling", "x": 11, "y": 9 },
+    { "npcId": "corrupted-druid", "x": 13, "y": 6 }
+  ]
+}
