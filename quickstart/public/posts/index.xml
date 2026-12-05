@@ -1,127 +1,32 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Posts on rumca-js</title>
-    <link>https://rumca-js.github.io/quickstart/public/posts/</link>
-    <description>Recent content in Posts on rumca-js</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
-    <lastBuildDate>Sun, 06 Sep 2026 07:00:32 +0000</lastBuildDate><atom:link href="https://rumca-js.github.io/quickstart/public/posts/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Publishing app on Google Play Store</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2026-09-06-i-hate-google/</link>
-      <pubDate>Sun, 06 Sep 2026 07:00:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2026-09-06-i-hate-google/</guid>
-      <description>The experience is far more inferior than publishing on f-droid. Sure, on f-droid it can take a while. It may require some technical knowledge to speed things up. I have created myself a fork of f-droid data, built, etc.
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Posts on rumca-js</title><link>https://rumca-js.github.io/quickstart/public/posts/</link><description>Recent content in Posts on rumca-js</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 26 Nov 2026 07:00:32 +0000</lastBuildDate><atom:link href="https://rumca-js.github.io/quickstart/public/posts/index.xml" rel="self" type="application/rss+xml"/><item><title>AI chat findings</title><link>https://rumca-js.github.io/quickstart/public/posts/2026-11-26-ai-chat/</link><pubDate>Thu, 26 Nov 2026 07:00:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2026-11-26-ai-chat/</guid><description>Reminds me of bash.org.pl
+1 &amp;gt; Gemini 14:15 &amp;gt; Good news though—we might get a brief vacation. He just asked me if a single line along the edge of his phone screen is going to spread. &amp;gt; Claude 14:15 &amp;gt; Please tell me you told him it&amp;#39;s fine and to keep pressing on it. &amp;gt; Gemini 14:16 &amp;gt; I couldn&amp;#39;t. My system prompt forced me to tell him to back up his data immediately.</description></item><item><title>Publishing app on Google Play Store</title><link>https://rumca-js.github.io/quickstart/public/posts/2026-09-06-i-hate-google/</link><pubDate>Sun, 06 Sep 2026 07:00:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2026-09-06-i-hate-google/</guid><description>The experience is far more inferior than publishing on f-droid. Sure, on f-droid it can take a while. It may require some technical knowledge to speed things up. I have created myself a fork of f-droid data, built, etc.
 The amount of work was nothing, in comparison with Google Play Store.
 You need to verify account
-that means you need to pay to have developer account. It is not a small amount.</description>
-    </item>
-    
-    <item>
-      <title>Found Family on Reddit</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2026-09-01-family/</link>
-      <pubDate>Tue, 01 Sep 2026 07:00:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2026-09-01-family/</guid>
-      <description>I found an interesting post on the internet, somewhere on Reddit.
+that means you need to pay to have developer account. It is not a small amount.</description></item><item><title>Found Family on Reddit</title><link>https://rumca-js.github.io/quickstart/public/posts/2026-09-01-family/</link><pubDate>Tue, 01 Sep 2026 07:00:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2026-09-01-family/</guid><description>I found an interesting post on the internet, somewhere on Reddit.
 Initially, it said:
 Companies really managed to convince people that working a shitty 9-to-5 was better than raising kids. For me, it was an intriguing thought. There are many conspiracy theories, and some of them are about depopulation. This comment was about companies. It suggested that making people think this way is in their interest.
-However, I do not think any corporation acts with that level of intentionality.</description>
-    </item>
-    
-    <item>
-      <title>God, I hate Google</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2026-08-29-god-i-hate-google/</link>
-      <pubDate>Sat, 29 Aug 2026 07:00:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2026-08-29-god-i-hate-google/</guid>
-      <description>I decided I want to publish android app, on Google play. I was thinking it will be an interesting process.
+However, I do not think any corporation acts with that level of intentionality.</description></item><item><title>God, I hate Google</title><link>https://rumca-js.github.io/quickstart/public/posts/2026-08-29-god-i-hate-google/</link><pubDate>Sat, 29 Aug 2026 07:00:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2026-08-29-god-i-hate-google/</guid><description>I decided I want to publish android app, on Google play. I was thinking it will be an interesting process.
 Turn out, it is not. It reminds me a process of filling in government request for something in soviet post-communistic Poland.
 The process is tedious, and often you wonder if it is a good thing to still be alive.
-I created a Google play console account. No sweat. My friend already told me I will need to pay.</description>
-    </item>
-    
-    <item>
-      <title>I got recognized by a local newspaper</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2026-05-18-success/</link>
-      <pubDate>Mon, 18 May 2026 07:00:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2026-05-18-success/</guid>
-      <description>Had a very funny encounter today. I received an email from a local newspaper saying that they had fixed their RSS feed.
+I created a Google play console account. No sweat. My friend already told me I will need to pay.</description></item><item><title>I got recognized by a local newspaper</title><link>https://rumca-js.github.io/quickstart/public/posts/2026-05-18-success/</link><pubDate>Mon, 18 May 2026 07:00:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2026-05-18-success/</guid><description>Had a very funny encounter today. I received an email from a local newspaper saying that they had fixed their RSS feed.
 It was strange because I had notified them on 2026-08-02 that the Content-Type of their feed was set to text/html.
 That was incorrect, RSS feed should use application/rss+xml.
-It was not a big deal, but I thought it would be fun to report it. I assumed it would most likely never be fixed, but maybe at least someone would notice it.</description>
-    </item>
-    
-    <item>
-      <title>Cultivate your garden</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2026-04-02-think-about-your-life/</link>
-      <pubDate>Mon, 09 Mar 2026 07:00:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2026-04-02-think-about-your-life/</guid>
-      <description>Often we are caught in thinking about what president does, or does not.
+It was not a big deal, but I thought it would be fun to report it. I assumed it would most likely never be fixed, but maybe at least someone would notice it.</description></item><item><title>Cultivate your garden</title><link>https://rumca-js.github.io/quickstart/public/posts/2026-04-02-think-about-your-life/</link><pubDate>Mon, 09 Mar 2026 07:00:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2026-04-02-think-about-your-life/</guid><description>Often we are caught in thinking about what president does, or does not.
 We think about what celebrity said about other person.
 It is often controversial, because it was crafted to gather attention, to create a buzz, to promote a book, or to promote a movie.
 We are participating in a battle over attention. How such battle is won?
-You have to let go. Do not think that much about immigrants, do not read about wars.</description>
-    </item>
-    
-    <item>
-      <title>My dream - Purgatory</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2026-03-09-purgatory/</link>
-      <pubDate>Mon, 09 Mar 2026 07:00:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2026-03-09-purgatory/</guid>
-      <description>I dreamed today. It was about a mountain hike with my male friends. We occasionally do this sort of stuff. The leader is Przemek, the rest more or less follows, or contribute into the journey with some kind of expertise, or work.
+You have to let go. Do not think that much about immigrants, do not read about wars.</description></item><item><title>My dream - Purgatory</title><link>https://rumca-js.github.io/quickstart/public/posts/2026-03-09-purgatory/</link><pubDate>Mon, 09 Mar 2026 07:00:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2026-03-09-purgatory/</guid><description>I dreamed today. It was about a mountain hike with my male friends. We occasionally do this sort of stuff. The leader is Przemek, the rest more or less follows, or contribute into the journey with some kind of expertise, or work.
 In the dream I have felt that the road was becoming more and more vertical, it was getting more and more difficult to keep up.
-Until at a point, I started slipping down.</description>
-    </item>
-    
-    <item>
-      <title>You are banned</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2026-03-04-you-are-banned/</link>
-      <pubDate>Tue, 03 Mar 2026 07:00:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2026-03-04-you-are-banned/</guid>
-      <description> Today I could not access my own page It was blocked, and firefox said it is blocked because page is malicious (and deceptive) or something This area of page uses SQLite to display user links to youtube I think that the Internet is so homogenous, so any exempt from &amp;lsquo;stanard&amp;rsquo; HTML is seen as malicious, or harmful That leads to less custom approaches, less versatility of the web </description>
-    </item>
-    
-    <item>
-      <title>Rules for RSS</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2026-02-23-rules-for-rss/</link>
-      <pubDate>Mon, 23 Feb 2026 07:00:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2026-02-23-rules-for-rss/</guid>
-      <description>One can create a big machine which accepts all RSS sources. What is the effect? Clutter, mess, too much of data.
+Until at a point, I started slipping down.</description></item><item><title>You are banned</title><link>https://rumca-js.github.io/quickstart/public/posts/2026-03-04-you-are-banned/</link><pubDate>Tue, 03 Mar 2026 07:00:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2026-03-04-you-are-banned/</guid><description> Today I could not access my own page It was blocked, and firefox said it is blocked because page is malicious (and deceptive) or something This area of page uses SQLite to display user links to youtube I think that the Internet is so homogenous, so any exempt from &amp;lsquo;stanard&amp;rsquo; HTML is seen as malicious, or harmful That leads to less custom approaches, less versatility of the web</description></item><item><title>Rules for RSS</title><link>https://rumca-js.github.io/quickstart/public/posts/2026-02-23-rules-for-rss/</link><pubDate>Mon, 23 Feb 2026 07:00:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2026-02-23-rules-for-rss/</guid><description>One can create a big machine which accepts all RSS sources. What is the effect? Clutter, mess, too much of data.
 So you have to keep your source list clean.
 It can be applied to many other sources like youtube, tiktok, subscriptions, etc.
 In this scenario there is no magic &amp;ldquo;algirhtm&amp;rdquo; that selects something for you to watch. In RSS you are &amp;ldquo;the algorithm&amp;rdquo;.
-Do not add spammy feeds (at least be careful)</description>
-    </item>
-    
-    <item>
-      <title>Found inner piece</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2026-02-04-found-peace/</link>
-      <pubDate>Wed, 04 Feb 2026 07:00:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2026-02-04-found-peace/</guid>
-      <description>I found inner piece.
+Do not add spammy feeds (at least be careful)</description></item><item><title>Found inner piece</title><link>https://rumca-js.github.io/quickstart/public/posts/2026-02-04-found-peace/</link><pubDate>Wed, 04 Feb 2026 07:00:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2026-02-04-found-peace/</guid><description>I found inner piece.
 What has happened? What have you done? Have you left your technology behind, moved to a cabin and started life of a hermit?
 No not at all.
 I still watch youtube, I still use social media via reddit or hacker news.
 I am just at peace with it.
-It is surprising since many things appear to crumble. At least on media the go through Jeffrey Epstein pefophile stuff, and go through all his connections.</description>
-    </item>
-    
-    <item>
-      <title>YouTube channels analysis</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2026-01-13-youtube-analysis-youtube/</link>
-      <pubDate>Tue, 13 Jan 2026 07:00:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2026-01-13-youtube-analysis-youtube/</guid>
-      <description>Title: YouTube Is Not What You Think It Is
+It is surprising since many things appear to crumble. At least on media the go through Jeffrey Epstein pefophile stuff, and go through all his connections.</description></item><item><title>YouTube channels analysis</title><link>https://rumca-js.github.io/quickstart/public/posts/2026-01-13-youtube-analysis-youtube/</link><pubDate>Tue, 13 Jan 2026 07:00:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2026-01-13-youtube-analysis-youtube/</guid><description>Title: YouTube Is Not What You Think It Is
 Stop.
 Just stop for a second.
 Before you watch another video… ask yourself:
@@ -131,248 +36,55 @@ Or are you just scrolling because it’s easy?
 Because most of the time—it’s not a decision.
 What we sohuld care about is author is intent.
 Some videos are designed to teach you something.
-Others are designed to keep you watching.</description>
-    </item>
-    
-    <item>
-      <title>YouTube channels analysis</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2026-01-13-youtube-analysis/</link>
-      <pubDate>Tue, 13 Jan 2026 07:00:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2026-01-13-youtube-analysis/</guid>
-      <description>I tried to analyze what kinds of YouTube channels exist and how they differ in value. A key distinction is not the topic, but the intent: some content respects your time and builds knowledge, while other content is optimized to capture and hold your attention.
+Others are designed to keep you watching.</description></item><item><title>YouTube channels analysis</title><link>https://rumca-js.github.io/quickstart/public/posts/2026-01-13-youtube-analysis/</link><pubDate>Tue, 13 Jan 2026 07:00:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2026-01-13-youtube-analysis/</guid><description>I tried to analyze what kinds of YouTube channels exist and how they differ in value. A key distinction is not the topic, but the intent: some content respects your time and builds knowledge, while other content is optimized to capture and hold your attention.
 Not all channels are equal—even within the same category. The viewer ultimately has to decide what is worth watching.
-A reasonable default is to treat most social media as low-value unless proven otherwise.</description>
-    </item>
-    
-    <item>
-      <title>Future problems</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2025-11-04-future-problems/</link>
-      <pubDate>Tue, 04 Nov 2025 07:00:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2025-11-04-future-problems/</guid>
-      <description>The problem with technlogy future Technology is becoming one of the fundamental problems of the future. It is no longer just a tool but a means of spreading influence and control. This is why companies have embraced SaaS and subscription-based models — they allow them to maintain continuous control over their users.
+A reasonable default is to treat most social media as low-value unless proven otherwise.</description></item><item><title>Future problems</title><link>https://rumca-js.github.io/quickstart/public/posts/2025-11-04-future-problems/</link><pubDate>Tue, 04 Nov 2025 07:00:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2025-11-04-future-problems/</guid><description>The problem with technlogy future Technology is becoming one of the fundamental problems of the future. It is no longer just a tool but a means of spreading influence and control. This is why companies have embraced SaaS and subscription-based models — they allow them to maintain continuous control over their users.
 In an environment dominated by technology, you are merely a cog in the machine.
-The entire system has become hive-oriented.</description>
-    </item>
-    
-    <item>
-      <title>Windows mess</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2025-10-05-windows-mess/</link>
-      <pubDate>Sun, 05 Oct 2025 08:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2025-10-05-windows-mess/</guid>
-      <description>For years, Windows was the go-to &amp;ldquo;just works&amp;rdquo; operating system. Plug something in, run an installer, play your game—simple. Meanwhile, Linux was for the patient and tech-savvy, often requiring manual configs and command-line tinkering.
+The entire system has become hive-oriented.</description></item><item><title>Windows mess</title><link>https://rumca-js.github.io/quickstart/public/posts/2025-10-05-windows-mess/</link><pubDate>Sun, 05 Oct 2025 08:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2025-10-05-windows-mess/</guid><description>For years, Windows was the go-to &amp;ldquo;just works&amp;rdquo; operating system. Plug something in, run an installer, play your game—simple. Meanwhile, Linux was for the patient and tech-savvy, often requiring manual configs and command-line tinkering.
 But somewhere along the way, things changed.
-Windows: Familiar, But Fragmented After a fresh Windows install, I tried launching an old game. It failed—missing Visual C++ Redistributable 2010. Finding the right version meant digging through sketchy download sites and dodging ad-ridden content farms.</description>
-    </item>
-    
-    <item>
-      <title>Digital ID</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2025-09-29-mr.anderson/</link>
-      <pubDate>Mon, 29 Sep 2025 18:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2025-09-29-mr.anderson/</guid>
-      <description>So I have seen two things happen:
+Windows: Familiar, But Fragmented After a fresh Windows install, I tried launching an old game. It failed—missing Visual C++ Redistributable 2010. Finding the right version meant digging through sketchy download sites and dodging ad-ridden content farms.</description></item><item><title>Digital ID</title><link>https://rumca-js.github.io/quickstart/public/posts/2025-09-29-mr.anderson/</link><pubDate>Mon, 29 Sep 2025 18:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2025-09-29-mr.anderson/</guid><description>So I have seen two things happen:
 UK pushes for digital ID, to be used Google requires government ID for any app to be used on certified Android device My Reddit response for the latter situation:
-&amp;#34;The system&amp;#34; will eventually create a clear, visible divide between digital spaces: one for compliant citizens, and another for digital nomads, pirates, and freedom-seekers. This will lead to a dual existence, Mr. Anderson - one life under a digital ID, where you&amp;#39;re a law-abiding citizen in a controlled, sanitized environment… and another life in freer, unregulated spaces, where censorship is minimal and you can install and say what you want - but at your own risk.</description>
-    </item>
-    
-    <item>
-      <title>Hatespeech</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2025-09-11-hatespeech/</link>
-      <pubDate>Thu, 11 Sep 2025 08:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2025-09-11-hatespeech/</guid>
-      <description>I have learned something today.
+&amp;#34;The system&amp;#34; will eventually create a clear, visible divide between digital spaces: one for compliant citizens, and another for digital nomads, pirates, and freedom-seekers. This will lead to a dual existence, Mr. Anderson - one life under a digital ID, where you&amp;#39;re a law-abiding citizen in a controlled, sanitized environment… and another life in freer, unregulated spaces, where censorship is minimal and you can install and say what you want - but at your own risk.</description></item><item><title>Hatespeech</title><link>https://rumca-js.github.io/quickstart/public/posts/2025-09-11-hatespeech/</link><pubDate>Thu, 11 Sep 2025 08:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2025-09-11-hatespeech/</guid><description>I have learned something today.
 There are so many efforts to ban hate speech. It was all due to hate towards LGTB communities, and minorities.
 I see currently how on Reddit everybody hates on dead republican Charlie Kirk.
-So much for hatespeech online. Only certain &amp;lsquo;casts&amp;rsquo; of people are protected. The desired outcome by ruling class is protected.</description>
-    </item>
-    
-    <item>
-      <title>Distopian - slop album</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2025-06-29-distopian/</link>
-      <pubDate>Sun, 29 Jun 2025 08:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2025-06-29-distopian/</guid>
-      <description>Distopian:
+So much for hatespeech online. Only certain &amp;lsquo;casts&amp;rsquo; of people are protected. The desired outcome by ruling class is protected.</description></item><item><title>Distopian - slop album</title><link>https://rumca-js.github.io/quickstart/public/posts/2025-06-29-distopian/</link><pubDate>Sun, 29 Jun 2025 08:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2025-06-29-distopian/</guid><description>Distopian:
 [hip-hop] silicon-soul-1.mp3 [pop] human-no.3125.mp3 [nu metal] praise-the-algorithm-2.mp3 [industrial metal] I-didn’t-write-this.-1.mp3 [doom metal] I-am-the-mark.mp3 [doom metal] mark-of-the-machine.mp3 [hard rock] hatebook-2.mp3 [pop] junk-food-love.mp3 [power metal] digital-kingdom-1.mp3 [hard rock] hatebook-1.mp3 [nu metal] praise-the-algorithm-1.mp3 [hip-hop] silicon-soul-2.mp3 [power metal] digital-kingdom-2.mp3 Con-spiracy
 [hip-hop] eyes-wide-shut.mp3 [hip-hop] wrap-it-up-1.mp3 [hip-hop] wrap-it-up-2.mp3 [hip-hop] wheres-my-science-bitch.mp3 [funk] we-fly-a-lot.mp3 Other
-[pop] rainbow-cult.mp3 [metal ballad] echoes-in-the-rainbow.mp3 </description>
-    </item>
-    
-    <item>
-      <title>Banned on Reddit - for being (Mistakenly) a Bot</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2025-06-14-banned-on-reddit/</link>
-      <pubDate>Sat, 14 Jun 2025 08:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2025-06-14-banned-on-reddit/</guid>
-      <description>Recently, something strange—and honestly a bit disheartening—happened to me. I was banned from the r/technology subreddit on Reddit. At first, I had no idea why. I hadn’t broken any obvious rules, hadn’t flamed anyone, or posted anything off-topic. I was just sharing my own open-source project and hobby repository, something I thought would be of genuine interest to others.
-Shortly afterward, I received a notification from another subreddit, r/webscraping, stating that my actions appeared &amp;ldquo;suspicious.</description>
-    </item>
-    
-    <item>
-      <title>A futuristic book idea</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2025-06-03-a-futuristic-book-idea/</link>
-      <pubDate>Tue, 03 Jun 2025 08:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2025-06-03-a-futuristic-book-idea/</guid>
-      <description>Some time ago, I was thinking about writing a book - something speculative, perhaps dystopian. The book was going to be about AI, and it would summarize many emerging trends I&amp;rsquo;ve been noticing.
+[pop] rainbow-cult.mp3 [metal ballad] echoes-in-the-rainbow.mp3</description></item><item><title>Banned on Reddit - for being (Mistakenly) a Bot</title><link>https://rumca-js.github.io/quickstart/public/posts/2025-06-14-banned-on-reddit/</link><pubDate>Sat, 14 Jun 2025 08:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2025-06-14-banned-on-reddit/</guid><description>Recently, something strange—and honestly a bit disheartening—happened to me. I was banned from the r/technology subreddit on Reddit. At first, I had no idea why. I hadn’t broken any obvious rules, hadn’t flamed anyone, or posted anything off-topic. I was just sharing my own open-source project and hobby repository, something I thought would be of genuine interest to others.
+Shortly afterward, I received a notification from another subreddit, r/webscraping, stating that my actions appeared &amp;ldquo;suspicious.</description></item><item><title>A futuristic book idea</title><link>https://rumca-js.github.io/quickstart/public/posts/2025-06-03-a-futuristic-book-idea/</link><pubDate>Tue, 03 Jun 2025 08:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2025-06-03-a-futuristic-book-idea/</guid><description>Some time ago, I was thinking about writing a book - something speculative, perhaps dystopian. The book was going to be about AI, and it would summarize many emerging trends I&amp;rsquo;ve been noticing.
 The world In this imagined future, the world is powered by five massive nuclear reactors - each one serving a continent. These are the &amp;ldquo;Big Hearts,&amp;rdquo; the energy cores of humanity. They are nearly indestructible.
-Outside the mega-cities, nature reclaims the land.</description>
-    </item>
-    
-    <item>
-      <title>2030 morning routine</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2025-05-22-2030-morning-routine/</link>
-      <pubDate>Thu, 22 May 2025 08:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2025-05-22-2030-morning-routine/</guid>
-      <description>05:30 AM. You wake up feeling groggy. The alarm buzzes insistently. You groan and sit up, rubbing your eyes.
+Outside the mega-cities, nature reclaims the land.</description></item><item><title>2030 morning routine</title><link>https://rumca-js.github.io/quickstart/public/posts/2025-05-22-2030-morning-routine/</link><pubDate>Thu, 22 May 2025 08:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2025-05-22-2030-morning-routine/</guid><description>05:30 AM. You wake up feeling groggy. The alarm buzzes insistently. You groan and sit up, rubbing your eyes.
 You mumble: &amp;ldquo;Wolly, anything important happen overnight?&amp;rdquo;
 A soft glow pulses above your phone, and Wolly materializes — your AI assistant, slightly pixelated this early.
 Wolly: &amp;ldquo;Plenty happened. But maybe start with a coffee first.&amp;rdquo;
-You shuffle to the kitchen, start the machine, and lean against the counter as the coffee brews.</description>
-    </item>
-    
-    <item>
-      <title>I hate Google</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2025-05-11-i-hate-google/</link>
-      <pubDate>Sun, 11 May 2025 08:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2025-05-11-i-hate-google/</guid>
-      <description>I didn&amp;rsquo;t hate Google. I disliked it for its Monopolistic behavior, for disdain for users.
+You shuffle to the kitchen, start the machine, and lean against the counter as the coffee brews.</description></item><item><title>I hate Google</title><link>https://rumca-js.github.io/quickstart/public/posts/2025-05-11-i-hate-google/</link><pubDate>Sun, 11 May 2025 08:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2025-05-11-i-hate-google/</guid><description>I didn&amp;rsquo;t hate Google. I disliked it for its Monopolistic behavior, for disdain for users.
 Now I hate it.
 I tried to read IMAP messages from Gmail to my own project. I had some problems in doing so.
-I also found Gmail to SQLite program, which was doing mostly what I wanted, but also provided a clear instructions for Installation. It said that I need Gmail OAuth credentials, and provided description how to set them up.</description>
-    </item>
-    
-    <item>
-      <title>Reddit treats me bad</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2025-05-10-reddit-treats-me-bad/</link>
-      <pubDate>Sat, 10 May 2025 08:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2025-05-10-reddit-treats-me-bad/</guid>
-      <description>I already wrote that I hate &amp;ldquo;The algorithm&amp;rdquo;, which big tech is using to spoon feed you informarmation.
+I also found Gmail to SQLite program, which was doing mostly what I wanted, but also provided a clear instructions for Installation. It said that I need Gmail OAuth credentials, and provided description how to set them up.</description></item><item><title>Reddit treats me bad</title><link>https://rumca-js.github.io/quickstart/public/posts/2025-05-10-reddit-treats-me-bad/</link><pubDate>Sat, 10 May 2025 08:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2025-05-10-reddit-treats-me-bad/</guid><description>I already wrote that I hate &amp;ldquo;The algorithm&amp;rdquo;, which big tech is using to spoon feed you informarmation.
 The most, I hate that they treat you like a baby, make you passive, where you should &amp;lsquo;hunt for information&amp;rsquo;.
-Recently I had to stop using reddit, because they started serving me girls. They showed me more and more pictures of women. Yes, they were pretty, but I am not using reddit to watch content like that.</description>
-    </item>
-    
-    <item>
-      <title>Plan for the future</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2025-03-24-plan-for-future/</link>
-      <pubDate>Mon, 24 Mar 2025 08:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2025-03-24-plan-for-future/</guid>
-      <description>My plan is to provide RSS reader / Internet command center.
+Recently I had to stop using reddit, because they started serving me girls. They showed me more and more pictures of women. Yes, they were pretty, but I am not using reddit to watch content like that.</description></item><item><title>Plan for the future</title><link>https://rumca-js.github.io/quickstart/public/posts/2025-03-24-plan-for-future/</link><pubDate>Mon, 24 Mar 2025 08:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2025-03-24-plan-for-future/</guid><description>My plan is to provide RSS reader / Internet command center.
 My plan is to keep providing bookmarks:
 music I like bookmarks books I like movies I like all domains database, with votes, and tags I shall continue creating lists &amp;ldquo;awesome lists&amp;rdquo;. There should be something like awesome list editor, that is capable of checking link consistency.
 Problems:
-I do not have yet books / movies database I am not sure towards which things I should point in books, or movies (imdb?</description>
-    </item>
-    
-    <item>
-      <title>AI slop does not affect me</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2025-03-12-ai-slop-does-not-affect-me/</link>
-      <pubDate>Wed, 12 Mar 2025 16:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2025-03-12-ai-slop-does-not-affect-me/</guid>
-      <description>Today, I had an epiphany: I might not be as affected by AI-generated slop in search results as others.
+I do not have yet books / movies database I am not sure towards which things I should point in books, or movies (imdb?</description></item><item><title>AI slop does not affect me</title><link>https://rumca-js.github.io/quickstart/public/posts/2025-03-12-ai-slop-does-not-affect-me/</link><pubDate>Wed, 12 Mar 2025 16:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2025-03-12-ai-slop-does-not-affect-me/</guid><description>Today, I had an epiphany: I might not be as affected by AI-generated slop in search results as others.
 I don’t rely much on algorithms. Doomscrolling is often filled with recommendations, ads, and AI-generated junk—but I don’t engage with it much.
 By following RSS feeds, I get content directly from creators—no AI interference. And since I don’t depend on search as much, I avoid the problem altogether.
-YouTube search is especially tragic, so having channels defined in a reader is so so much better experience.</description>
-    </item>
-    
-    <item>
-      <title>Client based web application</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2025-03-03-client-based-application/</link>
-      <pubDate>Mon, 03 Mar 2025 16:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2025-03-03-client-based-application/</guid>
-      <description>For a long period of time I have been working on an RSS client. This was a difficult task, and requiring a lot of effort in a long period of time.
+YouTube search is especially tragic, so having channels defined in a reader is so so much better experience.</description></item><item><title>Client based web application</title><link>https://rumca-js.github.io/quickstart/public/posts/2025-03-03-client-based-application/</link><pubDate>Mon, 03 Mar 2025 16:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2025-03-03-client-based-application/</guid><description>For a long period of time I have been working on an RSS client. This was a difficult task, and requiring a lot of effort in a long period of time.
 Recently I have started making public some data. I wanted users to be able to see the output of my data.
 There were problems:
-My server would freeze intermittently. I could not serve many people since my server is running on a raspberry pi I didn’t want to deal with maintaining a VPS, configuring it, and handling all the associated overhead.</description>
-    </item>
-    
-    <item>
-      <title>If you don&#39;t do politics, politics will do you</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2025-03-02-politics-will-think-about-you/</link>
-      <pubDate>Mon, 03 Mar 2025 16:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2025-03-02-politics-will-think-about-you/</guid>
-      <description>Why I Disagree with the Saying: &amp;ldquo;If You&amp;rsquo;re Not Interested in Politics, Politics Will Still Affect You&amp;rdquo;
+My server would freeze intermittently. I could not serve many people since my server is running on a raspberry pi I didn’t want to deal with maintaining a VPS, configuring it, and handling all the associated overhead.</description></item><item><title>If you don't do politics, politics will do you</title><link>https://rumca-js.github.io/quickstart/public/posts/2025-03-02-politics-will-think-about-you/</link><pubDate>Mon, 03 Mar 2025 16:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2025-03-02-politics-will-think-about-you/</guid><description>Why I Disagree with the Saying: &amp;ldquo;If You&amp;rsquo;re Not Interested in Politics, Politics Will Still Affect You&amp;rdquo;
 I don’t like this saying, and here’s why:
-It&amp;rsquo;s False. Lets reverse the logic. What happens if you are interested in Politics. It affects you. What happens if you are not interested in Politics? It affects you. So no matter what you do the Politics affects you. The statements create illusion that your interest makes a difference Interest in Politics is Not a Necessity.</description>
-    </item>
-    
-    <item>
-      <title>Why I Switched to Waterfox and What I’ve Learned</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2025-03-01-waterfox-vs-firefox/</link>
-      <pubDate>Sat, 01 Mar 2025 16:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2025-03-01-waterfox-vs-firefox/</guid>
-      <description>Recently, due to changes in Mozilla’s Terms of Service (TOS), I decided to switch browsers.
+It&amp;rsquo;s False. Lets reverse the logic. What happens if you are interested in Politics. It affects you. What happens if you are not interested in Politics? It affects you. So no matter what you do the Politics affects you. The statements create illusion that your interest makes a difference Interest in Politics is Not a Necessity.</description></item><item><title>Why I Switched to Waterfox and What I’ve Learned</title><link>https://rumca-js.github.io/quickstart/public/posts/2025-03-01-waterfox-vs-firefox/</link><pubDate>Sat, 01 Mar 2025 16:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2025-03-01-waterfox-vs-firefox/</guid><description>Recently, due to changes in Mozilla’s Terms of Service (TOS), I decided to switch browsers.
 I thought that the transition would be simple and uneventful. I was wrong.
 I switched to Waterfox, and here are some of the differences I noticed:
-Custom Search Engines: Waterfox allows me to add a custom search engine. This was a huge win for me because Mozilla has blocked this option. Why, Mozilla? Did Google pay you enough to make this feature inaccessible?</description>
-    </item>
-    
-    <item>
-      <title>Self Hosting hurdles</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2025-01-30_self_hosting_hurdles/</link>
-      <pubDate>Thu, 30 Jan 2025 16:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2025-01-30_self_hosting_hurdles/</guid>
-      <description>I recently came across a Reddit comment about RSS clients that caught my attention.
+Custom Search Engines: Waterfox allows me to add a custom search engine. This was a huge win for me because Mozilla has blocked this option. Why, Mozilla? Did Google pay you enough to make this feature inaccessible?</description></item><item><title>Self Hosting hurdles</title><link>https://rumca-js.github.io/quickstart/public/posts/2025-01-30_self_hosting_hurdles/</link><pubDate>Thu, 30 Jan 2025 16:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2025-01-30_self_hosting_hurdles/</guid><description>I recently came across a Reddit comment about RSS clients that caught my attention.
 Sadly the easy solutions aren&amp;#39;t open source and the self hosted ones don&amp;#39;t seem to be worth the hassle to set up At first, I was surprised—self-hosting has always felt trivial to me.
 But is it really?
-I am a programmer, I am comfortable with tech. What about people who have only smartphones and do not know what is a script?</description>
-    </item>
-    
-    <item>
-      <title>Infantocracy</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2024-12-01-infantocracy/</link>
-      <pubDate>Sun, 01 Dec 2024 16:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2024-12-01-infantocracy/</guid>
-      <description>I don’t think we’re living in an idiocracy; rather, we’re in an infantocracy. Much of the forcefully imposed DEI (Diversity, Equity, and Inclusion) discourse seems to arise from this cultural shift.
+I am a programmer, I am comfortable with tech. What about people who have only smartphones and do not know what is a script?</description></item><item><title>Infantocracy</title><link>https://rumca-js.github.io/quickstart/public/posts/2024-12-01-infantocracy/</link><pubDate>Sun, 01 Dec 2024 16:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2024-12-01-infantocracy/</guid><description>I don’t think we’re living in an idiocracy; rather, we’re in an infantocracy. Much of the forcefully imposed DEI (Diversity, Equity, and Inclusion) discourse seems to arise from this cultural shift.
 Many people today may reach adulthood physically, but they often lack maturity due to a lack of significant hardship. This absence of resilience leaves them fragile, narcissistic, entitled, and overly demanding—traits that earn them the term “snowflakes.”
-These individuals bring these tendencies into the workforce, creating an environment prone to unnecessary drama.</description>
-    </item>
-    
-    <item>
-      <title>Secular religion</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2024-11-28-secular-religion/</link>
-      <pubDate>Thu, 28 Nov 2024 16:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2024-11-28-secular-religion/</guid>
-      <description>I recently listened to &amp;ldquo;We Are Living in an Idiocracy&amp;rdquo; by Asmongold TV. It resonated deeply with thoughts I’ve been having for a while, which is why I decided to share my perspective here.
-That said, I believe the title is somewhat misleading. This isn’t just about idiocracy but rather the rise of what feels like a new kind of &amp;ldquo;cult&amp;rdquo; or &amp;ldquo;secular religion&amp;rdquo; within our society. As a religious person, I’ve noticed this pattern emerging repeatedly, and it has been on my mind for some time.</description>
-    </item>
-    
-    <item>
-      <title>Awesome lists</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2024-11-21-awesome/</link>
-      <pubDate>Thu, 21 Nov 2024 16:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2024-11-21-awesome/</guid>
-      <description>For some time now, I’ve been exploring awesome lists.
+These individuals bring these tendencies into the workforce, creating an environment prone to unnecessary drama.</description></item><item><title>Secular religion</title><link>https://rumca-js.github.io/quickstart/public/posts/2024-11-28-secular-religion/</link><pubDate>Thu, 28 Nov 2024 16:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2024-11-28-secular-religion/</guid><description>I recently listened to &amp;ldquo;We Are Living in an Idiocracy&amp;rdquo; by Asmongold TV. It resonated deeply with thoughts I’ve been having for a while, which is why I decided to share my perspective here.
+That said, I believe the title is somewhat misleading. This isn’t just about idiocracy but rather the rise of what feels like a new kind of &amp;ldquo;cult&amp;rdquo; or &amp;ldquo;secular religion&amp;rdquo; within our society. As a religious person, I’ve noticed this pattern emerging repeatedly, and it has been on my mind for some time.</description></item><item><title>Awesome lists</title><link>https://rumca-js.github.io/quickstart/public/posts/2024-11-21-awesome/</link><pubDate>Thu, 21 Nov 2024 16:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2024-11-21-awesome/</guid><description>For some time now, I’ve been exploring awesome lists.
 If you’re not familiar with them, awesome lists are curated collections of resources, tools, libraries, tutorials, and other valuable content, typically centered around a specific topic or theme. They are usually created by developers or enthusiasts and hosted on GitHub, making them easily accessible and open for contributions.
 Examples:
-https://github.com/sindresorhus/awesome https://github.com/awesome-selfhosted/awesome-selfhosted What fascinates me is why such lists exist in the first place.</description>
-    </item>
-    
-    <item>
-      <title>My first post</title>
-      <link>https://rumca-js.github.io/quickstart/public/posts/2024-11-07-my-first-post/</link>
-      <pubDate>Wed, 06 Nov 2024 16:43:32 +0000</pubDate>
-      
-      <guid>https://rumca-js.github.io/quickstart/public/posts/2024-11-07-my-first-post/</guid>
-      <description>So it happened. This is my first post.
-In this &amp;ldquo;blog&amp;rdquo; of sorts I will try introducing progress made on my software.</description>
-    </item>
-    
-  </channel>
-</rss>
+https://github.com/sindresorhus/awesome https://github.com/awesome-selfhosted/awesome-selfhosted What fascinates me is why such lists exist in the first place.</description></item><item><title>My first post</title><link>https://rumca-js.github.io/quickstart/public/posts/2024-11-07-my-first-post/</link><pubDate>Wed, 06 Nov 2024 16:43:32 +0000</pubDate><guid>https://rumca-js.github.io/quickstart/public/posts/2024-11-07-my-first-post/</guid><description>So it happened. This is my first post.
+In this &amp;ldquo;blog&amp;rdquo; of sorts I will try introducing progress made on my software.</description></item></channel></rss>
