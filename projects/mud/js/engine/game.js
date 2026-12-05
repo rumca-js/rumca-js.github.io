@@ -66,6 +66,46 @@ function computeAc(baseAc, equipment, itemsCatalog) {
   return ac;
 }
 
+const COMMAND_VERBS = [
+  "n", "s", "e", "w", "look", "examine", "open", "close",
+  "sit", "stand", "chop", "take", "drop", "equip", "unequip",
+  "use", "talk", "attack", "cast", "shout", "whisper",
+  "stats", "inventory", "save", "help", "quit", "clear",
+];
+
+const TARGETED_VERBS = new Set([
+  "open", "close", "sit", "chop", "take", "drop",
+  "equip", "unequip", "use", "talk", "attack",
+]);
+
+function getAcceptedCommands(entity, kind) {
+  if (Array.isArray(entity?.acceptedCommands)) {
+    return entity.acceptedCommands;
+  }
+  switch (kind) {
+    case "npc":
+      return ["examine", "attack", "whisper", ...(entity.dialogId ? ["talk"] : [])];
+    case "prop":
+      return [
+        "examine",
+        ...(entity.openable ? ["open", "close"] : []),
+        ...(entity.sittable ? ["sit"] : []),
+        ...(entity.choppable ? ["chop"] : []),
+      ];
+    case "groundItem":
+      return ["examine", "take"];
+    case "invItem":
+      return [
+        "examine",
+        "drop",
+        ...(entity.slot ? ["equip", "unequip"] : []),
+        ...(entity.category === "consumable" ? ["use"] : []),
+      ];
+    default:
+      return ["examine"];
+  }
+}
+
 export class GameEngine {
   constructor({ world, player, catalogs, rng = Math.random }) {
     this.world = world;
@@ -87,6 +127,107 @@ export class GameEngine {
   getEquippedWeapon() {
     if (!this.player.equipment.mainHand) return null;
     return this.getItemDef(this.player.equipment.mainHand);
+  }
+
+  getSuggestions(rawInput) {
+    const raw = String(rawInput || "");
+    const trimmedLeft = raw.trimStart();
+    if (!trimmedLeft) return [];
+
+    const spaceIdx = trimmedLeft.indexOf(" ");
+    if (spaceIdx === -1) {
+      const q = trimmedLeft.toLowerCase();
+      return COMMAND_VERBS.filter((v) => v.startsWith(q) && v !== q)
+        .slice(0, 10)
+        .map((v) => ({ label: v, fill: `${v} `, kind: "command" }));
+    }
+
+    const verb = trimmedLeft.slice(0, spaceIdx);
+    const partial = trimmedLeft.slice(spaceIdx + 1).trim().toLowerCase();
+    const candidates = [];
+    const seen = new Set();
+
+    const add = (label, kind) => {
+      const key = label.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      if (!partial || key.includes(partial)) {
+        candidates.push({ label, fill: `${verb} ${label}`, kind });
+      }
+    };
+
+    for (const npc of this.world.getNearbyNpcs(this.player.x, this.player.y, 3)) {
+      add(npc.name, npc.aggressiveness === "hostile" ? "hostile" : "character");
+    }
+    for (const cell of this.world.getAdjacentCells(this.player.x, this.player.y)) {
+      for (const prop of cell.props) {
+        add(prop.name, "object");
+      }
+    }
+    const here = this.world.getCell(this.player.x, this.player.y);
+    for (const entry of here?.items || []) {
+      const id = typeof entry === "string" ? entry : entry.id;
+      add(this.getItemDef(id)?.name || id, "item");
+    }
+    for (const id of this.player.inventory) {
+      add(this.getItemDef(id)?.name || id, "item");
+    }
+    for (const spell of this.player.spells || []) {
+      add(spell.name, "spell");
+    }
+
+    return candidates.slice(0, 14);
+  }
+
+  #resolveTargetEntity(targetName) {
+    const q = targetName.toLowerCase();
+    const npc = this.world
+      .getNearbyNpcs(this.player.x, this.player.y, 3)
+      .find((n) => n.name.toLowerCase().includes(q));
+    if (npc) {
+      return { kind: "npc", entity: npc, name: npc.name, accepted: getAcceptedCommands(npc, "npc") };
+    }
+
+    const prop = this.world
+      .getAdjacentCells(this.player.x, this.player.y)
+      .flatMap((c) => c.props)
+      .find((p) => p.name.toLowerCase().includes(q));
+    if (prop) {
+      return { kind: "prop", entity: prop, name: prop.name, accepted: getAcceptedCommands(prop, "prop") };
+    }
+
+    const here = this.world.getCell(this.player.x, this.player.y);
+    for (const entry of here?.items || []) {
+      const id = typeof entry === "string" ? entry : entry.id;
+      const def = this.getItemDef(id);
+      const name = def?.name || id;
+      if (name.toLowerCase().includes(q)) {
+        return { kind: "groundItem", entity: def || { id }, name, accepted: getAcceptedCommands(def, "groundItem") };
+      }
+    }
+
+    for (const id of this.player.inventory) {
+      const def = this.getItemDef(id);
+      const name = def?.name || id;
+      if (name.toLowerCase().includes(q)) {
+        return { kind: "invItem", entity: def || { id }, name, accepted: getAcceptedCommands(def, "invItem") };
+      }
+    }
+
+    return null;
+  }
+
+  #checkTargetAccepts(cmd, result) {
+    const resolved = this.#resolveTargetEntity(cmd.target);
+    if (!resolved) {
+      result.logs.push({ text: `You don't see "${cmd.target}" here.`, kind: "warn" });
+      return false;
+    }
+    if (!resolved.accepted.includes(cmd.type)) {
+      result.logs.push({ text: `You cannot ${cmd.type} ${resolved.name}.`, kind: "warn" });
+      return false;
+    }
+    return true;
   }
 
   describeCurrentCell() {
@@ -151,6 +292,10 @@ export class GameEngine {
       clearLog: false,
       turnAdvanced: false,
     };
+
+    if (TARGETED_VERBS.has(cmd.type) && cmd.target && !this.#checkTargetAccepts(cmd, result)) {
+      return result;
+    }
 
     switch (cmd.type) {
       case "empty":

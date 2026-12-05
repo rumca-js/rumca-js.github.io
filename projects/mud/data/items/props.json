@@ -4,6 +4,7 @@
     "name": "wooden chair",
     "passable": true,
     "sittable": true,
+    "acceptedCommands": ["examine", "sit"],
     "glyph": "h",
     "description": "A sturdy wooden chair. You can sit here to catch your breath."
   },

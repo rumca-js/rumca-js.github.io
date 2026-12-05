@@ -227,11 +227,76 @@ async function init() {
   });
 
   // Game UI controls
+  const cmdInput = document.getElementById("command-input");
+  const suggestionsEl = document.getElementById("command-suggestions");
+  let activeSuggestionIdx = -1;
+  let currentSuggestions = [];
+
+  const renderSuggestions = () => {
+    if (!game) {
+      suggestionsEl.hidden = true;
+      return;
+    }
+    currentSuggestions = game.getSuggestions(cmdInput.value);
+    activeSuggestionIdx = -1;
+    if (!currentSuggestions.length) {
+      suggestionsEl.hidden = true;
+      suggestionsEl.innerHTML = "";
+      return;
+    }
+    suggestionsEl.innerHTML = "";
+    currentSuggestions.forEach((s, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `suggestion-item hl-${s.kind}`;
+      btn.textContent = s.label;
+      btn.addEventListener("click", () => {
+        cmdInput.value = s.fill;
+        renderSuggestions();
+        cmdInput.focus();
+      });
+      btn.dataset.idx = String(idx);
+      suggestionsEl.appendChild(btn);
+    });
+    suggestionsEl.hidden = false;
+  };
+
+  cmdInput.addEventListener("input", renderSuggestions);
+  cmdInput.addEventListener("keydown", (e) => {
+    if (suggestionsEl.hidden || !currentSuggestions.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      e.preventDefault();
+      activeSuggestionIdx = (activeSuggestionIdx + 1) % currentSuggestions.length;
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      activeSuggestionIdx =
+        (activeSuggestionIdx - 1 + currentSuggestions.length) % currentSuggestions.length;
+    } else if (e.key === "Tab") {
+      e.preventDefault();
+      const pick = currentSuggestions[activeSuggestionIdx >= 0 ? activeSuggestionIdx : 0];
+      if (pick) {
+        cmdInput.value = pick.fill;
+        renderSuggestions();
+      }
+      return;
+    } else if (e.key === "Enter" && activeSuggestionIdx >= 0) {
+      e.preventDefault();
+      cmdInput.value = currentSuggestions[activeSuggestionIdx].fill;
+      renderSuggestions();
+      return;
+    } else {
+      return;
+    }
+    suggestionsEl.querySelectorAll(".suggestion-item").forEach((el, idx) => {
+      el.classList.toggle("active", idx === activeSuggestionIdx);
+    });
+  });
+
   document.getElementById("command-form").addEventListener("submit", (e) => {
     e.preventDefault();
-    const input = document.getElementById("command-input");
-    const val = input.value;
-    input.value = "";
+    const val = cmdInput.value;
+    cmdInput.value = "";
+    renderSuggestions();
     runCommand(val);
   });
 

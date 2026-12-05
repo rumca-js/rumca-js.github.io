@@ -56,12 +56,19 @@ It is a mud game
  - doors are opened/closed with explicit commands (e.g. `open door`, `close door`)
  - a house can be multi cell (or other bigger structures)
  - I should be able to add new sounds, as files, to 'play kinda in a loop if required', to make sounds or a market, wind, etc.). Probably mp3? but by default use some simple means like in /home/hunter/WorkDir/git/rumca-js.github.io/projects/keyboard
- - save state / persistence (`localStorage`): undecided (TBD)
+ - save state / persistence (`localStorage`): implemented for options and game save/continue
  - switching from a file representing a part of world (starter village?) should be seamless
 
 # Decision log
  - mobile support: responsive layout + optional on-screen D-pad / quick-action buttons (toggled in Options) is enough for now
+ - UI layout: current tile description appears above the command input; command history appears below the command input
+ - map display mode: supports `ascii`, `glyph`, `svg`, and `none` (`Disabled (Text Only)`) in Options
+ - keyboard quit: `Escape` closes any open modal, or opens the Game Menu (Resume, Save, Options, Quit to Main Menu) when on the game screen; `quit` / `exit` commands also open it
+ - description highlighting: `data/config.json` configures colors for objects, characters, hostile enemies, items, and locations in descriptions and logs
+ - command suggestions: typing a command opens a suggestion bar listing all nearby NPCs, objects, ground items, inventory items, and spells without filtering by verb compatibility
+ - per-entity `acceptedCommands`: incompatible `<verb> <target>` combinations (e.g. `open Iron Sword`) return `"You cannot <verb> <target>."`
+ - inventory actions: supports `equip`, `unequip`, `use`, and `drop` (both typed and via Inventory window buttons); dropped items last 10 turns on the ground
+ - story & authoring docs: `markdown/STORY.md` (premise, character arc, areas) and `markdown/CONTENT_GUIDE.md` (JSON schemas)
 
 # Decisions to be resolved
  - how many characters or items be on a cell?
- - can we drop items on a cell? it last 10 turns, then is destroyed?

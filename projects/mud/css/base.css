@@ -375,6 +375,37 @@ select {
 .hl-item { color: var(--color-item, #58c97a); font-weight: 600; }
 .hl-location { color: var(--color-location, #e0a94f); font-weight: 600; }
 
+.command-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.5rem;
+}
+
+.command-suggestions[hidden] {
+  display: none;
+}
+
+.suggestion-item {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.25rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.suggestion-item:hover,
+.suggestion-item.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .command-form {
   display: flex;
   align-items: center;

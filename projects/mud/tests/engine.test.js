@@ -190,3 +190,38 @@ test("DialogRunner handles branching choices and item rewards", () => {
   assert.equal(res.ended, false);
   assert.equal(player.inventory.length, startInvCount + 1);
 });
+
+test("GameEngine.getSuggestions lists all nearby NPCs, objects, ground items, and inventory without filtering", () => {
+  const catalogs = loadTestCatalogs();
+  const worldData = loadJson("data/worlds/starter-village/world.json");
+  const buildingsData = loadJson("data/worlds/starter-village/buildings.json");
+  const world = new World(worldData, buildingsData, catalogs.props, catalogs.npcs);
+
+  const warrior = createPlayer({
+    name: "Thane",
+    race: catalogs.races[0],
+    cls: catalogs.classes[0],
+    attributes: { STR: 14, DEX: 12, CON: 12, INT: 10, WIS: 10, CHA: 10 },
+    skills: ["athletics"],
+    itemsCatalog: catalogs.items,
+  });
+
+  const engine = new GameEngine({ world, player: warrior, catalogs });
+  // Place at (3,2) next to chair, Bram nearby, and drop an item
+  warrior.x = 3;
+  warrior.y = 2;
+  world.getCell(3, 2).items.push({ id: "firewood", ttl: 10 });
+
+  const suggestions = engine.getSuggestions("attack ");
+  const labels = suggestions.map((s) => s.label);
+  assert.ok(labels.includes("Bram the Innkeeper"));
+  assert.ok(labels.includes("wooden chair"));
+  assert.ok(labels.includes("Firewood"));
+  assert.ok(labels.includes("Iron Sword"));
+
+  // Incompatible verb on a valid target returns clear "You cannot ..." message
+  const openSword = engine.execute("open Iron Sword");
+  assert.equal(openSword.logs[0].text, "You cannot open Iron Sword.");
+  const attackChair = engine.execute("attack wooden chair");
+  assert.equal(attackChair.logs[0].text, "You cannot attack wooden chair.");
+});

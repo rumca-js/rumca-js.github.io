@@ -98,6 +98,7 @@ Define interiors cleanly by listing bounds, floor terrain, and description overr
 ```
 - **Consumables**: add `"category": "consumable"`, `"heal": 8` or `"manaRestore": 6`.
 - **Props** (`props.json`): `"passable": false` for solid objects like `wardrobe`, `"passable": true, "sittable": true` for `chair`, `"openable": true` for `door`.
+- **Accepted Commands** (optional): any item, prop, or character can define `"acceptedCommands": ["examine", "open", "close"]` to override the default commands allowed on it.
 
 ---
 
