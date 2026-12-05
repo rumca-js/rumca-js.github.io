@@ -1,0 +1,61 @@
+[
+  {
+    "id": "iron-sword",
+    "name": "Iron Sword",
+    "category": "weapon",
+    "slot": "mainHand",
+    "damage": "1d8",
+    "attackAttr": "STR",
+    "tags": ["sword", "melee"],
+    "description": "A reliable forged-iron broadsword."
+  },
+  {
+    "id": "steel-dagger",
+    "name": "Steel Dagger",
+    "category": "weapon",
+    "slot": "mainHand",
+    "damage": "1d6",
+    "attackAttr": "DEX",
+    "tags": ["dagger", "finesse"],
+    "description": "A balanced dagger suited for quick, precise strikes."
+  },
+  {
+    "id": "hunting-knife",
+    "name": "Hunting Knife",
+    "category": "weapon",
+    "slot": "mainHand",
+    "damage": "1d4+1",
+    "attackAttr": "DEX",
+    "tags": ["dagger"],
+    "description": "A sturdy wilderness blade."
+  },
+  {
+    "id": "oak-staff",
+    "name": "Oak Staff",
+    "category": "weapon",
+    "slot": "mainHand",
+    "damage": "1d6",
+    "attackAttr": "INT",
+    "tags": ["staff", "arcane"],
+    "description": "An etched oak quarterstaff that channels arcane energy."
+  },
+  {
+    "id": "wooden-shield",
+    "name": "Wooden Shield",
+    "category": "armor",
+    "slot": "offHand",
+    "acBonus": 2,
+    "tags": ["shield"],
+    "description": "Iron-rimmed oak shield (+2 AC)."
+  },
+  {
+    "id": "rusty-dagger",
+    "name": "Rusty Dagger",
+    "category": "weapon",
+    "slot": "mainHand",
+    "damage": "1d4",
+    "attackAttr": "DEX",
+    "tags": ["dagger"],
+    "description": "A jagged goblin-forged blade."
+  }
+]

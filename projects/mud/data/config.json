@@ -1,0 +1,9 @@
+{
+  "colors": {
+    "object": "#f5d15b",
+    "character": "#78b7f2",
+    "hostile": "#e05a5a",
+    "item": "#58c97a",
+    "location": "#e0a94f"
+  }
+}

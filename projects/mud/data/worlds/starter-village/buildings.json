@@ -1,0 +1,10 @@
+{
+  "buildings": [
+    {
+      "id": "rusty-tankard",
+      "name": "The Rusty Tankard",
+      "bounds": { "x": 0, "y": 0, "w": 7, "h": 5 },
+      "floorDescription": "Warm hearthlight flickers across the tavern's worn floorboards. The scent of spiced stew lingers."
+    }
+  ]
+}

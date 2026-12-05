@@ -1,0 +1,293 @@
+/**
+ * Application bootstrap: loads JSON catalogs, wires screens, options, audio, and game loop.
+ */
+import { AudioEngine } from "./engine/audio.js";
+import { GameEngine } from "./engine/game.js";
+import {
+  hasSavedGame,
+  loadGameState,
+  loadOptions,
+  saveGameState,
+  saveOptions,
+} from "./engine/storage.js";
+import { World } from "./engine/world.js";
+import { renderMap } from "./renderers/renderer.js";
+import { CharacterCreator } from "./ui/creator.js";
+import { LogView } from "./ui/narrative-view.js";
+import { WindowManager } from "./ui/windows.js";
+
+async function fetchJson(path) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`Failed to load ${path}`);
+  return res.json();
+}
+
+async function loadCatalogs() {
+  const [config, races, classes, skills, commands, actions, weapons, tools, props, templates, npcs] =
+    await Promise.all([
+      fetchJson("data/config.json"),
+      fetchJson("data/races.json"),
+      fetchJson("data/classes.json"),
+      fetchJson("data/skills.json"),
+      fetchJson("data/commands.json"),
+      fetchJson("data/actions.json"),
+      fetchJson("data/items/weapons.json"),
+      fetchJson("data/items/tools.json"),
+      fetchJson("data/items/props.json"),
+      fetchJson("data/characters/templates.json"),
+      fetchJson("data/characters/npcs.json"),
+    ]);
+
+  return {
+    config,
+    races,
+    classes,
+    skills,
+    commands,
+    actions,
+    items: [...weapons, ...tools],
+    props,
+    npcs: [...templates, ...npcs],
+  };
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function applyGlobalConfig(config) {
+  const colors = config?.colors || {};
+  const rootStyle = document.documentElement.style;
+  for (const [key, val] of Object.entries(colors)) {
+    rootStyle.setProperty(`--color-${key}`, val);
+  }
+}
+
+function applyOptions(opts, audio) {
+  document.documentElement.dataset.theme = opts.theme;
+  document.getElementById("theme-stylesheet").href = `css/themes/${opts.theme}.css`;
+  audio.setEnabled(opts.audioEnabled);
+  document.getElementById("mobile-controls").hidden = !opts.mobileControls;
+  const mapDisabled = opts.renderer === "none";
+  document.getElementById("map-panel").hidden = mapDisabled;
+  document.getElementById("map-container").hidden = mapDisabled;
+  document.querySelector(".game-layout").classList.toggle("no-map", mapDisabled);
+}
+
+async function init() {
+  const catalogs = await loadCatalogs();
+  const audio = new AudioEngine();
+  let options = loadOptions();
+  let returnScreen = "screen-menu";
+  let game = null;
+
+  applyGlobalConfig(catalogs.config);
+  applyOptions(options, audio);
+
+  const logView = new LogView(
+    document.getElementById("log-output"),
+    document.getElementById("cell-banner")
+  );
+
+  const refreshUI = () => {
+    if (!game) return;
+    const p = game.player;
+    document.getElementById("hud-name").textContent = `${p.name} (${p.className})`;
+    document.getElementById("hud-hp").textContent = `HP: ${p.hp}/${p.maxHp}`;
+    document.getElementById("hud-stamina").textContent = `STM: ${p.stamina}/${p.maxStamina}`;
+    const manaEl = document.getElementById("hud-mana");
+    manaEl.hidden = p.maxMana === 0;
+    manaEl.textContent = `MP: ${p.mana}/${p.maxMana}`;
+    document.getElementById("hud-ac").textContent = `AC: ${p.ac}`;
+
+    const mapContainer = document.getElementById("map-container");
+    if (options.renderer !== "none") {
+      renderMap(options.renderer, mapContainer, game.world, p);
+    } else {
+      mapContainer.innerHTML = "";
+    }
+    logView.setBanner(game.describeCurrentCell());
+  };
+
+  const runCommand = async (raw) => {
+    if (!game) return;
+    logView.append(`> ${raw}`, "cmd");
+    const res = game.execute(raw);
+
+    if (res.clearLog) logView.clear();
+    for (const s of res.sounds) audio.play(s);
+    for (const entry of res.logs) logView.append(entry.text, entry.kind);
+
+    if (res.openPanel === "help") windows.showHelp();
+    if (res.openPanel === "stats") windows.showStats(game.player);
+    if (res.openPanel === "inventory") windows.showInventory(game.player);
+    if (res.openPanel === "save") {
+      const ok = saveGameState(game.player, game.world);
+      logView.append(ok ? "Game saved." : "Could not save game.", ok ? "success" : "warn");
+    }
+    if (res.openPanel === "quit") openPauseMenu();
+
+    if (res.startDialog) {
+      const dialogData = await fetchJson(`data/dialogs/${res.startDialog}.json`);
+      windows.showDialog(dialogData, game.player, logView);
+    }
+
+    const cell = game.world.getCell(game.player.x, game.player.y);
+    audio.setAmbient(cell?.ambientSound || game.world.defaultAmbient);
+    refreshUI();
+  };
+
+  const windows = new WindowManager({
+    catalogs,
+    onCommand: runCommand,
+    onRefresh: refreshUI,
+  });
+
+  const startWorld = async (player, savedNpcs = null) => {
+    const [worldData, buildingsData] = await Promise.all([
+      fetchJson("data/worlds/starter-village/world.json"),
+      fetchJson("data/worlds/starter-village/buildings.json"),
+    ]);
+    const world = new World(worldData, buildingsData, catalogs.props, catalogs.npcs);
+    if (savedNpcs) {
+      for (const sn of savedNpcs) {
+        const target = world.npcs.find((n) => n.instanceId === sn.instanceId);
+        if (target) Object.assign(target, sn);
+      }
+    }
+    game = new GameEngine({ world, player, catalogs });
+    logView.clear();
+    logView.append(`Welcome to ${world.name}, ${player.name}. Type "help" for commands.`, "success");
+    showScreen("screen-game");
+    refreshUI();
+    document.getElementById("command-input").focus();
+  };
+
+  // Menu buttons
+  const continueBtn = document.getElementById("btn-continue-game");
+  continueBtn.hidden = !hasSavedGame();
+  continueBtn.addEventListener("click", () => {
+    const saved = loadGameState();
+    if (saved?.player) startWorld(saved.player, saved.npcs);
+  });
+
+  document.getElementById("btn-start-game").addEventListener("click", () => {
+    audio.play("ui");
+    showScreen("screen-creator");
+  });
+
+  document.getElementById("btn-open-options").addEventListener("click", () => {
+    returnScreen = "screen-menu";
+    showScreen("screen-options");
+  });
+
+  document.getElementById("btn-game-options").addEventListener("click", () => {
+    returnScreen = "screen-game";
+    showScreen("screen-options");
+  });
+
+  // Options bindings
+  const optTheme = document.getElementById("opt-theme");
+  const optRenderer = document.getElementById("opt-renderer");
+  const optAudio = document.getElementById("opt-audio");
+  const optMobile = document.getElementById("opt-mobile");
+  optTheme.value = options.theme;
+  optRenderer.value = options.renderer;
+  optAudio.checked = options.audioEnabled;
+  optMobile.checked = options.mobileControls;
+
+  const updateOpts = () => {
+    options = {
+      theme: optTheme.value,
+      renderer: optRenderer.value,
+      audioEnabled: optAudio.checked,
+      mobileControls: optMobile.checked,
+    };
+    saveOptions(options);
+    applyGlobalConfig(catalogs.config);
+  applyOptions(options, audio);
+    refreshUI();
+  };
+  [optTheme, optRenderer, optAudio, optMobile].forEach((el) =>
+    el.addEventListener("change", updateOpts)
+  );
+  document.getElementById("btn-options-back").addEventListener("click", () => {
+    showScreen(returnScreen);
+  });
+
+  // Character Creator
+  new CharacterCreator({
+    races: catalogs.races,
+    classes: catalogs.classes,
+    skills: catalogs.skills,
+    items: catalogs.items,
+    onComplete: (player) => startWorld(player),
+    onBack: () => showScreen("screen-menu"),
+  });
+
+  // Game UI controls
+  document.getElementById("command-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("command-input");
+    const val = input.value;
+    input.value = "";
+    runCommand(val);
+  });
+
+  document.getElementById("btn-toggle-stats").addEventListener("click", () => {
+    if (game) windows.showStats(game.player);
+  });
+  document.getElementById("btn-toggle-inv").addEventListener("click", () => {
+    if (game) windows.showInventory(game.player);
+  });
+  document.getElementById("btn-toggle-help").addEventListener("click", () => windows.showHelp());
+  document.getElementById("btn-save-game").addEventListener("click", () => runCommand("save"));
+
+  document.getElementById("mobile-controls").addEventListener("click", (e) => {
+    const cmd = e.target.closest("button")?.dataset.cmd;
+    if (cmd) runCommand(cmd);
+  });
+
+  const openPauseMenu = () => {
+    windows.showPauseMenu({
+      onSave: () => runCommand("save"),
+      onOptions: () => {
+        returnScreen = "screen-game";
+        showScreen("screen-options");
+      },
+      onQuit: () => {
+        game = null;
+        audio.setAmbient(null);
+        continueBtn.hidden = !hasSavedGame();
+        showScreen("screen-menu");
+      },
+    });
+  };
+
+  // Keyboard shortcuts for windows (Escape closes modal, or opens Game Menu)
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (windows.isOpen()) {
+      windows.close();
+      document.getElementById("command-input").focus();
+    } else if (document.getElementById("screen-game").classList.contains("active")) {
+      openPauseMenu();
+    }
+  });
+}
+
+init().catch((err) => {
+  console.error(err);
+  const menu = document.querySelector(".menu-card");
+  if (menu) {
+    const warn = document.createElement("p");
+    warn.className = "log-danger";
+    warn.style.marginTop = "1rem";
+    warn.textContent =
+      window.location.protocol === "file:"
+        ? "Cannot load game data over file://. Run ./server.sh (or python3 -m http.server) and open http://localhost:8000."
+        : `Failed to initialize game: ${err.message}`;
+    menu.appendChild(warn);
+  }
+});

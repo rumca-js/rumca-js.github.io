@@ -1,0 +1,26 @@
+[
+  {
+    "id": "human",
+    "name": "Human",
+    "description": "Versatile and adaptable, gaining +1 to all attributes.",
+    "bonuses": { "STR": 1, "DEX": 1, "CON": 1, "INT": 1, "WIS": 1, "CHA": 1 }
+  },
+  {
+    "id": "elf",
+    "name": "Elf",
+    "description": "Graceful and sharp-eyed denizens of the ancient woods.",
+    "bonuses": { "DEX": 2, "INT": 1, "WIS": 1 }
+  },
+  {
+    "id": "dwarf",
+    "name": "Dwarf",
+    "description": "Stout and resilient, forged in stone halls.",
+    "bonuses": { "CON": 2, "STR": 2, "CHA": -1 }
+  },
+  {
+    "id": "orc",
+    "name": "Half-Orc",
+    "description": "Fierce and imposing, unmatched in raw might.",
+    "bonuses": { "STR": 2, "CON": 1, "INT": -1 }
+  }
+]

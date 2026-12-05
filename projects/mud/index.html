@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark-fantasy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oakhollow — Fantasy MUD</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes/dark-fantasy.css" id="theme-stylesheet" />
+</head>
+<body>
+  <!-- Start Menu -->
+  <section id="screen-menu" class="screen active">
+    <div class="card menu-card">
+      <h1 class="title">Oakhollow</h1>
+      <p class="subtitle">A 2D Grid Fantasy MUD</p>
+      <div class="menu-actions">
+        <button id="btn-start-game" class="btn btn-primary">Start Game</button>
+        <button id="btn-continue-game" class="btn" hidden>Continue Saved Game</button>
+        <button id="btn-open-options" class="btn">Options</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Options Screen -->
+  <section id="screen-options" class="screen">
+    <div class="card options-card">
+      <h2>Options</h2>
+      <div class="form-row">
+        <label for="opt-theme">UI Theme</label>
+        <select id="opt-theme">
+          <option value="dark-fantasy">Dark Fantasy</option>
+          <option value="retro-amber">Retro Amber</option>
+          <option value="forest-parchment">Forest Parchment</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="opt-renderer">Map Display Mode</label>
+        <select id="opt-renderer">
+          <option value="ascii">ASCII</option>
+          <option value="glyph">Glyphs / Emoji</option>
+          <option value="svg">SVG Tiles</option>
+          <option value="none">Disabled (Text Only)</option>
+        </select>
+      </div>
+      <div class="form-row checkbox-row">
+        <label for="opt-audio">Sound Effects &amp; Audio</label>
+        <input type="checkbox" id="opt-audio" checked />
+      </div>
+      <div class="form-row checkbox-row">
+        <label for="opt-mobile">On-Screen Mobile Controls</label>
+        <input type="checkbox" id="opt-mobile" />
+      </div>
+      <div class="menu-actions">
+        <button id="btn-options-back" class="btn btn-primary">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Character Creator -->
+  <section id="screen-creator" class="screen">
+    <div class="card creator-card">
+      <h2>Create Your Hero</h2>
+      <div class="creator-grid">
+        <div>
+          <label for="hero-name">Name</label>
+          <input type="text" id="hero-name" placeholder="Alden" value="Alden" maxlength="24" />
+        </div>
+        <div>
+          <label for="hero-race">Race</label>
+          <select id="hero-race"></select>
+          <p id="race-desc" class="hint"></p>
+        </div>
+        <div>
+          <label for="hero-class">Class</label>
+          <select id="hero-class"></select>
+          <p id="class-desc" class="hint"></p>
+        </div>
+      </div>
+
+      <div class="creator-section">
+        <div class="section-header">
+          <h3>Attributes <span id="attr-points" class="badge">Points left: 6</span></h3>
+          <button id="btn-roll-attrs" class="btn btn-sm" type="button">Roll 4d6</button>
+        </div>
+        <div id="attr-controls" class="attr-grid"></div>
+      </div>
+
+      <div class="creator-section">
+        <h3>Select Skills <span id="skill-limit" class="badge">Pick 2</span></h3>
+        <div id="skill-list" class="skill-grid"></div>
+      </div>
+
+      <div class="menu-actions row-actions">
+        <button id="btn-creator-back" class="btn">Back</button>
+        <button id="btn-enter-world" class="btn btn-primary">Enter World</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Game Screen -->
+  <section id="screen-game" class="screen">
+    <header class="topbar">
+      <div class="hud-stats">
+        <span id="hud-name" class="hud-pill">Hero</span>
+        <span id="hud-hp" class="hud-pill hp">HP: 20/20</span>
+        <span id="hud-stamina" class="hud-pill stam">STM: 16/16</span>
+        <span id="hud-mana" class="hud-pill mana" hidden>MP: 20/20</span>
+        <span id="hud-ac" class="hud-pill">AC: 12</span>
+      </div>
+      <div class="hud-buttons">
+        <button id="btn-toggle-stats" class="btn btn-sm" title="Stats (C)">Stats</button>
+        <button id="btn-toggle-inv" class="btn btn-sm" title="Equipment & Inventory (I)">Inventory</button>
+        <button id="btn-toggle-help" class="btn btn-sm" title="All Commands (?)">Commands</button>
+        <button id="btn-save-game" class="btn btn-sm">Save</button>
+        <button id="btn-game-options" class="btn btn-sm">Options</button>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <div class="map-panel" id="map-panel">
+        <div id="map-container" class="map-container"></div>
+      </div>
+
+      <div class="log-panel">
+        <div class="cell-banner" id="cell-banner"></div>
+
+        <!-- Mobile / Quick Action Controls -->
+        <div id="mobile-controls" class="mobile-controls" hidden>
+          <div class="dpad">
+            <button data-cmd="n" class="btn btn-sm">N ▲</button>
+            <div class="dpad-mid">
+              <button data-cmd="w" class="btn btn-sm">W ◀</button>
+              <button data-cmd="look" class="btn btn-sm">Look</button>
+              <button data-cmd="e" class="btn btn-sm">E ▶</button>
+            </div>
+            <button data-cmd="s" class="btn btn-sm">S ▼</button>
+          </div>
+          <div class="quick-verbs">
+            <button data-cmd="open door" class="btn btn-sm">Open Door</button>
+            <button data-cmd="sit chair" class="btn btn-sm">Sit</button>
+            <button data-cmd="chop tree" class="btn btn-sm">Chop</button>
+            <button data-cmd="take" class="btn btn-sm">Take</button>
+            <button data-cmd="talk" class="btn btn-sm">Talk</button>
+            <button data-cmd="attack" class="btn btn-sm">Attack</button>
+          </div>
+        </div>
+
+        <form id="command-form" class="command-form">
+          <span class="prompt">&gt;</span>
+          <input
+            type="text"
+            id="command-input"
+            autocomplete="off"
+            placeholder="Type a command (n, s, e, w, look, open door, talk, chop tree, help)..."
+          />
+          <button type="submit" class="btn btn-primary btn-sm">Send</button>
+        </form>
+
+        <div id="log-output" class="log-output" aria-live="polite"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- Floating / Closable Modal Windows -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal-window" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modal-title">Window</h3>
+        <button id="modal-close" class="btn btn-sm" aria-label="Close">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

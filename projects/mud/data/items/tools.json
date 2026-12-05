@@ -1,0 +1,42 @@
+[
+  {
+    "id": "iron-axe",
+    "name": "Iron Axe",
+    "category": "tool",
+    "slot": "mainHand",
+    "damage": "1d6",
+    "attackAttr": "STR",
+    "tags": ["axe", "chop"],
+    "description": "A sharp woodcutter's axe. Can fell trees or cleave foes."
+  },
+  {
+    "id": "health-potion",
+    "name": "Health Potion",
+    "category": "consumable",
+    "heal": "2d4+2",
+    "tags": ["potion"],
+    "description": "A crimson vial that restores health."
+  },
+  {
+    "id": "mana-potion",
+    "name": "Mana Potion",
+    "category": "consumable",
+    "manaRestore": "2d4+2",
+    "tags": ["potion"],
+    "description": "A shimmering azure draught that restores mana."
+  },
+  {
+    "id": "firewood",
+    "name": "Firewood",
+    "category": "material",
+    "tags": ["wood"],
+    "description": "Dry split oak logs, useful for campfires or trade."
+  },
+  {
+    "id": "goblin-ear",
+    "name": "Goblin Token",
+    "category": "quest",
+    "tags": ["trophy"],
+    "description": "A crude brass clan badge taken from a goblin."
+  }
+]

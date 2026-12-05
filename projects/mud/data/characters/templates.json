@@ -1,0 +1,44 @@
+[
+  {
+    "id": "goblin-scout",
+    "name": "Goblin Scout",
+    "race": "Goblin",
+    "glyph": "g",
+    "aggressiveness": "hostile",
+    "hp": 11,
+    "ac": 12,
+    "attackBonus": 3,
+    "damage": "1d6+1",
+    "xp": 25,
+    "loot": ["rusty-dagger", "goblin-ear"],
+    "description": "A wiry, yellow-eyed goblin clutching a jagged blade."
+  },
+  {
+    "id": "forest-troll",
+    "name": "Moss Troll",
+    "race": "Troll",
+    "glyph": "T",
+    "aggressiveness": "hostile",
+    "hp": 26,
+    "ac": 13,
+    "attackBonus": 5,
+    "damage": "1d8+3",
+    "xp": 75,
+    "loot": ["health-potion", "iron-axe"],
+    "description": "A hulking moss-skinned troll with knotted fists."
+  },
+  {
+    "id": "wandering-guard",
+    "name": "Village Guard",
+    "race": "Human",
+    "glyph": "H",
+    "aggressiveness": "neutral",
+    "hp": 20,
+    "ac": 14,
+    "attackBonus": 4,
+    "damage": "1d8+2",
+    "xp": 30,
+    "loot": ["iron-sword"],
+    "description": "A watchman in chainmail keeping an eye on the village gate."
+  }
+]

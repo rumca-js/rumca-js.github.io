@@ -1,0 +1,28 @@
+{
+  "id": "elder-mira",
+  "npcName": "Elder Mira",
+  "start": "root",
+  "nodes": {
+    "root": {
+      "text": "Peace upon your steps, traveler. Oakhollow stands between the quiet hearth and the wild timberland.",
+      "choices": [
+        { "label": "Tell me about the eastern woods.", "next": "woods" },
+        { "label": "Any advice for a mage or adventurer? (Arcana DC 10)", "next": "arcana_tip", "failNext": "general_tip", "condition": { "skill": "arcana", "dc": 10 } },
+        { "label": "Goodbye.", "next": null }
+      ]
+    },
+    "woods": {
+      "text": "Beware hidden snares along the forest trail. Watch your footing, and carry an axe if you mean to gather firewood.",
+      "choices": [{ "label": "Back", "next": "root" }]
+    },
+    "arcana_tip": {
+      "text": "The old shrine in the clearing still holds a spark of light. Speak 'cast firebolt <target>' or 'cast mend' when danger strikes.",
+      "effects": [{ "type": "xp", "amount": 15, "once": true }],
+      "choices": [{ "label": "Wise words.", "next": null }]
+    },
+    "general_tip": {
+      "text": "Type 'help' anytime to review your commands, and 'sit chair' inside the tavern to recover stamina.",
+      "choices": [{ "label": "Thank you.", "next": null }]
+    }
+  }
+}

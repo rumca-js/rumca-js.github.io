@@ -1,0 +1,15 @@
+[
+  {
+    "verb": "chop",
+    "targetProp": "tree",
+    "requiresTag": "axe",
+    "skill": "woodcutting",
+    "dc": 10,
+    "staminaCost": 3,
+    "sound": "chop",
+    "successText": "With a crisp crack, you fell the tree and gather firewood.",
+    "failText": "Your axe bites shallowly into the tough bark. Try again!",
+    "rewardItem": "firewood",
+    "replaceTerrain": "."
+  }
+]

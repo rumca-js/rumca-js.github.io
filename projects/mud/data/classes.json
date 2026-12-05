@@ -1,0 +1,75 @@
+[
+  {
+    "id": "warrior",
+    "name": "Warrior",
+    "description": "Master of steel and armor, thriving on the front line.",
+    "baseHp": 24,
+    "baseStamina": 16,
+    "baseMana": 0,
+    "primaryAttr": "STR",
+    "recommendedSkills": ["athletics", "woodcutting"],
+    "startingItems": ["iron-sword", "wooden-shield", "health-potion"],
+    "spells": []
+  },
+  {
+    "id": "rogue",
+    "name": "Rogue",
+    "description": "Nimble shadow-walker skilled in locks, traps, and precision strikes.",
+    "baseHp": 18,
+    "baseStamina": 20,
+    "baseMana": 4,
+    "primaryAttr": "DEX",
+    "recommendedSkills": ["stealth", "lockpicking", "perception"],
+    "startingItems": ["steel-dagger", "iron-axe", "health-potion"],
+    "spells": []
+  },
+  {
+    "id": "mage",
+    "name": "Mage",
+    "description": "Scholar of arcane forces who channels mana into devastating spells.",
+    "baseHp": 14,
+    "baseStamina": 12,
+    "baseMana": 20,
+    "primaryAttr": "INT",
+    "recommendedSkills": ["arcana", "perception"],
+    "startingItems": ["oak-staff", "mana-potion", "health-potion"],
+    "spells": [
+      {
+        "id": "firebolt",
+        "name": "Firebolt",
+        "manaCost": 4,
+        "damage": "2d6",
+        "range": 4,
+        "description": "Hurls a blazing bolt of fire at a nearby foe."
+      },
+      {
+        "id": "frost-shard",
+        "name": "Frost Shard",
+        "manaCost": 3,
+        "damage": "1d8+2",
+        "range": 3,
+        "description": "Launches a piercing shard of ice."
+      },
+      {
+        "id": "mend",
+        "name": "Mend",
+        "manaCost": 5,
+        "heal": "2d4+2",
+        "range": 0,
+        "description": "Restores your own health with warm arcane light."
+      }
+    ]
+  },
+  {
+    "id": "ranger",
+    "name": "Ranger",
+    "description": "Wilderness tracker equally handy with an axe or a blade.",
+    "baseHp": 20,
+    "baseStamina": 18,
+    "baseMana": 6,
+    "primaryAttr": "DEX",
+    "recommendedSkills": ["woodcutting", "perception", "stealth"],
+    "startingItems": ["iron-axe", "hunting-knife", "health-potion"],
+    "spells": []
+  }
+]

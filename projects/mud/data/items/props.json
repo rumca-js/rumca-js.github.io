@@ -1,0 +1,36 @@
+[
+  {
+    "type": "chair",
+    "name": "wooden chair",
+    "passable": true,
+    "sittable": true,
+    "glyph": "h",
+    "description": "A sturdy wooden chair. You can sit here to catch your breath."
+  },
+  {
+    "type": "wardrobe",
+    "name": "oak wardrobe",
+    "passable": false,
+    "sittable": false,
+    "glyph": "W",
+    "description": "A heavy oak wardrobe blocking the floor space."
+  },
+  {
+    "type": "door",
+    "name": "wooden door",
+    "passable": false,
+    "openable": true,
+    "open": false,
+    "glyph": "+",
+    "openGlyph": "/",
+    "description": "A thick timber door with an iron latch."
+  },
+  {
+    "type": "tree",
+    "name": "oak tree",
+    "passable": false,
+    "choppable": true,
+    "glyph": "T",
+    "description": "A towering oak tree. An axe could fell it."
+  }
+]

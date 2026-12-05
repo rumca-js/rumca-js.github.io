@@ -1,0 +1,12 @@
+:root {
+  --bg: #18211b;
+  --surface: #222e26;
+  --surface-alt: #2e3d33;
+  --border: #4a6151;
+  --text: #e8e3d3;
+  --muted: #a6b5a9;
+  --accent: #c9a85c;
+  --danger: #e06c65;
+  --success: #79d48b;
+  --info: #89c9b8;
+}

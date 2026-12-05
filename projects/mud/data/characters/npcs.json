@@ -1,0 +1,28 @@
+[
+  {
+    "id": "bram",
+    "name": "Bram the Innkeeper",
+    "race": "Human",
+    "glyph": "@",
+    "aggressiveness": "friendly",
+    "hp": 18,
+    "ac": 11,
+    "attackBonus": 2,
+    "damage": "1d4",
+    "dialogId": "tavern-keeper",
+    "description": "A broad-shouldered innkeeper polishing a pewter tankard."
+  },
+  {
+    "id": "mira",
+    "name": "Elder Mira",
+    "race": "Elf",
+    "glyph": "E",
+    "aggressiveness": "friendly",
+    "hp": 16,
+    "ac": 12,
+    "attackBonus": 2,
+    "damage": "1d4",
+    "dialogId": "elder-mira",
+    "description": "The village elder, draped in silver-threaded robes."
+  }
+]

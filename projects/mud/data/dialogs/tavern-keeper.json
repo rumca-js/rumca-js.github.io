@@ -1,0 +1,40 @@
+{
+  "id": "tavern-keeper",
+  "npcName": "Bram the Innkeeper",
+  "start": "root",
+  "nodes": {
+    "root": {
+      "text": "Welcome to The Rusty Tankard! Pull up a chair if you need to catch your breath. Trouble's been brewing in the eastern woods.",
+      "choices": [
+        { "label": "What kind of trouble?", "next": "goblins" },
+        { "label": "Got any spare supplies? (Persuasion DC 11)", "next": "supply_ok", "failNext": "supply_fail", "condition": { "skill": "persuasion", "dc": 11 } },
+        { "label": "I brought a Goblin Token.", "next": "reward", "condition": { "hasItem": "goblin-ear" } },
+        { "label": "Farewell.", "next": null }
+      ]
+    },
+    "goblins": {
+      "text": "Goblins—and some folks swear a Moss Troll—have been prowling past the village gate. If you chop some firewood or clear them out, I'll make it worth your while.",
+      "choices": [
+        { "label": "Back", "next": "root" },
+        { "label": "I'll look into it.", "next": null }
+      ]
+    },
+    "supply_ok": {
+      "text": "You've got an honest face. Here, take this potion on the house.",
+      "effects": [{ "type": "giveItem", "itemId": "health-potion", "once": true }],
+      "choices": [{ "label": "Thank you!", "next": null }]
+    },
+    "supply_fail": {
+      "text": "Times are tight, traveler. Bring me proof you dealt with a goblin and we'll talk.",
+      "choices": [{ "label": "Understood.", "next": null }]
+    },
+    "reward": {
+      "text": "By the hearth, you actually drove one back! Here's a mana draught and my thanks.",
+      "effects": [
+        { "type": "giveItem", "itemId": "mana-potion", "once": true },
+        { "type": "xp", "amount": 30, "once": true }
+      ],
+      "choices": [{ "label": "Glad to help.", "next": null }]
+    }
+  }
+}

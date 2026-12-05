@@ -1,0 +1,18 @@
+[
+  { "command": "n / s / e / w", "usage": "n | s | e | w", "description": "Move north, south, east, or west by one cell." },
+  { "command": "look", "usage": "look (or l)", "description": "Inspect the current cell, nearby props, items, and characters." },
+  { "command": "examine", "usage": "examine <target>", "description": "Inspect a specific prop, item, or character." },
+  { "command": "open / close", "usage": "open <target> | close <target>", "description": "Open or close a door or container." },
+  { "command": "sit / stand", "usage": "sit <target> | stand", "description": "Sit on a chair to recover stamina, or stand up." },
+  { "command": "chop", "usage": "chop <target>", "description": "Chop a nearby tree (requires an axe & Woodcutting check)." },
+  { "command": "take / drop", "usage": "take <item> | drop <item>", "description": "Pick up an item from the cell or drop one from inventory." },
+  { "command": "equip / unequip / use", "usage": "equip <item> | unequip <item> | use <item>", "description": "Equip or unequip a weapon/tool, or consume a potion." },
+  { "command": "talk", "usage": "talk <npc>", "description": "Start a dialog with a nearby NPC." },
+  { "command": "attack", "usage": "attack <target>", "description": "Strike a nearby character using D&D attack & damage rolls." },
+  { "command": "cast", "usage": "cast <spell> [target]", "description": "Cast a known spell (e.g. cast firebolt goblin)." },
+  { "command": "shout", "usage": "shout <message>", "description": "Shout loudly across the area, alerting nearby NPCs." },
+  { "command": "whisper", "usage": "whisper <target> <message>", "description": "Whisper quietly to an adjacent character." },
+  { "command": "stats / inventory", "usage": "stats | inventory", "description": "Toggle character stats or equipment/inventory window." },
+  { "command": "quit / exit", "usage": "quit | exit (or Esc)", "description": "Open the game menu to save or quit to the start screen." },
+  { "command": "help", "usage": "help (or commands)", "description": "Open the list of all supported commands." }
+]

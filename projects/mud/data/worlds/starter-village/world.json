@@ -1,0 +1,88 @@
+{
+  "id": "starter-village",
+  "name": "Oakhollow Village",
+  "width": 16,
+  "height": 12,
+  "spawn": { "x": 3, "y": 3 },
+  "defaultAmbient": "wind",
+  "legend": {
+    ".": { "terrain": "grass", "passable": true, "description": "Soft grass and packed earth stretch beneath an open sky." },
+    ",": { "terrain": "floor", "passable": true, "description": "Worn wooden floorboards creak softly underfoot." },
+    "=": { "terrain": "road", "passable": true, "description": "A cobblestone village path winds between buildings." },
+    "#": { "terrain": "wall", "passable": false, "description": "A thick timber-and-stone wall bars passage." },
+    "~": { "terrain": "water", "passable": false, "description": "Cool, dark brook water rushes past." },
+    "T": { "terrain": "tree", "passable": false, "prop": "tree", "description": "A tall oak tree with rough, knotted bark." },
+    "+": { "terrain": "floor", "passable": false, "prop": "door", "description": "A sturdy wooden door with an iron latch." },
+    "h": { "terrain": "floor", "passable": true, "prop": "chair", "description": "A wooden chair sits ready for a weary traveler." },
+    "W": { "terrain": "floor", "passable": false, "prop": "wardrobe", "description": "A heavy oak wardrobe stands against the wall." }
+  },
+  "rows": [
+    "################",
+    "#,,,,W#...=..TT#",
+    "#,,h,,+...=...T#",
+    "#,,,,,#...==...#",
+    "###+###..=..T..#",
+    "#..=....==....T#",
+    "#..======..T...#",
+    "#....=....T..TT#",
+    "#~~~.=.........#",
+    "#~~~.==..T....T#",
+    "#~~~~.....T....#",
+    "################"
+  ],
+  "cells": {
+    "3,2": {
+      "description": "A cozy corner of The Rusty Tankard beside a wooden chair."
+    },
+    "6,2": {
+      "description": "The tavern's side door leading out toward the village square."
+    },
+    "3,4": {
+      "description": "The main front door of The Rusty Tankard."
+    },
+    "5,6": {
+      "description": "The bustling center of Oakhollow square. Lanterns sway in the breeze.",
+      "items": ["iron-axe"]
+    },
+    "11,4": {
+      "description": "A shadowy clearing at the edge of the eastern woods.",
+      "activator": {
+        "type": "trap",
+        "dc": 12,
+        "damage": "1d4",
+        "message": "A concealed goblin snare snaps upward from the leaves!",
+        "sound": "trap",
+        "once": true
+      }
+    },
+    "13,8": {
+      "description": "An ancient mossy stone shrine stands among the oaks.",
+      "activator": {
+        "type": "light",
+        "message": "As you step near the shrine, warm golden runes flare to life, illuminating the clearing!",
+        "sound": "spell",
+        "once": true
+      },
+      "items": ["mana-potion"]
+    },
+    "10,6": {
+      "description": "A narrow dirt trail entering the eastern forest.",
+      "activator": {
+        "type": "spawn_npc",
+        "npcId": "goblin-scout",
+        "x": 12,
+        "y": 6,
+        "message": "Rustling branches! A Goblin Scout leaps out from behind the oaks!",
+        "sound": "shout",
+        "once": true
+      }
+    }
+  },
+  "spawns": [
+    { "npcId": "bram", "x": 2, "y": 1 },
+    { "npcId": "mira", "x": 6, "y": 5 },
+    { "npcId": "wandering-guard", "x": 8, "y": 6 },
+    { "npcId": "goblin-scout", "x": 12, "y": 3 },
+    { "npcId": "forest-troll", "x": 13, "y": 9 }
+  ]
+}

@@ -1,0 +1,9 @@
+[
+  { "id": "athletics", "name": "Athletics", "attr": "STR", "description": "Feats of strength, climbing, and forceful blows." },
+  { "id": "woodcutting", "name": "Woodcutting", "attr": "STR", "description": "Felling trees cleanly and harvesting timber." },
+  { "id": "stealth", "name": "Stealth", "attr": "DEX", "description": "Moving quietly and evading traps or foes." },
+  { "id": "lockpicking", "name": "Lockpicking", "attr": "DEX", "description": "Opening locked doors and chests." },
+  { "id": "arcana", "name": "Arcana", "attr": "INT", "description": "Channeling spells and sensing magical activators." },
+  { "id": "perception", "name": "Perception", "attr": "WIS", "description": "Spotting hidden traps, loot, and ambushes." },
+  { "id": "persuasion", "name": "Persuasion", "attr": "CHA", "description": "Swaying NPCs in conversation and trade." }
+]
