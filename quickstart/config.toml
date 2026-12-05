@@ -2,6 +2,7 @@ theme = 'risotto'
 baseUrl = 'https://rumca-js.github.io/quickstart/public'
 title = "rumca-js"
 languageCode = 'en-us'
+sectionPagesMenu = 'main'
 
 [pagination]
   pagerSize = 30
