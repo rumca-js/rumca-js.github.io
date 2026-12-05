@@ -2,3 +2,4 @@
  - add second level. orchard with druids. trees?
  - skull in place of death on map
  - each space surrounded by walls?
+ - think of more levels
