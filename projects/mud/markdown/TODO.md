@@ -4,3 +4,4 @@
  - each space surrounded by walls?
  - think of more levels
  - level progress bars. allow 1 point adding
+ - last command output
