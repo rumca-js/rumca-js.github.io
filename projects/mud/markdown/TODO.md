@@ -1,2 +1,3 @@
  - center the map. character should be in the middle. is cell is not available, beyond scope it should be black.
  - add second level. orchard with druids. trees?
+ - skull in place of death on map
