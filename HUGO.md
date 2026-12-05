@@ -59,11 +59,11 @@ python3 /home/hunter/WorkDir/git/username.github.io/scripts/hugo_publish.py --dr
 Run a full build + commit + push:
 
 ```bash
-python3 /home/hunter/WorkDir/git/username.github.io/scripts/hugo_publish.py --pull
+python3 /home/hunter/WorkDir/git/username.github.io/scripts/hugo_publish.py
 ```
 
 Useful options:
-- `--pull` — run `git pull --ff-only origin main` before building
+- `--no-pull` — skip the default `git pull --ff-only origin main` before building
 - `--hugo-bin /path/to/hugo` — specify Hugo binary explicitly
 - `--hugo-args "--minify --cleanDestinationDir"` — customize Hugo CLI flags (default: `--minify --cleanDestinationDir`)
 - `--branch main` / `--remote origin` — override target branch or remote
@@ -86,14 +86,14 @@ Add `PATH` at the top (cron runs with a minimal environment) and schedule `hugo_
 ```cron
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/hunter/.local/bin
 
-0 * * * * /usr/bin/flock -n /tmp/hugo_publish.lock /usr/bin/python3 /home/hunter/WorkDir/git/username.github.io/scripts/hugo_publish.py --pull >> /home/hunter/hugo_publish.log 2>&1
+0 * * * * /usr/bin/flock -n /tmp/hugo_publish.lock /usr/bin/python3 /home/hunter/WorkDir/git/username.github.io/scripts/hugo_publish.py >> /home/hunter/hugo_publish.log 2>&1
 ```
 
 ### Other common schedules
 
 - **Daily at midnight (00:00)**:
   ```cron
-  0 0 * * * /usr/bin/flock -n /tmp/hugo_publish.lock /usr/bin/python3 /home/hunter/WorkDir/git/username.github.io/scripts/hugo_publish.py --pull >> /home/hunter/hugo_publish.log 2>&1
+  0 0 * * * /usr/bin/flock -n /tmp/hugo_publish.lock /usr/bin/python3 /home/hunter/WorkDir/git/username.github.io/scripts/hugo_publish.py >> /home/hunter/hugo_publish.log 2>&1
   ```
 - **Every 15 minutes**: `*/15 * * * * ...`
 - **Daily at 03:00**: `0 3 * * * ...`

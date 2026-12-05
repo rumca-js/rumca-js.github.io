@@ -221,8 +221,16 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--pull",
+        dest="pull",
         action="store_true",
-        help="Run 'git pull --ff-only' before regenerating Hugo",
+        default=True,
+        help="Run 'git pull --ff-only' before regenerating Hugo (default: enabled)",
+    )
+    parser.add_argument(
+        "--no-pull",
+        dest="pull",
+        action="store_false",
+        help="Skip 'git pull --ff-only' before regenerating Hugo",
     )
     parser.add_argument(
         "--dry-run",
