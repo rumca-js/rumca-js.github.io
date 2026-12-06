@@ -11,3 +11,4 @@
  - każda scena ma bazę z rzeczami?
  - zrobić items książek?
  - czy ma być jedna baza items czy poszczególne sceny mają swoje?
+ - is data about items decoupled from code?
