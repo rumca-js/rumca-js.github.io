@@ -1,6 +1,8 @@
  - if TODO item is done, check if it should be moved as 'Decision' into other files, like PROJECT.md or WORLD.md, etc.
 
 # TODO
+ - focus on command
+ - keys make focus on command
  - describe magic system
  - describe weapons
  - more books, stuff on each cell
