@@ -14,7 +14,7 @@
   { "command": "cast", "usage": "cast <spell> [target]", "description": "Cast a known spell (e.g. cast firebolt goblin)." },
   { "command": "shout", "usage": "shout <message>", "description": "Shout loudly across the area, alerting nearby NPCs." },
   { "command": "whisper", "usage": "whisper <target> <message>", "description": "Whisper quietly to an adjacent character." },
-  { "command": "stats / inventory", "usage": "stats | inventory", "description": "Toggle character stats or equipment/inventory window." },
+  { "command": "stats / inventory", "usage": "stats | inventory", "description": "Display character stats or inventory in the output log." },
   { "command": "quit / exit", "usage": "quit | exit (or Esc)", "description": "Open the game menu to save or quit to the start screen." },
   { "command": "help", "usage": "help (or commands)", "description": "Open the list of all supported commands." }
 ]

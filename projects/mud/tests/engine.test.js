@@ -285,6 +285,32 @@ test("inventory command logs inventory in command history instead of opening a w
   assert.equal(emptyRes.logs[0].text, "Your inventory is empty.");
 });
 
+test("stats command logs character stats in command output instead of opening a window", () => {
+  const catalogs = loadTestCatalogs();
+  const worldData = loadJson("data/worlds/starter-village/world.json");
+  const buildingsData = loadJson("data/worlds/starter-village/buildings.json");
+  const world = new World(worldData, buildingsData, catalogs.props, catalogs.npcs);
+
+  const warrior = createPlayer({
+    name: "Thane",
+    race: catalogs.races[0],
+    cls: catalogs.classes[0],
+    attributes: { STR: 14, DEX: 12, CON: 12, INT: 10, WIS: 10, CHA: 10 },
+    skills: ["athletics"],
+    itemsCatalog: catalogs.items,
+  });
+
+  const engine = new GameEngine({ world, player: warrior, catalogs });
+  const statsRes = engine.execute("stats");
+  assert.equal(statsRes.openPanel, null);
+  assert.equal(statsRes.turnAdvanced, false);
+  const combined = statsRes.logs.map((l) => l.text).join("\n");
+  assert.match(combined, /Thane .*Level 1 \| XP: 0\/100 \| AC:/);
+  assert.match(combined, /HP: \d+\/\d+ \| Stamina: \d+\/\d+/);
+  assert.match(combined, /Attributes: STR: \d+ \([+-]\d+\)/);
+  assert.match(combined, /Skills: athletics/);
+});
+
 test("CommandHistory iterates previous/next commands and caps at 30 entries", () => {
   const history = new CommandHistory(30);
   assert.equal(history.previous("draft"), null);

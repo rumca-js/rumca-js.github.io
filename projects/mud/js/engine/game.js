@@ -386,8 +386,7 @@ export class GameEngine {
         result.sounds.push("ui");
         return result;
       case "stats":
-        result.openPanel = "stats";
-        result.sounds.push("ui");
+        this.#handleStats(result);
         return result;
       case "inventory":
         this.#handleInventory(result);
@@ -874,6 +873,39 @@ export class GameEngine {
       }
     }
     result.logs.push({ text: `You see no "${cmd.target}" nearby.`, kind: "warn" });
+  }
+
+  #handleStats(result) {
+    const p = this.player;
+    const neededXp = xpForNextLevel(p.level);
+    const pts = p.attributePoints || 0;
+    const ptsText = pts > 0 ? ` | Unspent Points: ${pts}` : "";
+    const manaText = p.maxMana ? ` | Mana: ${p.mana}/${p.maxMana}` : "";
+
+    result.logs.push({
+      text: `${p.name} (${p.raceName} ${p.className}) — Level ${p.level} | XP: ${p.xp}/${neededXp} | AC: ${p.ac}${ptsText}`,
+      kind: "info",
+    });
+    result.logs.push({
+      text: `HP: ${p.hp}/${p.maxHp} | Stamina: ${p.stamina}/${p.maxStamina}${manaText}`,
+      kind: "info",
+    });
+
+    const attrs = Object.entries(p.attributes)
+      .map(([k, v]) => {
+        const m = attrModifier(v);
+        return `${k}: ${v} (${m >= 0 ? `+${m}` : m})`;
+      })
+      .join(", ");
+    result.logs.push({ text: `Attributes: ${attrs}`, kind: "info" });
+
+    const skills = p.skills?.length ? p.skills.join(", ") : "None";
+    result.logs.push({ text: `Skills: ${skills}`, kind: "info" });
+
+    if (p.spells?.length) {
+      const spells = p.spells.map((s) => `${s.name} (${s.manaCost} MP)`).join(", ");
+      result.logs.push({ text: `Spells: ${spells}`, kind: "info" });
+    }
   }
 
   #handleInventory(result) {
